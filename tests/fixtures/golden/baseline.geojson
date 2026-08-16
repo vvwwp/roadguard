@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[0.0000,0.0000],[0.0100,0.0000]]},"properties":{"@osmId":"way/1001","@validFrom":"2024-01-01T00:00:00Z","@validTo":"2025-01-01T00:00:00Z","@version":1,"highway":"primary","name":"Bridge Road","oneway":"no"}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[0.0100,0.0000],[0.0100,0.0100]]},"properties":{"@osmId":"way/1002","@validFrom":"2024-01-01T00:00:00Z","@validTo":"2025-01-01T00:00:00Z","@version":1,"highway":"secondary","name":"East Road","oneway":"yes"}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[0.0100,0.0100],[0.0000,0.0100]]},"properties":{"@osmId":"way/1003","@validFrom":"2024-01-01T00:00:00Z","@validTo":"2025-01-01T00:00:00Z","@version":1,"highway":"secondary","name":"North Road","oneway":"no"}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[0.0000,0.0100],[0.0000,0.0000]]},"properties":{"@osmId":"way/1004","@validFrom":"2024-01-01T00:00:00Z","@validTo":"2025-01-01T00:00:00Z","@version":1,"highway":"tertiary","name":"West Road","oneway":"no"}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[0.0000,0.0000],[0.0100,0.0100]]},"properties":{"@osmId":"way/1005","@validFrom":"2024-01-01T00:00:00Z","@validTo":"2025-01-01T00:00:00Z","@version":1,"highway":"primary","name":"Diagonal Link","oneway":"no"}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[0.0050,0.0000],[0.0050,-0.0050]]},"properties":{"@osmId":"way/1006","@validFrom":"2024-01-01T00:00:00Z","@validTo":"2025-01-01T00:00:00Z","@version":1,"highway":"residential","name":"South Spur","maxspeed":"30"}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[0.0100,0.0100],[0.0150,0.0150]]},"properties":{"@osmId":"way/1007","@validFrom":"2024-01-01T00:00:00Z","@validTo":"2025-01-01T00:00:00Z","@version":1,"highway":"residential","name":"North Spur"}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[0.0100,0.0000],[0.0150,-0.0050]]},"properties":{"@osmId":"way/1008","@validFrom":"2024-01-01T00:00:00Z","@validTo":"2025-01-01T00:00:00Z","@version":1,"highway":"service","service":"alley","name":"East Alley"}}
+  ]
+}

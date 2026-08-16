@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+
+# Local runs and real OSM extracts are intentionally not versioned.
+.roadguard/
+data/raw/
+data/local/
+reports/m0/live/
+*.geojson.tmp
+
+# Local secrets and generated lock/cache files.
+.env
+.DS_Store

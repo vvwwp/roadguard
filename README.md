@@ -1,0 +1,53 @@
+# RoadGuard
+
+RoadGuard 是一个面向道路网络版本更新的可审计质量门禁。系统接收同一地区的两个道路数据版本，生成结构化差异、质量退化、网络影响、发布结论和地图证据。
+
+M0 已通过验收：仓库骨架、无网络黄金样例，以及通过 ohsome FullHistory 获取 Heidelberg 冻结版本的可重复数据链路均已完成。下一入口是 M1 版本化导入；完整范围和里程碑见 [PLAN.md](PLAN.md)，实际验收结果见 [docs/m0-acceptance.md](docs/m0-acceptance.md)。
+
+## 核心交付
+
+- 可重复的数据获取、冻结、规范化和版本导入流程
+- 道路要素级差异与数据集级变化指标
+- 几何、属性、拓扑和网络影响验证规则
+- 可配置的 `PASS / WARN / FAIL` 质量门禁
+- 用于评测检测能力的合成故障注入器
+- FastAPI 查询接口和 MapLibre 证据地图
+- Docker 化运行环境、自动化测试和基准报告
+
+## M0 快速开始
+
+需要 Python 3.11–3.13 和 [uv](https://docs.astral.sh/uv/)。
+
+```bash
+uv sync --extra dev
+uv run roadguard --version
+TMPDIR=/tmp uv run pytest
+uv run roadguard probe-data --config config/m0.yaml --out reports/m0/probe.json
+uv run roadguard acquire --config config/m0.yaml --area heidelberg --out-dir .roadguard/runs/heidelberg-2024-2025
+```
+
+真实 OSM/ohsome 数据只写入 `.roadguard/`，不会进入版本控制。重复获取时以 manifest 中的 `canonical_sha256` 判断 FullHistory 内容是否一致；每个物化快照另有 `file_sha256` 和 `canonical_sha256`。ohsome 响应 feature 顺序可能变化，因此 `raw_sha256` 不作为重复性判据。
+
+启动 M0 的 PostGIS 容器：
+
+```bash
+docker compose up -d db
+docker compose ps
+```
+
+`ROADGUARD_LIVE=1 make m0-live` 会运行需要外部网络的探查和两次 Heidelberg 获取；默认 CI 测试完全离线。
+
+## 范围原则
+
+- MVP 只处理一个小型城区、可通行道路和少量冻结版本。
+- 先完成批处理和可验证结果，再考虑实时、分布式或机器学习能力。
+- 每项功能必须服务于数据版本审计、质量判断或求职作品展示。
+- 可选扩展只有在 MVP 达到发布标准后才进入开发。
+
+## 数据来源与限制
+
+首个案例使用 Heidelberg 的约 10 km × 10 km 区域，冻结时间为 2024-01-01 和 2025-01-01。道路过滤限定机动车网络及 `service=alley`，仅保留线状 OSM way。
+
+数据通过 ohsome 的 `/elementsFullHistory/geometry` 获取，并使用 `validFrom <= timestamp < validTo` 物化快照。当前环境中 ohsome `/elements/geometry` 返回 HTTP 403，因此 M0 明确使用 FullHistory，不在运行时静默切换数据源。
+
+提取数据遵循 ODbL 1.0 和 OSM/HeiGIT 署名要求，详见 [`docs/m0-data-probe.md`](docs/m0-data-probe.md)。

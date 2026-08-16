@@ -1,0 +1,149 @@
+{
+  "schema_version": "m0-probe/v1",
+  "generated_at": "2026-08-16T13:06:24.275025Z",
+  "source": {
+    "base_url": "https://api.ohsome.org/v1",
+    "history_endpoint": "/elementsFullHistory/geometry",
+    "road_filter": "type:way and geometry:line and (highway in (motorway, motorway_link, trunk, trunk_link, primary, primary_link, secondary, secondary_link, tertiary, tertiary_link, unclassified, residential, living_street) or (highway=service and service=alley))",
+    "snapshot_times": {
+      "baseline": "2024-01-01T00:00:00Z",
+      "candidate": "2025-01-01T00:00:00Z"
+    }
+  },
+  "source_metadata": {
+    "attribution": {
+      "url": "https://ohsome.org/copyrights",
+      "text": "© OpenStreetMap contributors"
+    },
+    "apiVersion": "1.10.4",
+    "timeout": 600.0,
+    "extractRegion": {
+      "spatialExtent": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -180.0,
+              -90.0
+            ],
+            [
+              180.0,
+              -90.0
+            ],
+            [
+              180.0,
+              90.0
+            ],
+            [
+              -180.0,
+              90.0
+            ],
+            [
+              -180.0,
+              -90.0
+            ]
+          ]
+        ]
+      },
+      "temporalExtent": {
+        "fromTimestamp": "2007-10-08T00:00:00Z",
+        "toTimestamp": "2026-07-27T09:00Z"
+      },
+      "replicationSequenceNumber": 121586
+    }
+  },
+  "areas": [
+    {
+      "area_id": "heidelberg",
+      "name": "Heidelberg",
+      "bbox": [
+        8.6034,
+        49.3538,
+        8.7414,
+        49.4438
+      ],
+      "counts": {
+        "2024-01-01T00:00:00Z": 4806.0,
+        "2025-01-01T00:00:00Z": 4979.0
+      },
+      "length_m": {
+        "2024-01-01T00:00:00Z": 540489.86,
+        "2025-01-01T00:00:00Z": 543202.65
+      },
+      "contributions": {
+        "interval": "2024-01-01T00:00:00Z/2025-01-01T00:00:00Z",
+        "count": 4479.0
+      },
+      "responses": {
+        "count_api_version": "1.10.4",
+        "length_api_version": "1.10.4",
+        "contributions_api_version": "1.10.4"
+      }
+    },
+    {
+      "area_id": "berlin",
+      "name": "Berlin",
+      "bbox": [
+        13.3315,
+        52.475,
+        13.4785,
+        52.565
+      ],
+      "counts": {
+        "2024-01-01T00:00:00Z": 15233.0,
+        "2025-01-01T00:00:00Z": 15732.0
+      },
+      "length_m": {
+        "2024-01-01T00:00:00Z": 1106332.47,
+        "2025-01-01T00:00:00Z": 1105070.4
+      },
+      "contributions": {
+        "interval": "2024-01-01T00:00:00Z/2025-01-01T00:00:00Z",
+        "count": 14548.0
+      },
+      "responses": {
+        "count_api_version": "1.10.4",
+        "length_api_version": "1.10.4",
+        "contributions_api_version": "1.10.4"
+      }
+    },
+    {
+      "area_id": "seattle",
+      "name": "Seattle",
+      "bbox": [
+        -122.3986,
+        47.5612,
+        -122.2656,
+        47.6512
+      ],
+      "counts": {
+        "2024-01-01T00:00:00Z": 8956.0,
+        "2025-01-01T00:00:00Z": 9114.0
+      },
+      "length_m": {
+        "2024-01-01T00:00:00Z": 1245379.76,
+        "2025-01-01T00:00:00Z": 1243613.51
+      },
+      "contributions": {
+        "interval": "2024-01-01T00:00:00Z/2025-01-01T00:00:00Z",
+        "count": 21750.0
+      },
+      "responses": {
+        "count_api_version": "1.10.4",
+        "length_api_version": "1.10.4",
+        "contributions_api_version": "1.10.4"
+      }
+    }
+  ],
+  "license": {
+    "data_license": "ODbL-1.0",
+    "attribution_text": "© OpenStreetMap contributors",
+    "attribution_url": "https://ohsome.org/copyrights",
+    "provider_text": "Aggregated/extracted through ohsome by HeiGIT"
+  },
+  "selected_area": "heidelberg",
+  "known_limitations": [
+    "The ohsome /elements/geometry endpoint returned HTTP 403 during M0 probing.",
+    "FullHistory is the selected immutable source for M0 and is not silently replaced."
+  ]
+}

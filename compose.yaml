@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${ROADGUARD_DB_NAME:-roadguard}
+      POSTGRES_USER: ${ROADGUARD_DB_USER:-roadguard}
+      POSTGRES_PASSWORD: ${ROADGUARD_DB_PASSWORD:-roadguard}
+    ports:
+      - "${ROADGUARD_DB_PORT:-5432}:5432"
+    volumes:
+      - roadguard-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ROADGUARD_DB_USER:-roadguard} -d ${ROADGUARD_DB_NAME:-roadguard}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  roadguard-postgres:

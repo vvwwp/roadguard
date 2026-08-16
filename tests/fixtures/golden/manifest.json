@@ -1,0 +1,29 @@
+{
+  "schema_version": "golden-road-network/v1",
+  "coordinate_reference_system": "EPSG:4326",
+  "baseline": {
+    "path": "baseline.geojson",
+    "sha256": "e87cae8592dac169065237c7f08f0d38eb395d32c1f51b5994fabdcc6cdaa05a"
+  },
+  "candidates": {
+    "normal": {
+      "path": "candidate-normal.geojson",
+      "sha256": "8408dbb467cc97751a1a04e44cf5b7dc57fbbd4558845726f01febdf3acb48d4"
+    },
+    "fault": {
+      "path": "candidate-fault.geojson",
+      "sha256": "5aa4c8af48b1fe335372bf2f644af1e854795309767658b37e17c53966277491"
+    }
+  },
+  "expected": {
+    "baseline_feature_count": 8,
+    "normal_feature_count": 9,
+    "fault_feature_count": 8,
+    "fault_labels": [
+      "deleted_bridge",
+      "duplicate_segment",
+      "invalid_road_class",
+      "geometry_endpoint_shift"
+    ]
+  }
+}

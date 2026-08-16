@@ -1,0 +1,36 @@
+project_version: "0.1.0"
+coordinate_reference_system: "EPSG:4326"
+output_dir: ".roadguard/runs"
+road_filter: >-
+  type:way and geometry:line and (highway in (motorway, motorway_link, trunk, trunk_link,
+  primary, primary_link, secondary, secondary_link, tertiary, tertiary_link, unclassified,
+  residential, living_street) or (highway=service and service=alley))
+
+source:
+  base_url: "https://api.ohsome.org/v1"
+  history_endpoint: "/elementsFullHistory/geometry"
+  timeout_seconds: 600
+  properties: "tags,metadata"
+  clip_geometry: false
+
+snapshots:
+  baseline: "2024-01-01T00:00:00Z"
+  candidate: "2025-01-01T00:00:00Z"
+  history_query_end: "2025-01-02T00:00:00Z"
+
+license:
+  data_license: "ODbL-1.0"
+  attribution_text: "© OpenStreetMap contributors"
+  attribution_url: "https://ohsome.org/copyrights"
+  provider_text: "Aggregated/extracted through ohsome by HeiGIT"
+
+areas:
+  - id: heidelberg
+    name: Heidelberg
+    bbox: [8.6034, 49.3538, 8.7414, 49.4438]
+  - id: berlin
+    name: Berlin
+    bbox: [13.3315, 52.4750, 13.4785, 52.5650]
+  - id: seattle
+    name: Seattle
+    bbox: [-122.3986, 47.5612, -122.2656, 47.6512]
