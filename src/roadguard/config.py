@@ -18,6 +18,7 @@ class AreaConfig(BaseModel):
     id: str = Field(min_length=1, pattern=r"^[a-z0-9][a-z0-9_-]*$")
     name: str = Field(min_length=1)
     bbox: tuple[float, float, float, float]
+    analysis_crs: str = Field(default="EPSG:3857", pattern=r"^EPSG:[0-9]+$")
 
     @field_validator("bbox")
     @classmethod

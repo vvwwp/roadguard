@@ -37,6 +37,22 @@ docker compose ps
 
 `ROADGUARD_LIVE=1 make m0-live` 会运行需要外部网络的探查和两次 Heidelberg 获取；默认 CI 测试完全离线。
 
+## M1 版本化导入
+
+M1 将不可变 M0 run 规范化为 GeoParquet 并导入 PostGIS：
+
+```bash
+docker compose up -d db
+uv run alembic upgrade head
+uv run roadguard normalize --run-dir .roadguard/runs/heidelberg-2024-2025-m0-final2
+uv run roadguard load --normalized-dir .roadguard/runs/heidelberg-2024-2025-m0-final2/normalized
+uv run roadguard versions --area heidelberg
+```
+
+导入支持重复运行，按确定性版本 UUID 和内容哈希去重；`roadguard feature` 和
+`roadguard features` 提供稳定 source id、bbox、道路等级和分页查询。M1 契约和验收
+记录见 [`docs/m1-versioned-import.md`](docs/m1-versioned-import.md)。
+
 ## 范围原则
 
 - MVP 只处理一个小型城区、可通行道路和少量冻结版本。

@@ -21,3 +21,7 @@ class ContractError(RoadGuardError):
 
 class ReproducibilityError(RoadGuardError):
     exit_code = 4
+
+
+class StorageError(RoadGuardError):
+    exit_code = 5

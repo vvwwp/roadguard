@@ -147,6 +147,7 @@ def acquire(config: M0Config, area_id: str, out_dir: Path) -> dict[str, Any]:
                 "name": area.name,
                 "bbox": list(area.bbox),
                 "coordinate_reference_system": config.coordinate_reference_system,
+                "analysis_crs": area.analysis_crs,
             },
             "source": {
                 "base_url": config.source.base_url,

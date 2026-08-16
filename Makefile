@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := test
 
-.PHONY: install lint format-check test compose-config m0-live
+.PHONY: install lint format-check test compose-config m0-live db-migrate m1-integration m1-real
 
 install:
 	uv sync --extra dev
@@ -20,3 +20,12 @@ compose-config:
 
 m0-live:
 	TMPDIR=/tmp ROADGUARD_LIVE=1 uv run pytest tests/integration/test_live_m0.py -q
+
+db-migrate:
+	uv run alembic upgrade head
+
+m1-integration:
+	TMPDIR=/tmp ROADGUARD_DB_TEST=1 uv run pytest tests/integration/test_m1_postgis.py -q
+
+m1-real:
+	TMPDIR=/tmp ROADGUARD_DB_TEST=1 ROADGUARD_M1_REAL_RUN=$${ROADGUARD_M1_REAL_RUN:-.roadguard/runs/heidelberg-2024-2025-m0-final2/normalized} uv run pytest tests/integration/test_m1_postgis.py -q

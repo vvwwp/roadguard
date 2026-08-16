@@ -28,9 +28,12 @@ areas:
   - id: heidelberg
     name: Heidelberg
     bbox: [8.6034, 49.3538, 8.7414, 49.4438]
+    analysis_crs: EPSG:32632
   - id: berlin
     name: Berlin
     bbox: [13.3315, 52.4750, 13.4785, 52.5650]
+    analysis_crs: EPSG:32633
   - id: seattle
     name: Seattle
     bbox: [-122.3986, 47.5612, -122.2656, 47.6512]
+    analysis_crs: EPSG:32610
