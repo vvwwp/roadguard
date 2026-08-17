@@ -1,6 +1,6 @@
 # RoadGuard 项目计划
 
-> 当前状态（2026-08-17）：M0 至 M6 已完成验收，下一入口为 M7 MVP 发布。PostGIS 权威查询、只读 FastAPI、三组确定性 demo、Compose 一键启动和 MapLibre 证据地图已落地；运行、视图和筛选可由 URL 恢复，OSM 底图失败时证据层仍可用。Heidelberg 4,979 个候选要素与 1,898 条变化证据的 API 热响应单页低于 52 ms。验收证据见 `docs/m0-acceptance.md` 至 `docs/m6-api-evidence-map.md`。
+> 当前状态（2026-08-17）：M0 至 M7 已全部完成验收，RoadGuard MVP 以 `v0.1.0` 发布。PostGIS 权威查询、只读 FastAPI、三组确定性 demo、Compose 一键启动、MapLibre 证据地图、离线/PostGIS CI、冻结 OpenAPI、固定发布基准和三分钟演示成片均已落地。Heidelberg 4,979 个候选要素与 1,898 条变化证据的 API 热响应单页低于 52 ms；M7 完成证据见 `docs/m7-mvp-release.md`。
 
 ## 1. 项目定义
 
@@ -524,7 +524,7 @@ roadguard benchmark
 
 完成条件：七类故障可由输入内容哈希、种子、目标和参数确定性生成；黄金样例的注入到问题记录匹配率为 100%，报告按类型和规则列出检出结果、正常版本误报复核、阶段/全管线耗时、峰值内存、数据量和可选数据库大小，并明确合成评测不能代表真实 precision/recall。证据见 `docs/m5-fault-evaluation.md`。
 
-### M6：API 与证据地图
+### M6：API 与证据地图（已完成，2026-08-17）
 
 交付：
 
@@ -536,7 +536,7 @@ roadguard benchmark
 
 状态：已完成。`make m6-up` 已验证完整 `db -> migrate -> seed -> api -> web` 链路；隔离 PostGIS 端到端测试覆盖三组 demo、GeoJSON、过滤分页、报告计数和无证据 409。桌面/移动 Playwright 验证无横向溢出或控制台错误，Heidelberg 1,898 条变化证据可分两页在 52 ms 内返回。证据见 `docs/m6-api-evidence-map.md`。
 
-### M7：MVP 发布
+### M7：MVP 发布（已完成，2026-08-17）
 
 交付：
 
@@ -547,6 +547,8 @@ roadguard benchmark
 - 一个版本标签和发布说明
 
 完成条件：满足第 16 节全部定义，才允许进入扩展路线。
+
+状态：已完成。README、架构/数据/API/复现/限制文档、GitHub Actions、冻结 OpenAPI、固定 demo manifest、黄金故障基准、性能快照、发布制品哈希、三分钟中文演示成片、更新记录和 `v0.1.0` 发布说明均已交付。`make m7-ci`、M7 发布证据复算、独立 Compose 新卷冒烟、真实浏览器演示路径和媒体流校验全部通过；逐项证据见 `docs/m7-mvp-release.md`。
 
 ## 16. MVP 完成定义
 

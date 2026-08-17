@@ -1,0 +1,327 @@
+{
+  "analysis_crs": "EPSG:32631",
+  "data_volume": {
+    "baseline_feature_count": 8,
+    "baseline_input_bytes": 2280,
+    "normal_feature_count": 9,
+    "normal_input_bytes": 4597,
+    "scenario_count": 8,
+    "scenario_input_bytes": 36892
+  },
+  "engine_version": "m5-fault-evaluation/v1",
+  "evaluation_schema_version": "m5-fault-evaluation-report/v1",
+  "false_positive_review": {
+    "candidate_issue_count": 0,
+    "confirmed_false_positive_count": 0,
+    "notes": "The frozen normal golden candidate produced no M3 or M4 candidate issues, so there were no findings to review.",
+    "reviewed_issue_count": 0,
+    "rule_counts": {},
+    "status": "not_required_no_findings"
+  },
+  "normal_pipeline": {
+    "gate_status": "PASS",
+    "rule_counts": {}
+  },
+  "project_version": "0.1.0",
+  "scenarios": [
+    {
+      "fault_results": [
+        {
+          "detected": true,
+          "expected_rule_ids": [
+            "RG303_SMALL_EDIT_LARGE_IMPACT"
+          ],
+          "fault_type": "delete_critical_edge",
+          "id": "cc63d554-c30f-5be7-8f14-cd7943e7f811",
+          "matched_rule_ids": [
+            "RG303_SMALL_EDIT_LARGE_IMPACT"
+          ]
+        }
+      ],
+      "gate_status": "FAIL",
+      "id": "172a6711-778d-553b-a83c-976d693dbab0",
+      "kind": "single",
+      "name": "single-delete-critical-edge",
+      "rule_counts": {
+        "RG301_REACHABILITY_LOSS": 32,
+        "RG302_ROUTE_STRETCH": 2,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      }
+    },
+    {
+      "fault_results": [
+        {
+          "detected": true,
+          "expected_rule_ids": [
+            "RG202_NEAR_MISS_ENDPOINT"
+          ],
+          "fault_type": "shift_endpoint",
+          "id": "9f7cb410-8c80-5f0d-b091-af22ff7527e4",
+          "matched_rule_ids": [
+            "RG202_NEAR_MISS_ENDPOINT"
+          ]
+        }
+      ],
+      "gate_status": "WARN",
+      "id": "fec107bb-07fc-5a5d-918c-dbcd8fbd8bac",
+      "kind": "single",
+      "name": "single-shift-endpoint",
+      "rule_counts": {
+        "RG202_NEAR_MISS_ENDPOINT": 1
+      }
+    },
+    {
+      "fault_results": [
+        {
+          "detected": true,
+          "expected_rule_ids": [
+            "RG201_DUPLICATE_SEGMENT"
+          ],
+          "fault_type": "duplicate_segment",
+          "id": "77e80bc2-d84d-50bf-bcfa-50351bfc7273",
+          "matched_rule_ids": [
+            "RG201_DUPLICATE_SEGMENT"
+          ]
+        }
+      ],
+      "gate_status": "FAIL",
+      "id": "57d80fd5-e418-5a03-8330-ed26e2360263",
+      "kind": "single",
+      "name": "single-duplicate-segment",
+      "rule_counts": {
+        "RG201_DUPLICATE_SEGMENT": 1
+      }
+    },
+    {
+      "fault_results": [
+        {
+          "detected": true,
+          "expected_rule_ids": [
+            "RG102_ONEWAY_TRANSITION"
+          ],
+          "fault_type": "flip_oneway",
+          "id": "55f0fa46-6445-5c8c-9589-ad63d0a38678",
+          "matched_rule_ids": [
+            "RG102_ONEWAY_TRANSITION"
+          ]
+        }
+      ],
+      "gate_status": "FAIL",
+      "id": "2219e2cb-815f-5825-abb6-cc694ceb77ee",
+      "kind": "single",
+      "name": "single-flip-oneway",
+      "rule_counts": {
+        "RG102_ONEWAY_TRANSITION": 1,
+        "RG302_ROUTE_STRETCH": 10,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      }
+    },
+    {
+      "fault_results": [
+        {
+          "detected": true,
+          "expected_rule_ids": [
+            "RG101_ROAD_CLASS_VALID"
+          ],
+          "fault_type": "invalid_road_class",
+          "id": "83b946c9-88a8-5ddc-93eb-531512530b8a",
+          "matched_rule_ids": [
+            "RG101_ROAD_CLASS_VALID"
+          ]
+        }
+      ],
+      "gate_status": "FAIL",
+      "id": "21f4612c-5127-5533-9994-d77706f20af6",
+      "kind": "single",
+      "name": "single-invalid-road-class",
+      "rule_counts": {
+        "RG101_ROAD_CLASS_VALID": 1
+      }
+    },
+    {
+      "fault_results": [
+        {
+          "detected": true,
+          "expected_rule_ids": [
+            "RG103_ATTRIBUTE_REGRESSION"
+          ],
+          "fault_type": "remove_key_attribute",
+          "id": "995be955-4abd-544a-8e2a-f2a61c7a01e3",
+          "matched_rule_ids": [
+            "RG103_ATTRIBUTE_REGRESSION"
+          ]
+        }
+      ],
+      "gate_status": "WARN",
+      "id": "87fe24f2-08cb-51d8-9175-6161d52c071c",
+      "kind": "single",
+      "name": "single-remove-key-attribute",
+      "rule_counts": {
+        "RG103_ATTRIBUTE_REGRESSION": 4
+      }
+    },
+    {
+      "fault_results": [
+        {
+          "detected": true,
+          "expected_rule_ids": [
+            "RG003_COORDINATE_BOUNDS"
+          ],
+          "fault_type": "displace_geometry",
+          "id": "1ce3dee4-dd62-5235-870c-76bf28416233",
+          "matched_rule_ids": [
+            "RG003_COORDINATE_BOUNDS"
+          ]
+        }
+      ],
+      "gate_status": "FAIL",
+      "id": "b68265c9-9e1e-56cd-8fb6-7ecd2028424d",
+      "kind": "single",
+      "name": "single-displace-geometry",
+      "rule_counts": {
+        "RG003_COORDINATE_BOUNDS": 1,
+        "RG203_COMPONENT_REGRESSION": 1,
+        "RG301_REACHABILITY_LOSS": 32,
+        "RG302_ROUTE_STRETCH": 2,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      }
+    },
+    {
+      "fault_results": [
+        {
+          "detected": true,
+          "expected_rule_ids": [
+            "RG202_NEAR_MISS_ENDPOINT"
+          ],
+          "fault_type": "shift_endpoint",
+          "id": "9f7cb410-8c80-5f0d-b091-af22ff7527e4",
+          "matched_rule_ids": [
+            "RG202_NEAR_MISS_ENDPOINT"
+          ]
+        },
+        {
+          "detected": true,
+          "expected_rule_ids": [
+            "RG101_ROAD_CLASS_VALID"
+          ],
+          "fault_type": "invalid_road_class",
+          "id": "83b946c9-88a8-5ddc-93eb-531512530b8a",
+          "matched_rule_ids": [
+            "RG101_ROAD_CLASS_VALID"
+          ]
+        }
+      ],
+      "gate_status": "FAIL",
+      "id": "2c388f9a-982f-53b9-8e31-0aa5192d167f",
+      "kind": "combination",
+      "name": "combined-shift-endpoint-and-invalid-road-class",
+      "rule_counts": {
+        "RG101_ROAD_CLASS_VALID": 1,
+        "RG202_NEAR_MISS_ENDPOINT": 1
+      }
+    }
+  ],
+  "schema_version": "roadguard-m7-golden-benchmark/v1",
+  "settings_hashes": {
+    "diff": "8d25212d3839de5450f7f24518936c17280f66032ad314dc2f019313a7faaa50",
+    "fault_injection": "327fe40cbc537d0015c16a8ab9913118d766c25ba02a766fd5676fbe56184425",
+    "gate": "27766cc58d091b3dff40c85733c3e9cdb68f9e594fa7afad9c160cca757b2b06",
+    "graph": "1ea0322960a4873e44aa59428d38da6d00e71fe36616c8f9c6c9bf3522f39312",
+    "validation": "aa36f770879769ee945a72827477abbd0e8feb0a553b8696c5806a3fa9a658b5"
+  },
+  "study_bbox": [
+    -0.01,
+    -0.01,
+    0.03,
+    0.03
+  ],
+  "summary": {
+    "by_expected_rule": {
+      "RG003_COORDINATE_BOUNDS": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "expected_count": 1
+      },
+      "RG101_ROAD_CLASS_VALID": {
+        "detected_count": 2,
+        "detection_rate": 1.0,
+        "expected_count": 2
+      },
+      "RG102_ONEWAY_TRANSITION": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "expected_count": 1
+      },
+      "RG103_ATTRIBUTE_REGRESSION": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "expected_count": 1
+      },
+      "RG201_DUPLICATE_SEGMENT": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "expected_count": 1
+      },
+      "RG202_NEAR_MISS_ENDPOINT": {
+        "detected_count": 2,
+        "detection_rate": 1.0,
+        "expected_count": 2
+      },
+      "RG303_SMALL_EDIT_LARGE_IMPACT": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "expected_count": 1
+      }
+    },
+    "by_fault_type": {
+      "delete_critical_edge": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "injected_count": 1
+      },
+      "displace_geometry": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "injected_count": 1
+      },
+      "duplicate_segment": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "injected_count": 1
+      },
+      "flip_oneway": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "injected_count": 1
+      },
+      "invalid_road_class": {
+        "detected_count": 2,
+        "detection_rate": 1.0,
+        "injected_count": 2
+      },
+      "remove_key_attribute": {
+        "detected_count": 1,
+        "detection_rate": 1.0,
+        "injected_count": 1
+      },
+      "shift_endpoint": {
+        "detected_count": 2,
+        "detection_rate": 1.0,
+        "injected_count": 2
+      }
+    },
+    "claim_scope": "Synthetic faults test known degradations; these rates are not precision/recall estimates for all real road-data errors.",
+    "detection_limits": [
+      "A match requires the declared expected rule and overlap with a target source ID.",
+      "Undeclared fault types and real-world edit intent are outside this evaluation.",
+      "A diff-only change is not an M3/M4 issue unless a rule emits evidence."
+    ],
+    "fault_occurrence_count": 9,
+    "injection_issue_match_rate": 1.0,
+    "matched_fault_occurrence_count": 9,
+    "normal_issue_count": 0,
+    "normal_rule_counts": {},
+    "scenario_count": 8,
+    "unmatched_faults": []
+  }
+}

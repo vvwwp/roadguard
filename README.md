@@ -1,150 +1,129 @@
 # RoadGuard
 
-RoadGuard 是一个面向道路网络版本更新的可审计质量门禁。系统接收同一地区的两个道路数据版本，生成结构化差异、质量退化、网络影响、发布结论和地图证据。
+RoadGuard 是一个面向道路网络版本更新的可审计质量门禁。它比较同一区域的基准与候选道路版本，生成要素差异、质量问题、网络影响、`PASS/WARN/FAIL` 发布结论和可定位的地图证据。
 
-M0 至 M6 已通过验收：可重复数据链路、版本化导入、要素差异、拆分合并识别、十条基础质量规则、固定 OD 网络影响、`PASS/WARN/FAIL` 门禁、七类确定性故障评测，以及只读 API 和证据地图均已完成。下一入口是 M7 MVP 发布；完整范围和里程碑见 [PLAN.md](PLAN.md)，M6 证据见 [`docs/m6-api-evidence-map.md`](docs/m6-api-evidence-map.md)。
+`v0.1.0` MVP 已完成 M0 至 M7。发布包含冻结的 Heidelberg 真实案例证据、无网络黄金样例、PostGIS/FastAPI/MapLibre 一键演示、自动化 CI、固定故障基准和三分钟演示成片。范围与完成证据见 [M7 验收记录](docs/m7-mvp-release.md)。
 
-## 核心交付
+## 三分钟启动
 
-- 可重复的数据获取、冻结、规范化和版本导入流程
-- 道路要素级差异与数据集级变化指标
-- 几何、属性、拓扑和网络影响验证规则
-- 可配置的 `PASS / WARN / FAIL` 质量门禁
-- 用于评测检测能力的七类合成故障注入器和基准报告
-- FastAPI 查询接口和 MapLibre 证据地图
-- Docker 化运行环境、自动化测试和基准报告
-
-## M0 快速开始
-
-需要 Python 3.11–3.13 和 [uv](https://docs.astral.sh/uv/)。
+需要 Docker Engine 24+ 与 Docker Compose v2。首次构建需要联网拉取镜像和依赖；应用运行和三组黄金 demo 不访问 ohsome。
 
 ```bash
-uv sync --all-extras
-uv run roadguard --version
-TMPDIR=/tmp uv run pytest
-uv run roadguard probe-data --config config/m0.yaml --out reports/m0/probe.json
-uv run roadguard acquire --config config/m0.yaml --area heidelberg --out-dir .roadguard/runs/heidelberg-2024-2025
+make mvp-smoke
 ```
 
-真实 OSM/ohsome 数据只写入 `.roadguard/`，不会进入版本控制。重复获取时以 manifest 中的 `canonical_sha256` 判断 FullHistory 内容是否一致；每个物化快照另有 `file_sha256` 和 `canonical_sha256`。ohsome 响应 feature 顺序可能变化，因此 `raw_sha256` 不作为重复性判据。
+打开 <http://localhost:8080>。API 文档位于 <http://localhost:8080/docs>，健康检查位于 <http://localhost:8080/health>。
 
-启动 M0 的 PostGIS 容器：
+页面默认提供三组确定性运行：
+
+| 场景 | 公开 run ID | 结论 | 证据 |
+|---|---|---|---:|
+| 正常候选 | `187c78bf-4f4f-58af-8781-d0124c42f2e4` | `PASS` | 2 条变化、0 个问题 |
+| 静态规则故障 | `db08dc68-9bd7-5823-9638-591af7a6ea9e` | `FAIL` | 3 条变化、8 个问题 |
+| 网络故障 | `d948d88c-d7ed-5b8f-9ba2-1c930d272f47` | `FAIL` | 1 条变化、6 个问题 |
+
+结束演示：
 
 ```bash
+make mvp-down
+```
+
+端口、数据库账号和 Compose 项目名可通过环境变量覆盖，示例见 [.env.example](.env.example) 和 [复现指南](docs/reproduction.md)。
+
+## 系统能力
+
+- 获取并冻结 ohsome FullHistory，保存请求、许可、文件哈希和规范内容哈希。
+- 将道路版本规范化为 GeoParquet，并事务化、幂等地导入 PostGIS。
+- 识别新增、删除、几何/属性变化以及基于覆盖证据的拆分与合并。
+- 执行 `RG001` 至 `RG203` 静态与拓扑规则，保存结构化问题和 WGS84 证据。
+- 使用固定种子 OD 样本执行 `RG301` 至 `RG303` 网络影响分析。
+- 聚合阈值、实际值、触发规则和配置哈希，生成 `PASS/WARN/FAIL` 门禁。
+- 注入七类确定性故障并生成按类型、规则、性能和误报复核组织的报告。
+- 通过只读 FastAPI 和 MapLibre 页面复核运行、变化、问题与网络影响。
+
+## 架构
+
+```mermaid
+flowchart LR
+    A["ohsome FullHistory / frozen fixtures"] --> B["Immutable snapshots + manifests"]
+    B --> C["Normalization + road filtering"]
+    C --> D[("PostGIS versioned store")]
+    D --> E["Feature diff"]
+    D --> F["Validation rules"]
+    D --> G["Graph impact"]
+    E --> H["Quality gate"]
+    F --> H
+    G --> H
+    H --> D
+    D --> I["Read-only FastAPI"]
+    I --> J["MapLibre evidence viewer"]
+```
+
+PostGIS 是 M1 至 M6 运行结果的权威存储；CLI 负责长时间计算，API 与 Web 只读。详细边界、数据模型和部署拓扑见 [架构说明](docs/architecture.md)。
+
+## 本地开发与验收
+
+需要 Python 3.11-3.13、[uv](https://docs.astral.sh/uv/)、Node.js 22 和 PostGIS 16。
+
+```bash
+uv sync --frozen --all-extras
 docker compose up -d db
-docker compose ps
-```
-
-`ROADGUARD_LIVE=1 make m0-live` 会运行需要外部网络的探查和两次 Heidelberg 获取；默认 CI 测试完全离线。
-
-## M1 版本化导入
-
-M1 将不可变 M0 run 规范化为 GeoParquet 并导入 PostGIS：
-
-```bash
-docker compose up -d db
 uv run alembic upgrade head
-uv run roadguard normalize --run-dir .roadguard/runs/heidelberg-2024-2025-m0-final2
-uv run roadguard load --normalized-dir .roadguard/runs/heidelberg-2024-2025-m0-final2/normalized
-uv run roadguard versions --area heidelberg
+make m7-ci
 ```
 
-导入支持重复运行，按确定性版本 UUID 和内容哈希去重；`roadguard feature` 和
-`roadguard features` 提供稳定 source id、bbox、道路等级和分页查询。M1 契约和验收
-记录见 [`docs/m1-versioned-import.md`](docs/m1-versioned-import.md)。
+`make m7-ci` 执行 Ruff、格式检查、mypy、全部离线/数据库测试、固定 M7 基准复算、冻结 OpenAPI 校验、前端构建和 Compose 配置检查。GitHub Actions 使用同一入口，并另起完整 Compose 栈做冒烟测试。
 
-## M2 差异引擎
-
-M2 从 PostGIS 中读取两个已导入版本，按稳定 ID 和投影几何重叠匹配道路，持久化
-`diff_run` / `road_change`，并导出统一、前版和后版三个 GeoJSON 证据图层：
+只重新生成或验证发布证据：
 
 ```bash
-uv run alembic upgrade head
-make m2-real
+make m7-artifacts
+make m7-verify
 ```
 
-Heidelberg 真实验收识别 1,898 个变化组，其中 112 个拆分、11 个合并；拆分合并占
-变化组 6.48%，超过计划规定的 5% 实现门槛。阈值、人工复核样本、结果和限制见
-[`docs/m2-diff-engine.md`](docs/m2-diff-engine.md)。
+固定输入哈希、运行 ID 和基准结果位于 [reports/m7](reports/m7)。机器相关的耗时和内存单独记录，不作为逐毫秒的确定性断言。
 
-## M3 质量规则
+## 真实数据流程
 
-M3 运行 `RG001` 至 `RG203`，将问题持久化到 `validation_run` / `validation_issue`，并导出 JSON 和 GeoJSON 证据。阈值和道路等级白名单冻结在 `config/m0.yaml`：
+首个案例为 Heidelberg `8.6034,49.3538,8.7414,49.4438`，冻结时间为 2024-01-01 与 2025-01-01。真实提取不进入 Git；已验收的两版分别含 4,806 与 4,979 条道路要素。
 
 ```bash
-uv run alembic upgrade head
-uv run roadguard validate \
-  --baseline-version-id <baseline-uuid> \
-  --candidate-version-id <candidate-uuid> \
-  --out-dir .roadguard/m3/validation-v1
-make m3-integration
+uv run roadguard acquire \
+  --config config/m0.yaml \
+  --area heidelberg \
+  --out-dir .roadguard/runs/heidelberg-2024-2025
+
+uv run roadguard normalize \
+  --run-dir .roadguard/runs/heidelberg-2024-2025
+
+uv run roadguard load \
+  --normalized-dir .roadguard/runs/heidelberg-2024-2025/normalized
 ```
 
-黄金正常版本产生 0 个问题；故障版本稳定触发非法道路等级 `RG101` 和重复道路 `RG201`。每条记录包含规则、严重度、关联 source ID、实际值、期望值和 WGS84 证据几何。规则范围、初始严重度和验收结果见 [`docs/m3-quality-rules.md`](docs/m3-quality-rules.md)。
+之后使用 `roadguard diff`、`validate`、`analyze-graph` 和 `gate` 显式执行各阶段。完整命令、输出目录约束和干净环境复现步骤见 [复现指南](docs/reproduction.md)。
 
-## M4 网络影响与门禁
+## API 与界面
 
-M4 直接从规范化道路构建保留 source ID 的有向多重图，以固定种子选择基准可达 OD 对，运行 `RG301` 至 `RG303` 并聚合 M3/M4 结果：
+API 提供区域、版本、运行、变化、问题、指标、门禁和汇总报告查询。GeoJSON 接口支持稳定分页、bbox 与枚举筛选；无一致差异关联时返回明确的 `409 evidence_unavailable`，不会猜测其它运行。
 
-```bash
-uv run alembic upgrade head
-uv run roadguard analyze-graph \
-  --baseline-version-id <baseline-uuid> \
-  --candidate-version-id <candidate-uuid> \
-  --out-dir .roadguard/m4/graph-v1
-uv run roadguard gate \
-  --validation-run-id <validation-run-uuid> \
-  --graph-run-id <graph-run-uuid> \
-  --out-dir .roadguard/m4/gate-v1
-make m4-integration
-```
+- 人类可读契约：[docs/api.md](docs/api.md)
+- 冻结 OpenAPI：[docs/openapi.json](docs/openapi.json)
+- 在线 Swagger UI：<http://localhost:8080/docs>
 
-只删除 `way/1005` 的黄金故障保持 M3 `PASS`，但在 56 个固定可达 OD 对中产生 5 个显著绕行；`RG303` 回溯到该 source ID 并使最终门禁 `FAIL`。图运行、指标、问题和门禁均持久化，重复运行导出字节一致。阈值、制品和限制见 [`docs/m4-network-gate.md`](docs/m4-network-gate.md)。
+界面支持运行、门禁状态、变化类型、问题阶段与严重度筛选，并把当前状态写入 URL。OSM 栅格失败时，中性背景和 PostGIS GeoJSON 证据仍可用。
 
-## M5 故障评测
+## 发布材料
 
-`inject-faults` 不修改输入候选版本，在新目录生成七类单故障和一个默认有限组合：删除关键连接边、端点平移断点、复制道路段、翻转单行、非法道路等级、删除关键属性和异常几何位移。每个故障记录唯一 ID、种子、目标 source ID、预期规则和参数。
+- [三分钟演示脚本](docs/demo-script.md)
+- [三分钟演示成片](docs/assets/roadguard-mvp-demo.mp4)
+- [v0.1.0 发布说明](docs/releases/v0.1.0.md)
+- [固定黄金基准](reports/m7/benchmark.md)
+- [更新记录](CHANGELOG.md)
 
-```bash
-uv run roadguard inject-faults \
-  --candidate tests/fixtures/golden/candidate-normal.geojson \
-  --out-dir .roadguard/m5/faults-golden \
-  --analysis-crs EPSG:32631 \
-  --no-combination
-uv run roadguard benchmark \
-  --baseline tests/fixtures/golden/baseline.geojson \
-  --fault-dir .roadguard/m5/faults-golden \
-  --out-dir .roadguard/m5/evaluation-golden \
-  --analysis-crs EPSG:32631 \
-  --study-bbox=-0.01,-0.01,0.03,0.03 \
-  --manual-review tests/fixtures/golden/m5-normal-review.json
-```
+## 数据、许可与限制
 
-评测报告包含按故障类型和规则的检出率、注入到问题记录的匹配率、正常版本问题数、误报复核摘要、各阶段与全管线耗时、Python 峰值内存、数据量和可选 PostgreSQL 数据库大小。合成故障结果用于验证已知退化，不宣称真实错误的 precision/recall；完整结果和限制见 [`docs/m5-fault-evaluation.md`](docs/m5-fault-evaluation.md)。
+项目代码采用 [MIT License](LICENSE)。真实道路数据来自 OpenStreetMap，经 HeiGIT ohsome 提取，遵循 ODbL 1.0，并要求显示 `© OpenStreetMap contributors`。黄金 fixture 是项目自建的合成网络，不是真实 OSM 提取。
 
-## M6 API 与证据地图
+数据边界、冻结哈希与署名见 [数据与许可](docs/data-and-licensing.md)，直接依赖许可证见 [第三方声明](THIRD_PARTY_NOTICES.md)。MVP 只面向单个小型城区、批处理复核和距离权重道路图；误报模式与不支持场景见 [已知限制](docs/known-limitations.md)。
 
-一条命令会启动 PostGIS、迁移、三组确定性 demo、FastAPI 和 MapLibre Web：
-
-```bash
-make m6-up
-```
-
-打开 <http://localhost:8080>；API 文档位于 <http://localhost:8080/docs>。迁移与 seed 不需要手工执行，重复启动不会增加 demo 运行。可用 `make m6-smoke` 复验健康检查和首个运行查询，结束后运行 `make m6-down`。
-
-证据地图支持运行与门禁状态选择、变化/规则/严重度/阶段过滤、URL 状态恢复、GeoJSON 分页加载和点击详情。OSM 栅格不可用时，中性背景和 PostGIS 证据仍可查看。接口契约、固定运行 ID、Compose 验收与 Heidelberg 目标规模结果见 [`docs/m6-api-evidence-map.md`](docs/m6-api-evidence-map.md)。
-
-## 范围原则
-
-- MVP 只处理一个小型城区、可通行道路和少量冻结版本。
-- 先完成批处理和可验证结果，再考虑实时、分布式或机器学习能力。
-- 每项功能必须服务于数据版本审计、质量判断或求职作品展示。
-- 可选扩展只有在 MVP 达到发布标准后才进入开发。
-
-## 数据来源与限制
-
-首个案例使用 Heidelberg 的约 10 km × 10 km 区域，冻结时间为 2024-01-01 和 2025-01-01。道路过滤限定机动车网络及 `service=alley`，仅保留线状 OSM way。
-
-数据通过 ohsome 的 `/elementsFullHistory/geometry` 获取，并使用 `validFrom <= timestamp < validTo` 物化快照。当前环境中 ohsome `/elements/geometry` 返回 HTTP 403，因此 M0 明确使用 FullHistory，不在运行时静默切换数据源。
-
-提取数据遵循 ODbL 1.0 和 OSM/HeiGIT 署名要求，详见 [`docs/m0-data-probe.md`](docs/m0-data-probe.md)。
+完整范围和后续扩展入口见 [PLAN.md](PLAN.md)。

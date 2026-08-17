@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roadguard-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-mvp:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: roadguard
+          POSTGRES_USER: roadguard
+          POSTGRES_PASSWORD: roadguard
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U roadguard -d roadguard"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      ROADGUARD_DATABASE_URL: postgresql+psycopg://roadguard:roadguard@localhost:5432/roadguard
+      TMPDIR: /tmp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv sync --frozen --all-extras
+      - run: uv run alembic upgrade head
+      - run: make m7-ci
+
+  compose-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and smoke-test the complete stack
+        env:
+          COMPOSE_PROJECT_NAME: roadguard_m7_ci
+          ROADGUARD_WEB_PORT: "18080"
+          ROADGUARD_DB_PORT: "15432"
+        run: make mvp-smoke
+      - name: Capture service logs after failure
+        if: failure()
+        env:
+          COMPOSE_PROJECT_NAME: roadguard_m7_ci
+        run: docker compose logs --no-color api web seed migrate
+      - name: Stop the isolated stack
+        if: always()
+        env:
+          COMPOSE_PROJECT_NAME: roadguard_m7_ci
+        run: docker compose down --volumes

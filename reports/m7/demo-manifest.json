@@ -1,0 +1,95 @@
+{
+  "analysis_crs": "EPSG:32631",
+  "fixtures": [
+    {
+      "bytes": 2280,
+      "canonical_sha256": "871b96d89b4df7f63d6428b351cad23ff9a1a36810fbe361c0925784ca47b85e",
+      "feature_count": 8,
+      "path": "tests/fixtures/golden/baseline.geojson",
+      "sha256": "e87cae8592dac169065237c7f08f0d38eb395d32c1f51b5994fabdcc6cdaa05a"
+    },
+    {
+      "bytes": 2549,
+      "canonical_sha256": "cbd6cd517711e302dc946e3c8242ade4f2ab717fe1ca167f36dae3352780f516",
+      "feature_count": 9,
+      "path": "tests/fixtures/golden/candidate-normal.geojson",
+      "sha256": "8408dbb467cc97751a1a04e44cf5b7dc57fbbd4558845726f01febdf3acb48d4"
+    },
+    {
+      "bytes": 2283,
+      "canonical_sha256": "2fa551bdfbdd8c792d24eb4a9fc06fd955d643ca271a43b3d658329c73d0e2d9",
+      "feature_count": 8,
+      "path": "tests/fixtures/golden/candidate-fault.geojson",
+      "sha256": "5aa4c8af48b1fe335372bf2f644af1e854795309767658b37e17c53966277491"
+    },
+    {
+      "bytes": 2000,
+      "canonical_sha256": "488b79d32fa86c6bb97f37650871e65066ecd635a565fe43b216c38cd7944802",
+      "feature_count": 7,
+      "path": "tests/fixtures/golden/candidate-network-fault.geojson",
+      "sha256": "963db947b520bbd658467da6be2bb1a3a5aaba6c3efe3606a4ec4ffbce085e26"
+    },
+    {
+      "bytes": 236,
+      "path": "tests/fixtures/golden/m5-normal-review.json",
+      "sha256": "c626415f2bd0957034ec24aa4fb8202d3c7d84cb17431ca4dea8cd3bab97f991"
+    }
+  ],
+  "project_version": "0.1.0",
+  "runs": [
+    {
+      "candidate": "tests/fixtures/golden/candidate-normal.geojson",
+      "candidate_feature_count": 9,
+      "change_count": 2,
+      "issue_count": 0,
+      "name": "pass",
+      "run_id": "187c78bf-4f4f-58af-8781-d0124c42f2e4",
+      "status": "PASS"
+    },
+    {
+      "candidate": "tests/fixtures/golden/candidate-fault.geojson",
+      "candidate_feature_count": 8,
+      "change_count": 3,
+      "issue_count": 8,
+      "name": "validation-fault",
+      "run_id": "db08dc68-9bd7-5823-9638-591af7a6ea9e",
+      "status": "FAIL"
+    },
+    {
+      "candidate": "tests/fixtures/golden/candidate-network-fault.geojson",
+      "candidate_feature_count": 7,
+      "change_count": 1,
+      "issue_count": 6,
+      "name": "network-fault",
+      "run_id": "d948d88c-d7ed-5b8f-9ba2-1c930d272f47",
+      "status": "FAIL"
+    }
+  ],
+  "schema_version": "roadguard-m7-demo-manifest/v1",
+  "source_crs": "EPSG:4326",
+  "study_bbox": [
+    -0.01,
+    -0.01,
+    0.03,
+    0.03
+  ],
+  "subtitles": {
+    "bytes": 2805,
+    "format": "SubRip",
+    "path": "docs/assets/roadguard-mvp-demo.srt",
+    "sha256": "c970b2ec5f69f7aacbb3fdd554363524671edb1da8b5d1657e07a81c214d9883"
+  },
+  "video": {
+    "audio_channels": 1,
+    "audio_codec": "aac",
+    "audio_sample_rate_hz": 24000,
+    "bytes": 5931382,
+    "duration_seconds": 181.652,
+    "frames_per_second": 30,
+    "height": 1080,
+    "path": "docs/assets/roadguard-mvp-demo.mp4",
+    "sha256": "0dfb60a31191a05e730999b67b234b20c1709d2d4d85a29432d79e38f21175ad",
+    "video_codec": "h264",
+    "width": 1920
+  }
+}

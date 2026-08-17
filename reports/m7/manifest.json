@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "benchmark.md": {
+      "bytes": 1744,
+      "sha256": "6c2d8ba91c164c22765b967d650f3b639fa7326dc51af949eab7056be044f6e3"
+    },
+    "demo-manifest.json": {
+      "bytes": 3038,
+      "sha256": "c6cb2aba93ad4438026cb30cef5af8a7bb84881a5fb07ff832535bec1ae89748"
+    },
+    "golden-benchmark.json": {
+      "bytes": 9258,
+      "sha256": "6d79b3ad36626b48f120851e1e8cad8b70e73eb2a320665b7d23927c2c0ab756"
+    },
+    "performance.json": {
+      "bytes": 1033,
+      "sha256": "5b05c667f5017a61bbc0b39c578a5637ca979bd617fd00fea30ca5b32c5056bc"
+    }
+  },
+  "project_version": "0.1.0",
+  "schema_version": "roadguard-m7-release-artifacts/v1"
+}
