@@ -2,7 +2,7 @@
 
 RoadGuard 是一个面向道路网络版本更新的可审计质量门禁。系统接收同一地区的两个道路数据版本，生成结构化差异、质量退化、网络影响、发布结论和地图证据。
 
-M0 已通过验收：仓库骨架、无网络黄金样例，以及通过 ohsome FullHistory 获取 Heidelberg 冻结版本的可重复数据链路均已完成。下一入口是 M1 版本化导入；完整范围和里程碑见 [PLAN.md](PLAN.md)，实际验收结果见 [docs/m0-acceptance.md](docs/m0-acceptance.md)。
+M0 至 M4 已通过验收：可重复数据链路、版本化导入、要素差异、拆分合并识别、十条基础质量规则、固定 OD 网络影响与 `PASS/WARN/FAIL` 门禁均已完成。下一入口是 M5 故障评测；完整范围和里程碑见 [PLAN.md](PLAN.md)，M4 证据见 [`docs/m4-network-gate.md`](docs/m4-network-gate.md)。
 
 ## 核心交付
 
@@ -19,7 +19,7 @@ M0 已通过验收：仓库骨架、无网络黄金样例，以及通过 ohsome 
 需要 Python 3.11–3.13 和 [uv](https://docs.astral.sh/uv/)。
 
 ```bash
-uv sync --extra dev
+uv sync --all-extras
 uv run roadguard --version
 TMPDIR=/tmp uv run pytest
 uv run roadguard probe-data --config config/m0.yaml --out reports/m0/probe.json
@@ -52,6 +52,54 @@ uv run roadguard versions --area heidelberg
 导入支持重复运行，按确定性版本 UUID 和内容哈希去重；`roadguard feature` 和
 `roadguard features` 提供稳定 source id、bbox、道路等级和分页查询。M1 契约和验收
 记录见 [`docs/m1-versioned-import.md`](docs/m1-versioned-import.md)。
+
+## M2 差异引擎
+
+M2 从 PostGIS 中读取两个已导入版本，按稳定 ID 和投影几何重叠匹配道路，持久化
+`diff_run` / `road_change`，并导出统一、前版和后版三个 GeoJSON 证据图层：
+
+```bash
+uv run alembic upgrade head
+make m2-real
+```
+
+Heidelberg 真实验收识别 1,898 个变化组，其中 112 个拆分、11 个合并；拆分合并占
+变化组 6.48%，超过计划规定的 5% 实现门槛。阈值、人工复核样本、结果和限制见
+[`docs/m2-diff-engine.md`](docs/m2-diff-engine.md)。
+
+## M3 质量规则
+
+M3 运行 `RG001` 至 `RG203`，将问题持久化到 `validation_run` / `validation_issue`，并导出 JSON 和 GeoJSON 证据。阈值和道路等级白名单冻结在 `config/m0.yaml`：
+
+```bash
+uv run alembic upgrade head
+uv run roadguard validate \
+  --baseline-version-id <baseline-uuid> \
+  --candidate-version-id <candidate-uuid> \
+  --out-dir .roadguard/m3/validation-v1
+make m3-integration
+```
+
+黄金正常版本产生 0 个问题；故障版本稳定触发非法道路等级 `RG101` 和重复道路 `RG201`。每条记录包含规则、严重度、关联 source ID、实际值、期望值和 WGS84 证据几何。规则范围、初始严重度和验收结果见 [`docs/m3-quality-rules.md`](docs/m3-quality-rules.md)。
+
+## M4 网络影响与门禁
+
+M4 直接从规范化道路构建保留 source ID 的有向多重图，以固定种子选择基准可达 OD 对，运行 `RG301` 至 `RG303` 并聚合 M3/M4 结果：
+
+```bash
+uv run alembic upgrade head
+uv run roadguard analyze-graph \
+  --baseline-version-id <baseline-uuid> \
+  --candidate-version-id <candidate-uuid> \
+  --out-dir .roadguard/m4/graph-v1
+uv run roadguard gate \
+  --validation-run-id <validation-run-uuid> \
+  --graph-run-id <graph-run-uuid> \
+  --out-dir .roadguard/m4/gate-v1
+make m4-integration
+```
+
+只删除 `way/1005` 的黄金故障保持 M3 `PASS`，但在 56 个固定可达 OD 对中产生 5 个显著绕行；`RG303` 回溯到该 source ID 并使最终门禁 `FAIL`。图运行、指标、问题和门禁均持久化，重复运行导出字节一致。阈值、制品和限制见 [`docs/m4-network-gate.md`](docs/m4-network-gate.md)。
 
 ## 范围原则
 

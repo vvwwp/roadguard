@@ -81,6 +81,84 @@ class LicenseConfig(BaseModel):
     provider_text: str
 
 
+class DiffConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    geometry_tolerance_m: float = Field(default=3.0, gt=0, le=100)
+    overlap_buffer_m: float = Field(default=3.0, gt=0, le=100)
+    overlap_ratio: float = Field(default=0.8, gt=0, le=1)
+    grid_size_m: float = Field(default=500.0, gt=0, le=100_000)
+
+
+class ValidationConfig(BaseModel):
+    """Frozen thresholds and semantic allow-lists for M3 rules."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    allowed_road_classes: list[str] = Field(
+        default_factory=lambda: [
+            "motorway",
+            "motorway_link",
+            "trunk",
+            "trunk_link",
+            "primary",
+            "primary_link",
+            "secondary",
+            "secondary_link",
+            "tertiary",
+            "tertiary_link",
+            "unclassified",
+            "residential",
+            "living_street",
+            "service",
+        ],
+        min_length=1,
+    )
+    min_length_m: float = Field(default=1.0, ge=0, le=1000)
+    length_outlier_ratio: float = Field(default=5.0, gt=1, le=1000)
+    coordinate_buffer_m: float = Field(default=25.0, ge=0, le=1000)
+    near_miss_tolerance_m: float = Field(default=1.0, gt=0, le=100)
+    duplicate_overlap_ratio: float = Field(default=0.95, gt=0, le=1)
+    attribute_completeness_drop: float = Field(default=0.10, gt=0, le=1)
+    component_ratio_drop: float = Field(default=0.05, ge=0, le=1)
+
+    @field_validator("allowed_road_classes")
+    @classmethod
+    def unique_road_classes(cls, value: list[str]) -> list[str]:
+        normalized = [item.strip().lower() for item in value if item.strip()]
+        if len(set(normalized)) != len(normalized):
+            raise ValueError("allowed_road_classes must be unique")
+        if not normalized:
+            raise ValueError("allowed_road_classes must not be empty")
+        return normalized
+
+
+class GraphConfig(BaseModel):
+    """Frozen graph construction and network-impact thresholds for M4."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    endpoint_snap_tolerance_m: float = Field(default=0.5, gt=0, le=100)
+    min_edge_length_m: float = Field(default=1.0, ge=0, le=1000)
+    sample_pair_count: int = Field(default=300, ge=1, le=100_000)
+    sample_seed: int = Field(default=20260817, ge=0)
+    sample_snap_tolerance_m: float = Field(default=1.0, gt=0, le=1000)
+    route_stretch_ratio: float = Field(default=0.25, gt=0, le=100)
+    small_edit_max_ratio: float = Field(default=0.15, gt=0, le=1)
+    large_impact_pair_ratio: float = Field(default=0.02, gt=0, le=1)
+
+
+class GateConfig(BaseModel):
+    """Frozen aggregation policy for the M4 release gate."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    fail_on_validation_error: bool = True
+    fail_on_graph_error: bool = True
+    warn_on_validation_warning: bool = True
+    warn_on_graph_warning: bool = True
+
+
 class M0Config(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -91,6 +169,10 @@ class M0Config(BaseModel):
     source: SourceConfig
     snapshots: SnapshotConfig
     license: LicenseConfig
+    diff: DiffConfig = Field(default_factory=DiffConfig)
+    validation: ValidationConfig = Field(default_factory=ValidationConfig)
+    graph: GraphConfig = Field(default_factory=GraphConfig)
+    gate: GateConfig = Field(default_factory=GateConfig)
     areas: list[AreaConfig] = Field(min_length=1)
 
     @field_validator("areas")

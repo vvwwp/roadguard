@@ -1,0 +1,46 @@
+{
+  "schema_version": "m2-acceptance/v1",
+  "run_id": "05386ae2-9ea4-54bb-9564-d3f0aed23931",
+  "area_id": "heidelberg",
+  "baseline_version_id": "4270a5b6-ebad-5093-b335-7c682bc9d1de",
+  "candidate_version_id": "ab0e7c12-b2d0-5bca-a3e9-af746c27ce01",
+  "engine_version": "m2-diff-engine/v1",
+  "settings": {
+    "geometry_tolerance_m": 3.0,
+    "overlap_buffer_m": 3.0,
+    "overlap_ratio": 0.8,
+    "grid_size_m": 500.0
+  },
+  "results": {
+    "total_match_groups": 4876,
+    "changed_match_groups": 1898,
+    "added": 81,
+    "removed": 42,
+    "geometry_changed": 90,
+    "attribute_changed": 1480,
+    "geometry_and_attribute_changed": 82,
+    "split": 112,
+    "merge": 11,
+    "unchanged": 2978,
+    "split_merge_share_of_changed_groups": 0.06480505795574289,
+    "total_length_delta_m": 2501.361037961673,
+    "total_length_change_ratio": 0.004513161100073532
+  },
+  "manual_review": {
+    "sample_size": 10,
+    "high_confidence_sample_count": 8,
+    "boundary_candidate_count": 2,
+    "high_confidence_definition": "group coverage >= 0.95 and absolute length ratio <= 0.05",
+    "all_groups_high_confidence": {
+      "split": 103,
+      "merge": 11
+    }
+  },
+  "export_validation": {
+    "changes": 1898,
+    "before": 1817,
+    "after": 1856,
+    "empty_geometries": 0,
+    "invalid_geometries": 0
+  }
+}

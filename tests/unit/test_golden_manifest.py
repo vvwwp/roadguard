@@ -12,3 +12,5 @@ def test_golden_manifest_hashes_and_expected_counts() -> None:
         assert digest == entry["sha256"]
     assert manifest["expected"]["baseline_feature_count"] == 8
     assert manifest["expected"]["fault_feature_count"] == 8
+    assert manifest["expected"]["network_fault_feature_count"] == 7
+    assert manifest["expected"]["network_fault_gate"]["status"] == "FAIL"

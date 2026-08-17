@@ -11,10 +11,14 @@ import typer
 
 from roadguard import __version__
 from roadguard.config import load_config
+from roadguard.diff import DiffSettings, execute_diff
 from roadguard.errors import ContractError, RoadGuardError
+from roadguard.gate import GateSettings, execute_gate
+from roadguard.graph import GraphSettings, execute_graph_analysis
 from roadguard.normalization import normalize_run
 from roadguard.pipeline import acquire, probe_data
 from roadguard.storage import get_feature, list_versions, load_normalized, query_features
+from roadguard.validation import ValidationSettings, execute_validation
 
 app = typer.Typer(
     name="roadguard",
@@ -197,3 +201,129 @@ def features_command(
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(code=getattr(exc, "exit_code", 2)) from exc
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+
+
+@app.command("diff")
+def diff_command(
+    baseline_version_id: Annotated[str, typer.Option("--baseline-version-id")],
+    candidate_version_id: Annotated[str, typer.Option("--candidate-version-id")],
+    out_dir: Annotated[Path, typer.Option("--out-dir", help="New M2 diff artifact directory.")],
+    config: Annotated[Path, typer.Option("--config", help="Path to YAML configuration.")] = Path(
+        "config/m0.yaml"
+    ),
+    database_url: Annotated[
+        str | None, typer.Option("--database-url", envvar="ROADGUARD_DATABASE_URL")
+    ] = None,
+) -> None:
+    """Compute, persist, and export a version-to-version road diff."""
+    try:
+        loaded_config = load_config(config)
+        settings = DiffSettings(**loaded_config.diff.model_dump())
+        result = execute_diff(
+            _parse_version(baseline_version_id),
+            _parse_version(candidate_version_id),
+            out_dir,
+            settings=settings,
+            database_url=database_url,
+        )
+    except RoadGuardError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=exc.exit_code) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+
+
+@app.command("validate")
+def validate_command(
+    baseline_version_id: Annotated[str, typer.Option("--baseline-version-id")],
+    candidate_version_id: Annotated[str, typer.Option("--candidate-version-id")],
+    out_dir: Annotated[
+        Path, typer.Option("--out-dir", help="New M3 validation artifact directory.")
+    ],
+    config: Annotated[Path, typer.Option("--config", help="Path to YAML configuration.")] = Path(
+        "config/m0.yaml"
+    ),
+    database_url: Annotated[
+        str | None, typer.Option("--database-url", envvar="ROADGUARD_DATABASE_URL")
+    ] = None,
+    diff_run_id: Annotated[str | None, typer.Option("--diff-run-id")] = None,
+) -> None:
+    """Run RG001-RG203 against two imported dataset versions."""
+    try:
+        loaded_config = load_config(config)
+        settings = ValidationSettings.from_mapping(loaded_config.validation.model_dump())
+        result = execute_validation(
+            _parse_version(baseline_version_id),
+            _parse_version(candidate_version_id),
+            out_dir,
+            settings=settings,
+            database_url=database_url,
+            diff_run_id=None if diff_run_id is None else _parse_version(diff_run_id),
+        )
+    except RoadGuardError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=exc.exit_code) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+
+
+@app.command("analyze-graph")
+def analyze_graph_command(
+    baseline_version_id: Annotated[str, typer.Option("--baseline-version-id")],
+    candidate_version_id: Annotated[str, typer.Option("--candidate-version-id")],
+    out_dir: Annotated[
+        Path, typer.Option("--out-dir", help="New M4 graph-analysis artifact directory.")
+    ],
+    config: Annotated[Path, typer.Option("--config", help="Path to YAML configuration.")] = Path(
+        "config/m0.yaml"
+    ),
+    database_url: Annotated[
+        str | None, typer.Option("--database-url", envvar="ROADGUARD_DATABASE_URL")
+    ] = None,
+    diff_run_id: Annotated[str | None, typer.Option("--diff-run-id")] = None,
+) -> None:
+    """Build both road graphs and run RG301-RG303 on fixed OD pairs."""
+    try:
+        loaded_config = load_config(config)
+        settings = GraphSettings.from_mapping(loaded_config.graph.model_dump())
+        result = execute_graph_analysis(
+            _parse_version(baseline_version_id),
+            _parse_version(candidate_version_id),
+            out_dir,
+            settings=settings,
+            database_url=database_url,
+            diff_run_id=None if diff_run_id is None else _parse_version(diff_run_id),
+        )
+    except RoadGuardError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=exc.exit_code) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+
+
+@app.command("gate")
+def gate_command(
+    validation_run_id: Annotated[str, typer.Option("--validation-run-id")],
+    graph_run_id: Annotated[str, typer.Option("--graph-run-id")],
+    out_dir: Annotated[Path, typer.Option("--out-dir", help="New M4 gate artifact directory.")],
+    config: Annotated[Path, typer.Option("--config", help="Path to YAML configuration.")] = Path(
+        "config/m0.yaml"
+    ),
+    database_url: Annotated[
+        str | None, typer.Option("--database-url", envvar="ROADGUARD_DATABASE_URL")
+    ] = None,
+) -> None:
+    """Aggregate persisted M3 and M4 findings into PASS, WARN, or FAIL."""
+    try:
+        loaded_config = load_config(config)
+        settings = GateSettings.from_mapping(loaded_config.gate.model_dump())
+        result = execute_gate(
+            _parse_version(validation_run_id),
+            _parse_version(graph_run_id),
+            out_dir,
+            settings=settings,
+            database_url=database_url,
+        )
+    except RoadGuardError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=exc.exit_code) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+    if result["status"] == "FAIL":
+        raise typer.Exit(code=1)

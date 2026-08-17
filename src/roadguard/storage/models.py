@@ -108,3 +108,296 @@ class RoadFeature(Base):
         Geometry("LINESTRING", srid=4326, spatial_index=False), nullable=False
     )
     length_m: Mapped[float] = mapped_column(Double, nullable=False)
+
+
+class DiffRun(Base):
+    __tablename__ = "diff_run"
+    __table_args__ = (
+        UniqueConstraint(
+            "baseline_version_id",
+            "candidate_version_id",
+            "settings_sha256",
+            name="uq_diff_run_identity",
+        ),
+        CheckConstraint(
+            "baseline_version_id <> candidate_version_id",
+            name="ck_diff_run_distinct_versions",
+        ),
+        CheckConstraint("change_count >= 0", name="ck_diff_run_change_count"),
+        Index("ix_diff_run_versions", "baseline_version_id", "candidate_version_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    baseline_version_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("dataset_version.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    candidate_version_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("dataset_version.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    settings_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    settings: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    change_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class ValidationRun(Base):
+    __tablename__ = "validation_run"
+    __table_args__ = (
+        UniqueConstraint(
+            "baseline_version_id",
+            "candidate_version_id",
+            "settings_sha256",
+            name="uq_validation_run_identity",
+        ),
+        CheckConstraint(
+            "baseline_version_id <> candidate_version_id",
+            name="ck_validation_run_distinct_versions",
+        ),
+        CheckConstraint("issue_count >= 0", name="ck_validation_run_issue_count"),
+        Index("ix_validation_run_versions", "baseline_version_id", "candidate_version_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    baseline_version_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("dataset_version.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    candidate_version_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("dataset_version.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    diff_run_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("diff_run.id", ondelete="SET NULL")
+    )
+    settings_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    settings: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    status: Mapped[str] = mapped_column(String(24), nullable=False)
+    issue_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class ValidationIssue(Base):
+    __tablename__ = "validation_issue"
+    __table_args__ = (
+        Index("ix_validation_issue_run_rule", "validation_run_id", "rule_id"),
+        Index("ix_validation_issue_run_severity", "validation_run_id", "severity"),
+        Index(
+            "ix_validation_issue_evidence_geometry_gist",
+            "evidence_geometry",
+            postgresql_using="gist",
+        ),
+        CheckConstraint(
+            "severity IN ('error', 'warning')",
+            name="ck_validation_issue_severity",
+        ),
+        CheckConstraint(
+            "rule_id IN ("
+            "'RG001_REQUIRED_ID', 'RG002_GEOMETRY_VALID', 'RG003_COORDINATE_BOUNDS', "
+            "'RG004_LENGTH_OUTLIER', 'RG101_ROAD_CLASS_VALID', 'RG102_ONEWAY_TRANSITION', "
+            "'RG103_ATTRIBUTE_REGRESSION', 'RG201_DUPLICATE_SEGMENT', "
+            "'RG202_NEAR_MISS_ENDPOINT', 'RG203_COMPONENT_REGRESSION')",
+            name="ck_validation_issue_rule_id",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    validation_run_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("validation_run.id", ondelete="CASCADE"), nullable=False
+    )
+    rule_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    severity: Mapped[str] = mapped_column(String(16), nullable=False)
+    feature_source_ids: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    actual: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    expected: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    evidence_geometry: Mapped[Any | None] = mapped_column(
+        Geometry("GEOMETRY", srid=4326, spatial_index=False)
+    )
+
+
+class RoadChange(Base):
+    __tablename__ = "road_change"
+    __table_args__ = (
+        Index("ix_road_change_run_type", "diff_run_id", "change_type"),
+        Index("ix_road_change_run_grid", "diff_run_id", "grid_cell"),
+        Index("ix_road_change_before_geometry_gist", "before_geometry", postgresql_using="gist"),
+        Index("ix_road_change_after_geometry_gist", "after_geometry", postgresql_using="gist"),
+        CheckConstraint(
+            "change_type IN ('added', 'removed', 'geometry_changed', 'attribute_changed', "
+            "'geometry_and_attribute_changed', 'split', 'merge', 'unchanged')",
+            name="ck_road_change_type",
+        ),
+        CheckConstraint(
+            "match_level IN ('id_match', 'geometry_overlap', 'unmatched')",
+            name="ck_road_change_match_level",
+        ),
+        CheckConstraint(
+            "match_direction IN ('one_to_one', 'one_to_many', 'many_to_one', "
+            "'baseline_only', 'candidate_only')",
+            name="ck_road_change_match_direction",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    diff_run_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("diff_run.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    match_group_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
+    change_type: Mapped[str] = mapped_column(String(48), nullable=False)
+    match_level: Mapped[str] = mapped_column(String(24), nullable=False)
+    match_direction: Mapped[str] = mapped_column(String(24), nullable=False)
+    baseline_source_ids: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    candidate_source_ids: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    changed_fields: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    hausdorff_distance_m: Mapped[float | None] = mapped_column(Double)
+    length_change_ratio: Mapped[float | None] = mapped_column(Double)
+    grid_cell: Mapped[str] = mapped_column(Text, nullable=False)
+    before_geometry: Mapped[Any | None] = mapped_column(
+        Geometry("MULTILINESTRING", srid=4326, spatial_index=False)
+    )
+    after_geometry: Mapped[Any | None] = mapped_column(
+        Geometry("MULTILINESTRING", srid=4326, spatial_index=False)
+    )
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+
+
+class GraphRun(Base):
+    __tablename__ = "graph_run"
+    __table_args__ = (
+        UniqueConstraint(
+            "baseline_version_id",
+            "candidate_version_id",
+            "settings_sha256",
+            name="uq_graph_run_identity",
+        ),
+        CheckConstraint(
+            "baseline_version_id <> candidate_version_id",
+            name="ck_graph_run_distinct_versions",
+        ),
+        CheckConstraint("issue_count >= 0", name="ck_graph_run_issue_count"),
+        Index("ix_graph_run_versions", "baseline_version_id", "candidate_version_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    baseline_version_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("dataset_version.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    candidate_version_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("dataset_version.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    diff_run_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("diff_run.id", ondelete="SET NULL")
+    )
+    settings_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    settings: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    issue_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class GraphIssue(Base):
+    __tablename__ = "graph_issue"
+    __table_args__ = (
+        Index("ix_graph_issue_run_rule", "graph_run_id", "rule_id"),
+        Index("ix_graph_issue_run_severity", "graph_run_id", "severity"),
+        Index(
+            "ix_graph_issue_evidence_geometry_gist",
+            "evidence_geometry",
+            postgresql_using="gist",
+        ),
+        CheckConstraint(
+            "severity IN ('error', 'warning')",
+            name="ck_graph_issue_severity",
+        ),
+        CheckConstraint(
+            "rule_id IN ('RG301_REACHABILITY_LOSS', 'RG302_ROUTE_STRETCH', "
+            "'RG303_SMALL_EDIT_LARGE_IMPACT')",
+            name="ck_graph_issue_rule_id",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    graph_run_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("graph_run.id", ondelete="CASCADE"), nullable=False
+    )
+    rule_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    severity: Mapped[str] = mapped_column(String(16), nullable=False)
+    feature_source_ids: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    actual: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    expected: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    evidence_geometry: Mapped[Any | None] = mapped_column(
+        Geometry("GEOMETRY", srid=4326, spatial_index=False)
+    )
+
+
+class MetricResult(Base):
+    __tablename__ = "metric_result"
+    __table_args__ = (
+        UniqueConstraint("graph_run_id", "metric_name", name="uq_metric_result_run_name"),
+        Index("ix_metric_result_run", "graph_run_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    graph_run_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("graph_run.id", ondelete="CASCADE"), nullable=False
+    )
+    metric_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    dimensions: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    value: Mapped[float] = mapped_column(Double, nullable=False)
+    unit: Mapped[str] = mapped_column(String(32), nullable=False)
+    parameters: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+
+
+class GateResult(Base):
+    __tablename__ = "gate_result"
+    __table_args__ = (
+        UniqueConstraint(
+            "validation_run_id",
+            "graph_run_id",
+            "settings_sha256",
+            name="uq_gate_result_identity",
+        ),
+        CheckConstraint("status IN ('PASS', 'WARN', 'FAIL')", name="ck_gate_result_status"),
+        Index("ix_gate_result_status", "status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    validation_run_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("validation_run.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    graph_run_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("graph_run.id", ondelete="RESTRICT"), nullable=False
+    )
+    settings_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    settings: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    status: Mapped[str] = mapped_column(String(8), nullable=False)
+    triggered_rules: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )

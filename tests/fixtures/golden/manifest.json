@@ -13,17 +13,70 @@
     "fault": {
       "path": "candidate-fault.geojson",
       "sha256": "5aa4c8af48b1fe335372bf2f644af1e854795309767658b37e17c53966277491"
+    },
+    "network_fault": {
+      "path": "candidate-network-fault.geojson",
+      "sha256": "963db947b520bbd658467da6be2bb1a3a5aaba6c3efe3606a4ec4ffbce085e26"
     }
   },
   "expected": {
     "baseline_feature_count": 8,
     "normal_feature_count": 9,
     "fault_feature_count": 8,
+    "network_fault_feature_count": 7,
     "fault_labels": [
       "deleted_bridge",
       "duplicate_segment",
       "invalid_road_class",
       "geometry_endpoint_shift"
-    ]
+    ],
+    "normal_diff": {
+      "added": 1,
+      "removed": 0,
+      "geometry_changed": 0,
+      "attribute_changed": 1,
+      "geometry_and_attribute_changed": 0,
+      "split": 0,
+      "merge": 0,
+      "unchanged": 7
+    },
+    "fault_diff": {
+      "added": 1,
+      "removed": 1,
+      "geometry_changed": 0,
+      "attribute_changed": 1,
+      "geometry_and_attribute_changed": 0,
+      "split": 0,
+      "merge": 0,
+      "unchanged": 6
+    },
+    "normal_validation": {
+      "status": "PASS",
+      "rule_counts": {}
+    },
+    "fault_validation": {
+      "status": "FAIL",
+      "rule_counts": {
+        "RG101_ROAD_CLASS_VALID": 1,
+        "RG201_DUPLICATE_SEGMENT": 1
+      }
+    },
+    "network_fault_validation": {
+      "status": "PASS",
+      "rule_counts": {}
+    },
+    "network_fault_graph": {
+      "rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "selected_pair_count": 56,
+      "route_stretch_pair_count": 5,
+      "attributed_source_id": "way/1005"
+    },
+    "network_fault_gate": {
+      "status": "FAIL",
+      "blocking_rule": "RG303_SMALL_EDIT_LARGE_IMPACT"
+    }
   }
 }

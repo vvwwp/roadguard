@@ -24,6 +24,44 @@ license:
   attribution_url: "https://ohsome.org/copyrights"
   provider_text: "Aggregated/extracted through ohsome by HeiGIT"
 
+# Calibrated against Heidelberg 2024 -> 2025 in M2. Distances are measured in
+# each study area's projected analysis CRS.
+diff:
+  geometry_tolerance_m: 3.0
+  overlap_buffer_m: 3.0
+  overlap_ratio: 0.8
+  grid_size_m: 500.0
+
+# Frozen M3 quality-rule thresholds. Distances are measured in each area's
+# projected analysis CRS; the allow-list follows the road filter above.
+validation:
+  allowed_road_classes: [motorway, motorway_link, trunk, trunk_link, primary, primary_link, secondary, secondary_link, tertiary, tertiary_link, unclassified, residential, living_street, service]
+  min_length_m: 1.0
+  length_outlier_ratio: 5.0
+  coordinate_buffer_m: 25.0
+  near_miss_tolerance_m: 1.0
+  duplicate_overlap_ratio: 0.95
+  attribute_completeness_drop: 0.10
+  component_ratio_drop: 0.05
+
+# Frozen M4 graph and impact thresholds. The 300 OD pairs are selected from
+# baseline-reachable ordered pairs using a stable hash seeded below.
+graph:
+  endpoint_snap_tolerance_m: 0.5
+  min_edge_length_m: 1.0
+  sample_pair_count: 300
+  sample_seed: 20260817
+  sample_snap_tolerance_m: 1.0
+  route_stretch_ratio: 0.25
+  small_edit_max_ratio: 0.15
+  large_impact_pair_ratio: 0.02
+
+gate:
+  fail_on_validation_error: true
+  fail_on_graph_error: true
+  warn_on_validation_warning: true
+  warn_on_graph_warning: true
+
 areas:
   - id: heidelberg
     name: Heidelberg
