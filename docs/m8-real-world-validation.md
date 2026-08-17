@@ -2,7 +2,7 @@
 
 日期：2026-08-17
 
-M8 的目标是验证判断边界、复核真实问题并让外部使用路径可重复，而不是扩大功能清单。原始 OSM FullHistory 和 GeoParquet 保留在本地 `.roadguard/`，仓库只提交配置、内容哈希、计数、issue 身份、阶段 manifest 哈希和可重建命令。
+M8 的目标是验证判断边界、复核真实问题并让外部使用路径可重复，而不是扩大功能清单。严格执行补充形成 `v0.2.0rc1`：原始 OSM FullHistory 和 GeoParquet 保留在本地 `.roadguard/`，仓库只提交配置、内容哈希、计数、issue 身份、阶段 manifest 哈希和可重建命令。
 
 ## 验收总览
 
@@ -10,7 +10,7 @@ M8 的目标是验证判断边界、复核真实问题并让外部使用路径�
 |---|---|---|
 | 规则与图语义 | `tests/unit/test_validation_rules.py`、`tests/unit/test_graph_engine.py`、迁移 `0005_m8` | 通过 |
 | 99 条 calibration 逐项复核 | `reports/m8/heidelberg-2024-2025-original-review.json` | 99/99 有稳定身份和结论 |
-| 时间与空间 holdout | `reports/m8/real-world-validation.json`、`reports/m8/holdout-review.json` | 两个首跑、最终管线和报告均可追溯 |
+| 时间与空间 holdout | `reports/m8/real-world-validation.json`、`reports/m8/holdout-review.json` | 三个首跑、最终管线和报告均可追溯 |
 | 实际使用与审计 | `roadguard run/report`、`src/roadguard/build.py`、处置 JSON | 通过 |
 | 开源就绪 | `.github/workflows/ci.yml`、`scripts/browser_smoke.sh`、README/贡献/安全材料 | 通过 |
 
@@ -30,7 +30,7 @@ M8 的目标是验证判断边界、复核真实问题并让外部使用路径�
 - 15 条 `legitimate_edit`：含 OSM changeset、survey/local knowledge 或明确施工说明；
 - 15 条 `insufficient_information`：证据不足以确认 defect 或 false positive，保留为非阻断 warning。
 
-修正后的 final pipeline manifest 位于 `.roadguard/m8/heidelberg-2024-2025-pipeline-final/`（真实数据不入 Git），gate `54ac6da3-b256-59dc-8d2d-0c5b9aa464fb` 为 `WARN`：30 条 validation warning、1 条 `RG304` warning，报告计数为 1,898 changes / 31 issues。原始 99 条没有被删除或重写。
+修正后的 final pipeline manifest 位于 `.roadguard/m8/heidelberg-2024-2025-pipeline-final-rc1/`（真实数据不入 Git），gate `54ac6da3-b256-59dc-8d2d-0c5b9aa464fb` 为 `WARN`：30 条 validation warning、1 条 `RG304` warning，报告计数为 1,898 changes / 31 issues。原始 99 条没有被删除或重写。
 
 `fb05c5a8-d5a6-5a6b-9747-1ef8a5052f3f` 是 build provenance 接入前的 reviewed gate；`54ac6da3…` 是最终 contract 和 build identity 下的可复建 gate，二者差异记录在 `reports/m8/real-world-validation.json`。
 
@@ -55,11 +55,19 @@ M8 的目标是验证判断边界、复核真实问题并让外部使用路径�
 
 首跑 `FAIL` 和最终 `WARN` 都有独立 gate、report 与 manifest，未覆盖首跑证据，也没有修改全局 RG201 阈值。
 
+### Seattle spatial holdout
+
+配置：`config/m8-seattle-2024-2025.yaml`，2024-01-01→2025-01-01，8,956→9,114 features。
+
+- 首跑：gate `51edacd6-224c-55d1-9735-2f197b3bc413`，`WARN`，7,168 changes / 27 issues；26 validation warnings + 1 mapping-loss warning。
+- final：使用同一冻结输入和相同配置重跑，gate ID 与核心计数保持不变，`WARN`；没有处置、阈值修改或人工删除。
+- 首跑 pipeline 保留在 `.roadguard/m8/holdout-seattle-2024-2025-pipeline-first/`，final pipeline 保留在 `.roadguard/m8/holdout-seattle-2024-2025-pipeline-final/`。
+
 ## 运行与报告审计
 
 `roadguard run` 支持已导入版本 UUID 对或 `--normalized-dir`，顺序执行 diff→validate→graph→gate，`FAIL` 返回退出码 1，`PASS/WARN` 返回 0。`roadguard report` 复用 API `run_report` 查询，生成 `report.json`、`report.csv`、`report.md`，测试验证 counts 与 API 的 `page.total` 一致。
 
-每个最终阶段 manifest 写入项目版本、Git commit、dirty 状态、源码内容派生的 `build_identity_sha256`、配置/engine contract 和输入制品哈希。build identity 不参与阶段 UUID，所以同一干净构建重复运行仍保持确定性；dirty 状态和 identity 会被审计记录。
+每个最终阶段 manifest 写入项目版本、Git commit、dirty 状态、源码内容派生的 `build_identity_sha256`、配置/engine contract 和输入制品哈希。M8 `v0.2.0rc1` 的 calibration 与三个 holdout final pipeline 均验证为 `git_dirty=false`，并共享干净提交 `a94db34c` 的 build identity。build identity 不参与阶段 UUID，所以同一干净构建重复运行仍保持确定性；dirty 状态和 identity 会被审计记录。
 
 ## 自动化验收
 
@@ -79,7 +87,7 @@ CI 的 Chromium CLI 冒烟覆盖桌面和 390×844 移动视口：运行选择�
 
 ## Claim boundary and residual risk
 
-M8 synthetic benchmark 是 8 个场景、9 个声明 fault occurrence，9/9 检出；这不是所有真实道路错误的 precision/recall。真实 holdout 的 20 和 87 条 finding 是候选异常与复核证据，不是自动修复建议。当前图仍使用距离权重、固定 OD、无转向限制；缺失层级标签、复杂立交、整城规模、增量计算、认证、高可用、备份和公网部署仍不支持。
+M8 synthetic benchmark 是 8 个场景、9 个声明 fault occurrence，9/9 检出；这不是所有真实道路错误的 precision/recall。真实 holdout 的 20、87 和 27 条 finding 是候选异常与复核证据，不是自动修复建议；其中 `insufficient_information` 是基于冻结几何和标签的保守 triage，不是独立金标准标签。当前图仍使用距离权重、固定 OD、无转向限制；缺失层级标签、复杂立交、整城规模、增量计算、认证、高可用、备份和公网部署仍不支持。
 
 证据包清单和验证命令：
 
@@ -87,4 +95,4 @@ M8 synthetic benchmark 是 8 个场景、9 个声明 fault occurrence，9/9 检�
 make m8-verify
 ```
 
-该命令会校验 99 条 calibration、107 条 holdout、处置计数、有界 ratio、M8 黄金基准、全部报告哈希和冻结 OpenAPI。
+该命令会校验 99 条 calibration、134 条 holdout、三个 holdout 的首跑/最终状态、clean build provenance、处置计数、有界 ratio、M8 黄金基准、全部报告哈希和冻结 OpenAPI。

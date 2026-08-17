@@ -4,6 +4,7 @@ from unittest.mock import MagicMock
 import pytest
 from fastapi.testclient import TestClient
 
+from roadguard import __version__
 from roadguard.api import create_app
 
 
@@ -46,3 +47,10 @@ def test_invalid_bbox_uses_uniform_domain_error(client: TestClient) -> None:
             "message": "bbox must be min_lon,min_lat,max_lon,max_lat",
         }
     }
+
+
+def test_api_version_matches_package_version(client: TestClient) -> None:
+    with client:
+        response = client.get("/openapi.json")
+    assert response.status_code == 200
+    assert response.json()["info"]["version"] == __version__

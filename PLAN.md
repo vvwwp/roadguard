@@ -1,6 +1,6 @@
 # RoadGuard 项目计划
 
-> 当前状态（2026-08-17）：M0 至 M7 已全部完成验收，RoadGuard MVP 以 `v0.1.0` 发布；M8“真实世界验证加固与开源就绪”正在实施。M8 不增加展示性范围，集中修复真实 Heidelberg 暴露的边界、重复段和 OD 映射语义，建立人工复核与独立 holdout 证据，并补齐完整运行入口、构建版本审计和浏览器 CI。M7 完成证据见 `docs/m7-mvp-release.md`，M8 只能按本计划的独立完成条件验收。
+> 当前状态（2026-08-17）：M0 至 M7 已全部完成验收，RoadGuard MVP 以 `v0.1.0` 发布；M8 已按严格执行补充完成并形成 `v0.2.0rc1` 预发布基线。M8 不增加展示性范围，集中修复真实 Heidelberg 暴露的边界、重复段和 OD 映射语义，建立人工复核、三个独立 holdout、干净构建审计和浏览器 CI。M7 完成证据见 `docs/m7-mvp-release.md`，M8 只能按本计划的独立完成条件验收。
 
 ## 1. 项目定义
 
@@ -565,9 +565,9 @@ M8 的目标不是扩大功能清单，而是把“确定性 demo 可工作”�
    - 对 Heidelberg 2024→2025 当前 99 条 M3 问题逐条给出稳定身份、规则、分类、理由和复核状态；分类至少区分确认问题、合法编辑、边界/算法误报和信息不足。
    - 修正后重新执行完整真实管线，保存前后规则计数、门禁变化和残余问题复核；不得用删除问题记录或放宽全局门禁掩盖误报。
 3. **独立 holdout 验证**
-   - 冻结一个未用于现有阈值校准的 Heidelberg 不同时间段，以及一个第二城市的同等规模时间段。
+   - 冻结一个未用于现有阈值校准的 Heidelberg 不同时间段，以及 Berlin、Seattle 两个第二城市空间时间段。
    - 第一次运行结果先保存再讨论阈值；任何后续参数修改都记录它影响了哪个 calibration/holdout 集，禁止把 holdout 反复调成黄金样例。
-   - 两个 holdout 都必须完成 acquire 后的 normalize、load、diff、validate、graph、gate 和 report；真实原始数据继续不进入 Git，仓库保存配置、内容哈希、计数、复核摘要和可重建命令。
+   - 三个 holdout 都必须完成 acquire 后的 normalize、load、diff、validate、graph、gate 和 report；真实原始数据继续不进入 Git，仓库保存配置、内容哈希、计数、复核摘要和可重建命令。
 4. **实际使用与审计链路**
    - 实现 `roadguard run`，从已规范化输入或版本对一次编排 diff→validate→graph→gate，保留阶段级可重跑能力和明确退出码。
    - 实现 `roadguard report`，从持久化运行生成机器可读 JSON、CSV 和 Markdown 摘要，计数必须与 API 一致。
@@ -583,13 +583,13 @@ M8 完成条件：
 - 新增边界、短线、层级和 OD 映射损失回归测试，且旧黄金故障仍按预期检出。
 - 所有对外输出的 overlap/ratio 字段满足声明范围，验证脚本会拒绝越界值。
 - Heidelberg 2024→2025 的原 99 条问题全部有复核结论；修正后所有阻断项都有可检查的人工或规则依据，不再包含已知边界/算法伪影。
-- 两个独立 holdout 的首次运行证据、最终运行证据和参数变更记录完整；任何 `FAIL` 均有复核摘要，不能只报告计数。
+- 三个独立 holdout 的首次运行证据、最终运行证据和参数变更记录完整；任何 `FAIL` 均有复核摘要，不能只报告计数。
 - `roadguard run` 与逐阶段命令在黄金样例上生成相同运行身份和核心结果；`roadguard report` 与 API 核心计数一致。
-- 运行清单能够追溯输入内容、配置、engine contract 和代码/构建身份；干净检出重复运行的确定性测试通过。
+- 运行清单能够追溯输入内容、配置、engine contract 和代码/构建身份；所有 calibration/final pipeline 的 `project_version=0.2.0rc1` 且 `git_dirty=false`，干净检出重复运行的确定性测试通过。
 - 离线/PostGIS/Compose/浏览器 CI、M8 证据验证器和干净环境复现全部通过。
 - `docs/m8-real-world-validation.md` 逐项列出以上证据、失败记录、残余限制和公开声明边界。
 
-验收结论与逐项证据见 [`docs/m8-real-world-validation.md`](docs/m8-real-world-validation.md)。M8 的首跑 FAIL、处置后 WARN、holdout 参数历史、构建身份、报告/API 对齐、离线/PostGIS/Compose/浏览器 CI 均已保留可重建证据；原始 OSM 文件仍不进入 Git。
+验收结论与逐项证据见 [`docs/m8-real-world-validation.md`](docs/m8-real-world-validation.md)。M8 的首跑 FAIL、处置后 WARN、三个 holdout 参数历史、clean build identity、报告/API 对齐、离线/PostGIS/Compose/浏览器 CI 均已保留可重建证据；原始 OSM 文件仍不进入 Git。
 
 执行纪律：
 

@@ -28,12 +28,13 @@ ohsome 可能改变 feature 顺序，因此 FullHistory 的文件哈希用于完
 
 ## M8 独立 holdout
 
-M8 新增两个未用于规则修正的冻结验证集，使用相同的 OSM/ohsome 许可和分发边界：
+M8 严格执行新增三个未用于规则修正的冻结验证集，使用相同的 OSM/ohsome 许可和分发边界：
 
 | 数据集 | bbox | 时间 | 要素数 |
 |---|---|---|---:|
 | Heidelberg temporal holdout | `8.6034,49.3538,8.7414,49.4438` | 2023-01-01→2024-01-01 | 4,753→4,806 |
 | Berlin spatial holdout | `13.3315,52.4750,13.4785,52.5650` | 2024-01-01→2025-01-01 | 15,233→15,732 |
+| Seattle spatial holdout | `-122.3986,47.5612,-122.2656,47.6512` | 2024-01-01→2025-01-01 | 8,956→9,114 |
 
 原始文件不进 Git。`reports/m8/real-world-validation.json` 保存 FullHistory、快照、规范化内容和阶段 manifest 的 SHA-256、计数、配置与重建命令；`reports/m8/manifest.json` 再保护这些小型证据文件。
 

@@ -10,19 +10,19 @@
     "final_graph_issue_count": 1,
     "final_pipeline": {
       "build": {
-        "build_identity_sha256": "c24fcebd063283b49d5dfde57e250bb17f38ddec0bc1470b58f8d21daef4e9d9",
-        "git_commit": "2b03e4fc57bfe3301ad1e36b08399f8e43912625",
-        "git_dirty": true,
+        "build_identity_sha256": "46546481775a3f64f93f3bdf915e2253ffb888de13d701de3982d4a772250ec5",
+        "git_commit": "a94db34c498817de9e1e82f6f417677ce96d35c9",
+        "git_dirty": false,
         "identity_scope": [
           "src/roadguard",
           "migrations",
           "pyproject.toml",
           "uv.lock"
         ],
-        "project_version": "0.1.0",
+        "project_version": "0.2.0rc1",
         "schema_version": "roadguard-build/v1"
       },
-      "config_sha256": "54ac27e7d33dac3b2ec4a021e85bd64d90cb1b5f40ccae9a42e6d17434c2319a",
+      "config_sha256": "dd460a46cfef8a9fbe1206ed76a2d48e9b0e6e5f05f0316002dcb273699b695f",
       "gate_summary": {
         "disposition_count": 0,
         "downgraded_finding_count": 0,
@@ -46,14 +46,14 @@
         "triggered_rule_count": 4,
         "waived_finding_count": 0
       },
-      "manifest_sha256": "3f8ef308bb5ea481aea8e5b19b33ed67cb3f63907e1149b200b232f2f9548f36",
+      "manifest_sha256": "11ddb8aa43dae1155349f64da1121e0572069e12b0eee5e4d2dad34ffc5b9ac3",
       "report_counts": {
         "changes": 1898,
         "graph_issues": 1,
         "issues": 31,
         "validation_issues": 30
       },
-      "report_manifest_sha256": "1153cf0490d59f69c5f3a56e86bb68bf5f3efadf2e86875f7a5bc158f4e3e0db",
+      "report_manifest_sha256": "5e283e726cfb09a97afb6b958a8cdb4ff478b917d79438a4f169ee3d5cca7960",
       "runs": {
         "diff": "05386ae2-9ea4-54bb-9564-d3f0aed23931",
         "gate": "54ac6da3-b256-59dc-8d2d-0c5b9aa464fb",
@@ -63,19 +63,19 @@
       "stage_manifests": {
         "diff": {
           "path": "diff/manifest.json",
-          "sha256": "74569f067eb265fb4bf7dda0791b6606876842920fceb4b688ed2d267f32b768"
+          "sha256": "bd89db28495c75e6e270644b14c9c0d46d79f992f9cea51a21f7c5099fdae546"
         },
         "gate": {
           "path": "gate/manifest.json",
-          "sha256": "f442713be2f942339bd5e555084255c7815ef2e786ea973b724b90c424299b14"
+          "sha256": "c15815fba06c552da0df0a7348553cfdc4b51f9600eec43a6c6168bd2015100f"
         },
         "graph": {
           "path": "graph/manifest.json",
-          "sha256": "7f673733e38019637081e4e7894da45ad38a1fc65d4c261f8279afb1c5c2a63a"
+          "sha256": "bee2c032279e7e55c5f8129c8a10c87d04e98508bc4bc9456125b964882abf10"
         },
         "validation": {
           "path": "validation/manifest.json",
-          "sha256": "b750366b19faaf4a32c1bea5dd61122613d76c1542c5cd0f488758fc951405ba"
+          "sha256": "eb537815e754baa98bc5901f40388dbeeccfe229b7759189eb48bfde7e5aea0c"
         }
       },
       "status": "WARN"
@@ -90,7 +90,7 @@
     "berlin-2024-2025": {
       "config": {
         "path": "config/m8-berlin-2024-2025.yaml",
-        "sha256": "d8ecc9b0d77527478d7beeabc46a05faaa8e322e755e3dd4f3da9ee80444d4d9"
+        "sha256": "8f3a997f8352f9e77ab542c585af82619cfb691bec57d433c025841d297981e1"
       },
       "final_gate": {
         "id": "805b9317-e001-5612-9877-f1811677402d",
@@ -128,19 +128,19 @@
       },
       "final_pipeline": {
         "build": {
-          "build_identity_sha256": "c24fcebd063283b49d5dfde57e250bb17f38ddec0bc1470b58f8d21daef4e9d9",
-          "git_commit": "2b03e4fc57bfe3301ad1e36b08399f8e43912625",
-          "git_dirty": true,
+          "build_identity_sha256": "46546481775a3f64f93f3bdf915e2253ffb888de13d701de3982d4a772250ec5",
+          "git_commit": "a94db34c498817de9e1e82f6f417677ce96d35c9",
+          "git_dirty": false,
           "identity_scope": [
             "src/roadguard",
             "migrations",
             "pyproject.toml",
             "uv.lock"
           ],
-          "project_version": "0.1.0",
+          "project_version": "0.2.0rc1",
           "schema_version": "roadguard-build/v1"
         },
-        "config_sha256": "88ed7d210f9831b1bc64176fc76e5420aebcd9f14e4194bf0f963f1af42a2dab",
+        "config_sha256": "9d273a5f1fd04c18c7ea5a9883736104fe78dbe7f752ce53a870dd54fd741099",
         "gate_summary": {
           "disposition_count": 4,
           "downgraded_finding_count": 4,
@@ -165,14 +165,14 @@
           "triggered_rule_count": 5,
           "waived_finding_count": 0
         },
-        "manifest_sha256": "c035fe0d7840c97962c71085246adff06b4d8df066192a7e2060283bbab6b8ef",
+        "manifest_sha256": "ed735396144a405f90ec110928af1bf54dce3965f0c629da08d76fc01562f1bc",
         "report_counts": {
           "changes": 5411,
           "graph_issues": 1,
           "issues": 87,
           "validation_issues": 86
         },
-        "report_manifest_sha256": "b44f797e4eaa894507b22fe075306c62e0c7a1e5c9bec592490ffbf5e75f5a1d",
+        "report_manifest_sha256": "336b89b7abfc0f907df3fd32fec14ba8b6e9a7cd282faf9c4f51a06ea947927b",
         "runs": {
           "diff": "a0b62f7a-af3b-587f-accb-327be35601f3",
           "gate": "805b9317-e001-5612-9877-f1811677402d",
@@ -182,19 +182,19 @@
         "stage_manifests": {
           "diff": {
             "path": "diff/manifest.json",
-            "sha256": "b14331a23271c0f46f4300910e261789011ff00e0afb27028b04cc488ccf062e"
+            "sha256": "376543cc387e4016097f85fe44839224152952d5d077e40285f3e9968f7882b8"
           },
           "gate": {
             "path": "gate/manifest.json",
-            "sha256": "6ec3abf7baf501e58478246f7a55cd3fd825f775918c3e93f94b27a986f343cb"
+            "sha256": "8485fc39a04c1f0e9df8638d3d41286f2e00043b9c1037a2c5df524698f7e013"
           },
           "graph": {
             "path": "graph/manifest.json",
-            "sha256": "c31870da8827b13c20d50967d3d2db83abd1701b47cc36c3cdc2a452ad6ece21"
+            "sha256": "442ba493f358b08667752d57ba0716c0beead069376c3b607e964138d5d18435"
           },
           "validation": {
             "path": "validation/manifest.json",
-            "sha256": "0ca260dc85e8e3a4edd997a436da26eeeadb01a6fb64282490b33a5657109365"
+            "sha256": "297920645147c74b5996b7dc3d0782518982d01f77d015d2289439082811b20c"
           }
         },
         "status": "WARN"
@@ -223,6 +223,7 @@
           "triggered_rule_count": 5
         }
       },
+      "first_pipeline": {},
       "input": {
         "acquisition_manifest_sha256": "fce3850354af46b495b6c3d1dc279505a17b926487235454585160683c5d06a0",
         "normalization_contract_sha256": "f61a2c5eff870ff7ed01de87e3c3717c46baf5f29b77b66efc9ee4918e24fa83",
@@ -994,7 +995,7 @@
     "heidelberg-2023-2024": {
       "config": {
         "path": "config/m8-heidelberg-2023-2024.yaml",
-        "sha256": "11a9641ea252d924f1e84dd8615449a4b7f4842873614f95a5fb5ca1aca596df"
+        "sha256": "a38b6d9bbf164f17e951826d705b509038f8cf343e618a4d52c1ea48356a50ff"
       },
       "final_gate": {
         "id": "7ec92b1f-2df2-534b-a229-463ef99bd4c7",
@@ -1031,19 +1032,19 @@
       },
       "final_pipeline": {
         "build": {
-          "build_identity_sha256": "c24fcebd063283b49d5dfde57e250bb17f38ddec0bc1470b58f8d21daef4e9d9",
-          "git_commit": "2b03e4fc57bfe3301ad1e36b08399f8e43912625",
-          "git_dirty": true,
+          "build_identity_sha256": "46546481775a3f64f93f3bdf915e2253ffb888de13d701de3982d4a772250ec5",
+          "git_commit": "a94db34c498817de9e1e82f6f417677ce96d35c9",
+          "git_dirty": false,
           "identity_scope": [
             "src/roadguard",
             "migrations",
             "pyproject.toml",
             "uv.lock"
           ],
-          "project_version": "0.1.0",
+          "project_version": "0.2.0rc1",
           "schema_version": "roadguard-build/v1"
         },
-        "config_sha256": "40aeac720f84477ffe63e834456ddefbd38449a48b44884304229fbca27fbeaa",
+        "config_sha256": "7dd40f1832b93bce6e789cf8ccc20968d34d30d8463e193698cb5a219b3e9a6b",
         "gate_summary": {
           "disposition_count": 0,
           "downgraded_finding_count": 0,
@@ -1067,14 +1068,14 @@
           "triggered_rule_count": 4,
           "waived_finding_count": 0
         },
-        "manifest_sha256": "b4935d10291b5490494c98d33fd9e7535b9a9d830c4b35f262e002ef47f0dc56",
+        "manifest_sha256": "34cb0a35175b79b5f08931d32921f3a20931980888fa3b27d7ff863a081f2f52",
         "report_counts": {
           "changes": 1414,
           "graph_issues": 1,
           "issues": 20,
           "validation_issues": 19
         },
-        "report_manifest_sha256": "86d9b546ff4d5e9921e63955af57dbab1d5889f2d0710c5d0cd853b84c878eb0",
+        "report_manifest_sha256": "cea5081f35aa1817075688afc88da49eeae97d746f3f76299a53eb509b46290a",
         "runs": {
           "diff": "f3fafa71-9d9a-5dd3-b81b-bfe24de5bfce",
           "gate": "7ec92b1f-2df2-534b-a229-463ef99bd4c7",
@@ -1084,19 +1085,19 @@
         "stage_manifests": {
           "diff": {
             "path": "diff/manifest.json",
-            "sha256": "fe284d7407dd15091cbad5d60653dd810d97c156b36b692eec0c34d54ae1f230"
+            "sha256": "0c06b8ed025ebe56d059706cbe467639e24bde684b8fe44bbb0f3a6504271a6c"
           },
           "gate": {
             "path": "gate/manifest.json",
-            "sha256": "93c5d83e330cd773cadf88cc446d1a93656a48096154c52844ee7e6608ffd9e9"
+            "sha256": "7fabb5e59bc653568b290cda5e884e8334b33c782336426932ef9050c4ec2e63"
           },
           "graph": {
             "path": "graph/manifest.json",
-            "sha256": "a284e57b68f9b5bdd9f0335f0ab8b009f0ddf2c1365415c3dc707a8f48f9e8a4"
+            "sha256": "730be287e0dcb3414bc1f125534b710820cb021e057950425ec1ad0241ae4400"
           },
           "validation": {
             "path": "validation/manifest.json",
-            "sha256": "74fbf1c9ab080008d7b9e26ec83a3779ee3d3f9b1da3787886758d1d29538f08"
+            "sha256": "c12b3219fbab871c9626e0d15a3c33ba78664d4b119e5c8841de15f55a14ef96"
           }
         },
         "status": "WARN"
@@ -1124,6 +1125,7 @@
           "triggered_rule_count": 4
         }
       },
+      "first_pipeline": {},
       "input": {
         "acquisition_manifest_sha256": "c3a9723c968c63476d3f2d581583ab714f9fc05e3218ab236d5b405a8698f756",
         "normalization_contract_sha256": "4649e605d0d5231f8fa48966c019df6c6391ed42661cd859e2529f025aaf735b",
@@ -1725,6 +1727,869 @@
           }
         }
       }
+    },
+    "seattle-2024-2025": {
+      "config": {
+        "path": "config/m8-seattle-2024-2025.yaml",
+        "sha256": "d11edbaa919d18907c13401e21c77c88a5a5365f31d1e1c618f9759626b0c323"
+      },
+      "final_gate": {
+        "id": "51edacd6-224c-55d1-9735-2f197b3bc413",
+        "report_counts": {
+          "changes": 7168,
+          "graph_issues": 1,
+          "issues": 27,
+          "validation_issues": 26
+        },
+        "status": "WARN",
+        "summary": {
+          "disposition_count": 0,
+          "downgraded_finding_count": 0,
+          "finding_count": 27,
+          "raw_finding_count": 27,
+          "raw_severity_counts": {
+            "warning": 27
+          },
+          "raw_stage_counts": {
+            "graph": 1,
+            "validation": 26
+          },
+          "severity_counts": {
+            "warning": 27
+          },
+          "stage_counts": {
+            "graph": 1,
+            "validation": 26
+          },
+          "status": "WARN",
+          "triggered_rule_count": 4,
+          "waived_finding_count": 0
+        }
+      },
+      "final_pipeline": {
+        "build": {
+          "build_identity_sha256": "46546481775a3f64f93f3bdf915e2253ffb888de13d701de3982d4a772250ec5",
+          "git_commit": "a94db34c498817de9e1e82f6f417677ce96d35c9",
+          "git_dirty": false,
+          "identity_scope": [
+            "src/roadguard",
+            "migrations",
+            "pyproject.toml",
+            "uv.lock"
+          ],
+          "project_version": "0.2.0rc1",
+          "schema_version": "roadguard-build/v1"
+        },
+        "config_sha256": "e2e1ccfee625593d4aaf0812c81115aebb29708d73b598ac93afa5df9a5d0e5f",
+        "gate_summary": {
+          "disposition_count": 0,
+          "downgraded_finding_count": 0,
+          "finding_count": 27,
+          "raw_finding_count": 27,
+          "raw_severity_counts": {
+            "warning": 27
+          },
+          "raw_stage_counts": {
+            "graph": 1,
+            "validation": 26
+          },
+          "severity_counts": {
+            "warning": 27
+          },
+          "stage_counts": {
+            "graph": 1,
+            "validation": 26
+          },
+          "status": "WARN",
+          "triggered_rule_count": 4,
+          "waived_finding_count": 0
+        },
+        "manifest_sha256": "f3829a2626074b61ac569a00cd7bc08578fc4ae53bafb74afec67df4b10e60a1",
+        "report_counts": {
+          "changes": 7168,
+          "graph_issues": 1,
+          "issues": 27,
+          "validation_issues": 26
+        },
+        "report_manifest_sha256": "21d4b5c03efb0ae351211b4badbec1a9742854c517930549b0dd2ce897b83d40",
+        "runs": {
+          "diff": "5e641fec-c28d-5c16-a15d-b60310eb42e1",
+          "gate": "51edacd6-224c-55d1-9735-2f197b3bc413",
+          "graph": "4e5d6da5-d77b-5eea-aa75-70ba42ac9427",
+          "validation": "6b97a086-c657-551e-a80c-e446128d6d30"
+        },
+        "stage_manifests": {
+          "diff": {
+            "path": "diff/manifest.json",
+            "sha256": "e50fc502bcbce31c34509f2dcb19722ce8d6104777303764575edec32a24337d"
+          },
+          "gate": {
+            "path": "gate/manifest.json",
+            "sha256": "3706a68ad954abe96338f854aa2307d548595fec99b4b4107f39e2f70e9cb269"
+          },
+          "graph": {
+            "path": "graph/manifest.json",
+            "sha256": "528534b1ad13da4fd1ce5fe15c1f7dd5b858f5a08c34f946194634520c910106"
+          },
+          "validation": {
+            "path": "validation/manifest.json",
+            "sha256": "41175fc340fe8a05b01a8f8f3a18ba71e107106efa7a7fe0cc4b9bffb4ee064a"
+          }
+        },
+        "status": "WARN"
+      },
+      "first_gate": {
+        "id": "51edacd6-224c-55d1-9735-2f197b3bc413",
+        "manifest_sha256": "f81e41c1506f08d80f0b3ba0619b3bdea4bada3412be963e81bdd092c161d526",
+        "report_counts": {
+          "changes": 7168,
+          "graph_issues": 1,
+          "issues": 27,
+          "validation_issues": 26
+        },
+        "status": "WARN",
+        "summary": {
+          "disposition_count": 0,
+          "downgraded_finding_count": 0,
+          "finding_count": 27,
+          "raw_finding_count": 27,
+          "raw_severity_counts": {
+            "warning": 27
+          },
+          "raw_stage_counts": {
+            "graph": 1,
+            "validation": 26
+          },
+          "severity_counts": {
+            "warning": 27
+          },
+          "stage_counts": {
+            "graph": 1,
+            "validation": 26
+          },
+          "status": "WARN",
+          "triggered_rule_count": 4,
+          "waived_finding_count": 0
+        }
+      },
+      "first_pipeline": {
+        "build": {
+          "build_identity_sha256": "2a9e4369bbcf39dda8aef3ea68a13b8976fa76586759b96c16f0bafd4e7a3208",
+          "git_commit": "23c9525cd4bfc0cb7bfe6c94bedac792bbdb80e8",
+          "git_dirty": true,
+          "identity_scope": [
+            "src/roadguard",
+            "migrations",
+            "pyproject.toml",
+            "uv.lock"
+          ],
+          "project_version": "0.2.0rc1",
+          "schema_version": "roadguard-build/v1"
+        },
+        "manifest_sha256": "41ab18e0e04b80bbb7926b5c238ed81bf89dd6c51aab7ab86f786d9596d002ee"
+      },
+      "input": {
+        "acquisition_manifest_sha256": "78fa2d228d7d327788ceed2d3b639106089fab574b0451e72ac0c48cdfbde36c",
+        "normalization_contract_sha256": "d5b2c58c1bb571dbaedc0431f1a7339387546c80c184b368129ff0a166572b83",
+        "normalization_manifest_sha256": "14a489c905f44cc0774c9c4a6d0bf8d3346f057745c91c587664a1def6e3f14d",
+        "normalized_versions": {
+          "baseline": {
+            "content_sha256": "e4e989b1c5d4aa870d10c8b7814443c399886b904b8f745a71bd22ddefe69633",
+            "feature_count": 8956,
+            "file_sha256": "3647a0f873cef1af43c314dad0981b4cc9911cdfb38c4b1575dea5c6314c0d91",
+            "path": "baseline.parquet",
+            "road_class_counts": {
+              "living_street": 14,
+              "motorway": 241,
+              "motorway_link": 377,
+              "primary": 884,
+              "primary_link": 47,
+              "residential": 3573,
+              "secondary": 1601,
+              "secondary_link": 51,
+              "service": 882,
+              "tertiary": 914,
+              "tertiary_link": 31,
+              "trunk": 24,
+              "trunk_link": 5,
+              "unclassified": 312
+            },
+            "timestamp": "2024-01-01T00:00:00Z",
+            "total_length_m": 1285487.5967305235
+          },
+          "candidate": {
+            "content_sha256": "9d808b821f833df1e4fd54173e95433768f8a747865089c2a39b35061dc22b63",
+            "feature_count": 9114,
+            "file_sha256": "c908de8fdb34f520caf833f7547e175a5cb4d4aa18d9a340ada276b02dc61258",
+            "path": "candidate.parquet",
+            "road_class_counts": {
+              "living_street": 15,
+              "motorway": 238,
+              "motorway_link": 382,
+              "primary": 910,
+              "primary_link": 52,
+              "residential": 3606,
+              "secondary": 1645,
+              "secondary_link": 52,
+              "service": 900,
+              "tertiary": 939,
+              "tertiary_link": 31,
+              "trunk": 24,
+              "trunk_link": 5,
+              "unclassified": 315
+            },
+            "timestamp": "2025-01-01T00:00:00Z",
+            "total_length_m": 1282103.3356056537
+          }
+        },
+        "raw_canonical_sha256": "ad78c9eafc86e3eddf3f8b15a3165f2fbde26ff6940c8f7d213611967d4e6743",
+        "raw_sha256": "fcb3153ce677c44afcb2ecc42071ec48f69789ded61170f1b3e6ebf8529afb8a",
+        "snapshots": {
+          "baseline": {
+            "canonical_sha256": "e5cb086f3f7ff36e36a4b9edce6b235b68a755cf2d4375a4977bd6b60007a24e",
+            "feature_count": 8956,
+            "file_sha256": "6e14622a8578150da35580a866178e9949864724543fbeca162a0eef66e6b954",
+            "path": "snapshots/baseline.geojson",
+            "timestamp": "2024-01-01T00:00:00Z"
+          },
+          "candidate": {
+            "canonical_sha256": "ba20ac0fbdd77a39accef46eb22fbc0020da554b311f8805f646026fa85a4273",
+            "feature_count": 9114,
+            "file_sha256": "eaa76a2908ff02353e8cbb54b99c134bf1be321e23b30ced0a8e67d2eeb7a870",
+            "path": "snapshots/candidate.geojson",
+            "timestamp": "2025-01-01T00:00:00Z"
+          }
+        }
+      },
+      "role": "spatial_holdout",
+      "stages": {
+        "diff": {
+          "engine_version": "m2-diff-engine/v1",
+          "manifest_sha256": "dc8eb25f896570379717765a8f44bb5931688a6158001ccebbc46b34eb0324f5",
+          "run_id": "5e641fec-c28d-5c16-a15d-b60310eb42e1",
+          "settings_sha256": "8d25212d3839de5450f7f24518936c17280f66032ad314dc2f019313a7faaa50",
+          "summary": {
+            "baseline": {
+              "exact_duplicate_ratio": 0.0,
+              "feature_count": 8956,
+              "geometry_invalid_ratio": 0.0,
+              "maxspeed_present_ratio": 0.8618803037070121,
+              "missing_maxspeed_ratio": 0.13811969629298795,
+              "missing_name_ratio": 0.20611880303707011,
+              "name_present_ratio": 0.7938811969629299,
+              "oneway_ratio": 0.28048235819562306,
+              "road_class_counts": {
+                "living_street": 14,
+                "motorway": 241,
+                "motorway_link": 377,
+                "primary": 884,
+                "primary_link": 47,
+                "residential": 3573,
+                "secondary": 1601,
+                "secondary_link": 51,
+                "service": 882,
+                "tertiary": 914,
+                "tertiary_link": 31,
+                "trunk": 24,
+                "trunk_link": 5,
+                "unclassified": 312
+              },
+              "road_class_length_m": {
+                "living_street": 1139.4438057128311,
+                "motorway": 73843.45383426955,
+                "motorway_link": 57021.972587079064,
+                "primary": 56777.34012311265,
+                "primary_link": 3160.7203901634207,
+                "residential": 593582.8853265455,
+                "secondary": 140390.5701149322,
+                "secondary_link": 2863.9958969547915,
+                "service": 170639.49236677133,
+                "tertiary": 135476.53196839985,
+                "tertiary_link": 2106.0600121649,
+                "trunk": 5988.839862029362,
+                "trunk_link": 183.34898936913055,
+                "unclassified": 42312.9414530194
+              },
+              "total_length_m": 1285487.5967305242,
+              "unknown_oneway_ratio": 0.7195176418043769
+            },
+            "candidate": {
+              "exact_duplicate_ratio": 0.0,
+              "feature_count": 9114,
+              "geometry_invalid_ratio": 0.0,
+              "maxspeed_present_ratio": 0.924511740179943,
+              "missing_maxspeed_ratio": 0.07548825982005705,
+              "missing_name_ratio": 0.20583717357910905,
+              "name_present_ratio": 0.794162826420891,
+              "oneway_ratio": 0.282312925170068,
+              "road_class_counts": {
+                "living_street": 15,
+                "motorway": 238,
+                "motorway_link": 382,
+                "primary": 910,
+                "primary_link": 52,
+                "residential": 3606,
+                "secondary": 1645,
+                "secondary_link": 52,
+                "service": 900,
+                "tertiary": 939,
+                "tertiary_link": 31,
+                "trunk": 24,
+                "trunk_link": 5,
+                "unclassified": 315
+              },
+              "road_class_length_m": {
+                "living_street": 1340.216030916247,
+                "motorway": 73827.92065902248,
+                "motorway_link": 55081.80726857618,
+                "primary": 57108.76259392463,
+                "primary_link": 3208.3057192371557,
+                "residential": 591599.3055374302,
+                "secondary": 140063.58927134276,
+                "secondary_link": 2875.439884976474,
+                "service": 170759.72350985193,
+                "tertiary": 136112.97976875777,
+                "tertiary_link": 2093.0416247239286,
+                "trunk": 5989.420316292118,
+                "trunk_link": 183.34898936913055,
+                "unclassified": 41859.47443123284
+              },
+              "total_length_m": 1282103.3356056544,
+              "unknown_oneway_ratio": 0.717687074829932
+            },
+            "change_counts": {
+              "added": 61,
+              "attribute_changed": 6705,
+              "geometry_and_attribute_changed": 172,
+              "geometry_changed": 40,
+              "merge": 12,
+              "removed": 53,
+              "split": 125,
+              "unchanged": 1835
+            },
+            "change_density_by_grid": {
+              "EPSG:32610:1090:10535": 4,
+              "EPSG:32610:1090:10536": 2,
+              "EPSG:32610:1090:10537": 5,
+              "EPSG:32610:1090:10538": 9,
+              "EPSG:32610:1090:10539": 15,
+              "EPSG:32610:1090:10540": 9,
+              "EPSG:32610:1090:10551": 8,
+              "EPSG:32610:1090:10552": 35,
+              "EPSG:32610:1090:10553": 13,
+              "EPSG:32610:1090:10554": 7,
+              "EPSG:32610:1090:10555": 3,
+              "EPSG:32610:1091:10535": 8,
+              "EPSG:32610:1091:10536": 15,
+              "EPSG:32610:1091:10537": 10,
+              "EPSG:32610:1091:10538": 11,
+              "EPSG:32610:1091:10539": 13,
+              "EPSG:32610:1091:10540": 17,
+              "EPSG:32610:1091:10541": 9,
+              "EPSG:32610:1091:10542": 3,
+              "EPSG:32610:1091:10550": 1,
+              "EPSG:32610:1091:10551": 28,
+              "EPSG:32610:1091:10552": 15,
+              "EPSG:32610:1091:10553": 9,
+              "EPSG:32610:1091:10554": 9,
+              "EPSG:32610:1091:10555": 5,
+              "EPSG:32610:1092:10535": 16,
+              "EPSG:32610:1092:10536": 16,
+              "EPSG:32610:1092:10537": 25,
+              "EPSG:32610:1092:10538": 22,
+              "EPSG:32610:1092:10539": 28,
+              "EPSG:32610:1092:10540": 29,
+              "EPSG:32610:1092:10541": 25,
+              "EPSG:32610:1092:10542": 14,
+              "EPSG:32610:1092:10551": 5,
+              "EPSG:32610:1092:10552": 4,
+              "EPSG:32610:1092:10553": 9,
+              "EPSG:32610:1092:10554": 12,
+              "EPSG:32610:1092:10555": 4,
+              "EPSG:32610:1093:10535": 18,
+              "EPSG:32610:1093:10536": 46,
+              "EPSG:32610:1093:10537": 18,
+              "EPSG:32610:1093:10538": 10,
+              "EPSG:32610:1093:10539": 17,
+              "EPSG:32610:1093:10540": 9,
+              "EPSG:32610:1093:10541": 8,
+              "EPSG:32610:1093:10550": 1,
+              "EPSG:32610:1093:10551": 28,
+              "EPSG:32610:1093:10552": 20,
+              "EPSG:32610:1093:10553": 15,
+              "EPSG:32610:1093:10554": 28,
+              "EPSG:32610:1093:10555": 9,
+              "EPSG:32610:1094:10536": 26,
+              "EPSG:32610:1094:10537": 54,
+              "EPSG:32610:1094:10538": 22,
+              "EPSG:32610:1094:10539": 3,
+              "EPSG:32610:1094:10540": 6,
+              "EPSG:32610:1094:10549": 4,
+              "EPSG:32610:1094:10550": 15,
+              "EPSG:32610:1094:10551": 22,
+              "EPSG:32610:1094:10552": 24,
+              "EPSG:32610:1094:10553": 31,
+              "EPSG:32610:1094:10554": 24,
+              "EPSG:32610:1094:10555": 11,
+              "EPSG:32610:1095:10535": 10,
+              "EPSG:32610:1095:10536": 23,
+              "EPSG:32610:1095:10537": 28,
+              "EPSG:32610:1095:10538": 2,
+              "EPSG:32610:1095:10548": 6,
+              "EPSG:32610:1095:10549": 18,
+              "EPSG:32610:1095:10550": 29,
+              "EPSG:32610:1095:10551": 11,
+              "EPSG:32610:1095:10552": 13,
+              "EPSG:32610:1095:10553": 24,
+              "EPSG:32610:1095:10554": 14,
+              "EPSG:32610:1095:10555": 15,
+              "EPSG:32610:1096:10535": 2,
+              "EPSG:32610:1096:10536": 6,
+              "EPSG:32610:1096:10537": 45,
+              "EPSG:32610:1096:10539": 2,
+              "EPSG:32610:1096:10547": 3,
+              "EPSG:32610:1096:10548": 57,
+              "EPSG:32610:1096:10549": 49,
+              "EPSG:32610:1096:10550": 27,
+              "EPSG:32610:1096:10551": 23,
+              "EPSG:32610:1096:10552": 25,
+              "EPSG:32610:1096:10553": 32,
+              "EPSG:32610:1096:10554": 29,
+              "EPSG:32610:1096:10555": 19,
+              "EPSG:32610:1097:10534": 1,
+              "EPSG:32610:1097:10536": 4,
+              "EPSG:32610:1097:10537": 16,
+              "EPSG:32610:1097:10538": 2,
+              "EPSG:32610:1097:10539": 2,
+              "EPSG:32610:1097:10540": 3,
+              "EPSG:32610:1097:10541": 2,
+              "EPSG:32610:1097:10546": 3,
+              "EPSG:32610:1097:10547": 36,
+              "EPSG:32610:1097:10548": 39,
+              "EPSG:32610:1097:10549": 25,
+              "EPSG:32610:1097:10550": 30,
+              "EPSG:32610:1097:10551": 24,
+              "EPSG:32610:1097:10552": 21,
+              "EPSG:32610:1097:10553": 40,
+              "EPSG:32610:1097:10554": 40,
+              "EPSG:32610:1097:10555": 29,
+              "EPSG:32610:1098:10535": 1,
+              "EPSG:32610:1098:10537": 13,
+              "EPSG:32610:1098:10545": 4,
+              "EPSG:32610:1098:10546": 43,
+              "EPSG:32610:1098:10547": 66,
+              "EPSG:32610:1098:10548": 84,
+              "EPSG:32610:1098:10549": 77,
+              "EPSG:32610:1098:10550": 28,
+              "EPSG:32610:1098:10551": 19,
+              "EPSG:32610:1098:10552": 30,
+              "EPSG:32610:1098:10553": 24,
+              "EPSG:32610:1098:10554": 11,
+              "EPSG:32610:1098:10555": 26,
+              "EPSG:32610:1099:10535": 10,
+              "EPSG:32610:1099:10536": 11,
+              "EPSG:32610:1099:10537": 26,
+              "EPSG:32610:1099:10538": 12,
+              "EPSG:32610:1099:10539": 8,
+              "EPSG:32610:1099:10540": 3,
+              "EPSG:32610:1099:10541": 20,
+              "EPSG:32610:1099:10542": 22,
+              "EPSG:32610:1099:10543": 22,
+              "EPSG:32610:1099:10544": 50,
+              "EPSG:32610:1099:10545": 62,
+              "EPSG:32610:1099:10546": 73,
+              "EPSG:32610:1099:10547": 85,
+              "EPSG:32610:1099:10548": 58,
+              "EPSG:32610:1099:10549": 62,
+              "EPSG:32610:1099:10550": 13,
+              "EPSG:32610:1099:10554": 19,
+              "EPSG:32610:1099:10555": 23,
+              "EPSG:32610:1099:10556": 1,
+              "EPSG:32610:1100:10535": 3,
+              "EPSG:32610:1100:10536": 17,
+              "EPSG:32610:1100:10537": 29,
+              "EPSG:32610:1100:10538": 28,
+              "EPSG:32610:1100:10539": 32,
+              "EPSG:32610:1100:10540": 16,
+              "EPSG:32610:1100:10541": 34,
+              "EPSG:32610:1100:10542": 43,
+              "EPSG:32610:1100:10543": 58,
+              "EPSG:32610:1100:10544": 107,
+              "EPSG:32610:1100:10545": 76,
+              "EPSG:32610:1100:10546": 78,
+              "EPSG:32610:1100:10547": 92,
+              "EPSG:32610:1100:10548": 69,
+              "EPSG:32610:1100:10549": 66,
+              "EPSG:32610:1100:10550": 23,
+              "EPSG:32610:1100:10551": 1,
+              "EPSG:32610:1100:10552": 3,
+              "EPSG:32610:1100:10553": 3,
+              "EPSG:32610:1100:10554": 7,
+              "EPSG:32610:1100:10555": 19,
+              "EPSG:32610:1101:10535": 4,
+              "EPSG:32610:1101:10536": 19,
+              "EPSG:32610:1101:10537": 37,
+              "EPSG:32610:1101:10538": 4,
+              "EPSG:32610:1101:10539": 27,
+              "EPSG:32610:1101:10540": 7,
+              "EPSG:32610:1101:10541": 14,
+              "EPSG:32610:1101:10542": 45,
+              "EPSG:32610:1101:10543": 73,
+              "EPSG:32610:1101:10544": 40,
+              "EPSG:32610:1101:10545": 52,
+              "EPSG:32610:1101:10546": 66,
+              "EPSG:32610:1101:10547": 43,
+              "EPSG:32610:1101:10548": 47,
+              "EPSG:32610:1101:10549": 27,
+              "EPSG:32610:1101:10550": 27,
+              "EPSG:32610:1101:10551": 28,
+              "EPSG:32610:1101:10552": 36,
+              "EPSG:32610:1101:10553": 44,
+              "EPSG:32610:1101:10554": 42,
+              "EPSG:32610:1101:10555": 13,
+              "EPSG:32610:1102:10535": 7,
+              "EPSG:32610:1102:10536": 12,
+              "EPSG:32610:1102:10537": 24,
+              "EPSG:32610:1102:10538": 24,
+              "EPSG:32610:1102:10539": 15,
+              "EPSG:32610:1102:10540": 15,
+              "EPSG:32610:1102:10541": 18,
+              "EPSG:32610:1102:10542": 20,
+              "EPSG:32610:1102:10543": 38,
+              "EPSG:32610:1102:10544": 62,
+              "EPSG:32610:1102:10545": 58,
+              "EPSG:32610:1102:10546": 44,
+              "EPSG:32610:1102:10547": 59,
+              "EPSG:32610:1102:10548": 44,
+              "EPSG:32610:1102:10549": 45,
+              "EPSG:32610:1102:10550": 19,
+              "EPSG:32610:1102:10551": 9,
+              "EPSG:32610:1102:10552": 24,
+              "EPSG:32610:1102:10553": 31,
+              "EPSG:32610:1102:10554": 20,
+              "EPSG:32610:1102:10555": 4,
+              "EPSG:32610:1103:10535": 18,
+              "EPSG:32610:1103:10536": 15,
+              "EPSG:32610:1103:10537": 29,
+              "EPSG:32610:1103:10538": 20,
+              "EPSG:32610:1103:10539": 43,
+              "EPSG:32610:1103:10540": 20,
+              "EPSG:32610:1103:10541": 23,
+              "EPSG:32610:1103:10542": 26,
+              "EPSG:32610:1103:10543": 50,
+              "EPSG:32610:1103:10544": 29,
+              "EPSG:32610:1103:10545": 28,
+              "EPSG:32610:1103:10546": 39,
+              "EPSG:32610:1103:10547": 40,
+              "EPSG:32610:1103:10548": 23,
+              "EPSG:32610:1103:10549": 33,
+              "EPSG:32610:1103:10550": 19,
+              "EPSG:32610:1103:10551": 20,
+              "EPSG:32610:1103:10552": 17,
+              "EPSG:32610:1103:10553": 18,
+              "EPSG:32610:1103:10554": 2,
+              "EPSG:32610:1103:10555": 13,
+              "EPSG:32610:1104:10535": 3,
+              "EPSG:32610:1104:10537": 3,
+              "EPSG:32610:1104:10538": 24,
+              "EPSG:32610:1104:10539": 17,
+              "EPSG:32610:1104:10540": 28,
+              "EPSG:32610:1104:10541": 34,
+              "EPSG:32610:1104:10542": 23,
+              "EPSG:32610:1104:10543": 17,
+              "EPSG:32610:1104:10544": 27,
+              "EPSG:32610:1104:10545": 28,
+              "EPSG:32610:1104:10546": 22,
+              "EPSG:32610:1104:10547": 32,
+              "EPSG:32610:1104:10548": 25,
+              "EPSG:32610:1104:10549": 21,
+              "EPSG:32610:1104:10550": 17,
+              "EPSG:32610:1104:10551": 26,
+              "EPSG:32610:1104:10552": 22,
+              "EPSG:32610:1104:10553": 60,
+              "EPSG:32610:1104:10554": 46,
+              "EPSG:32610:1104:10555": 30,
+              "EPSG:32610:1105:10535": 9,
+              "EPSG:32610:1105:10536": 18,
+              "EPSG:32610:1105:10537": 18,
+              "EPSG:32610:1105:10538": 43,
+              "EPSG:32610:1105:10539": 32,
+              "EPSG:32610:1105:10540": 23,
+              "EPSG:32610:1105:10541": 24,
+              "EPSG:32610:1105:10542": 31,
+              "EPSG:32610:1105:10543": 30,
+              "EPSG:32610:1105:10544": 39,
+              "EPSG:32610:1105:10545": 18,
+              "EPSG:32610:1105:10546": 15,
+              "EPSG:32610:1105:10547": 29,
+              "EPSG:32610:1105:10548": 27,
+              "EPSG:32610:1105:10549": 34,
+              "EPSG:32610:1105:10550": 21,
+              "EPSG:32610:1105:10551": 22,
+              "EPSG:32610:1105:10552": 11,
+              "EPSG:32610:1105:10553": 40,
+              "EPSG:32610:1105:10554": 12,
+              "EPSG:32610:1106:10535": 11,
+              "EPSG:32610:1106:10536": 17,
+              "EPSG:32610:1106:10537": 30,
+              "EPSG:32610:1106:10538": 26,
+              "EPSG:32610:1106:10539": 21,
+              "EPSG:32610:1106:10540": 14,
+              "EPSG:32610:1106:10541": 20,
+              "EPSG:32610:1106:10542": 36,
+              "EPSG:32610:1106:10543": 20,
+              "EPSG:32610:1106:10544": 25,
+              "EPSG:32610:1106:10545": 20,
+              "EPSG:32610:1106:10546": 28,
+              "EPSG:32610:1106:10547": 23,
+              "EPSG:32610:1106:10548": 20,
+              "EPSG:32610:1106:10549": 23,
+              "EPSG:32610:1106:10550": 15,
+              "EPSG:32610:1106:10551": 5,
+              "EPSG:32610:1106:10552": 5,
+              "EPSG:32610:1106:10553": 4,
+              "EPSG:32610:1106:10554": 1,
+              "EPSG:32610:1107:10535": 16,
+              "EPSG:32610:1107:10536": 15,
+              "EPSG:32610:1107:10537": 20,
+              "EPSG:32610:1107:10538": 32,
+              "EPSG:32610:1107:10539": 14,
+              "EPSG:32610:1107:10540": 2,
+              "EPSG:32610:1107:10541": 13,
+              "EPSG:32610:1107:10542": 6,
+              "EPSG:32610:1107:10543": 10,
+              "EPSG:32610:1107:10544": 21,
+              "EPSG:32610:1107:10545": 17,
+              "EPSG:32610:1107:10546": 19,
+              "EPSG:32610:1107:10547": 20,
+              "EPSG:32610:1107:10548": 26,
+              "EPSG:32610:1107:10549": 14,
+              "EPSG:32610:1107:10550": 15,
+              "EPSG:32610:1107:10551": 11,
+              "EPSG:32610:1107:10552": 16,
+              "EPSG:32610:1107:10553": 7,
+              "EPSG:32610:1107:10554": 3,
+              "EPSG:32610:1108:10535": 8,
+              "EPSG:32610:1108:10536": 8,
+              "EPSG:32610:1108:10537": 8,
+              "EPSG:32610:1108:10538": 4,
+              "EPSG:32610:1108:10547": 1,
+              "EPSG:32610:1108:10548": 2,
+              "EPSG:32610:1108:10550": 4,
+              "EPSG:32610:1108:10551": 21,
+              "EPSG:32610:1108:10552": 24,
+              "EPSG:32610:1108:10553": 7,
+              "EPSG:32610:1108:10555": 3,
+              "EPSG:32610:1109:10535": 7,
+              "EPSG:32610:1109:10536": 7,
+              "EPSG:32610:1109:10537": 3,
+              "EPSG:32610:1109:10541": 1,
+              "EPSG:32610:1109:10553": 2,
+              "EPSG:32610:1110:10535": 2,
+              "EPSG:32610:1111:10553": 2
+            },
+            "change_proportions": {
+              "added": 0.006775519271353993,
+              "attribute_changed": 0.7447517494168611,
+              "geometry_and_attribute_changed": 0.019104742863489947,
+              "geometry_changed": 0.004442963456625569,
+              "merge": 0.0013328890369876708,
+              "removed": 0.005886926580028879,
+              "split": 0.013884260801954904,
+              "unchanged": 0.203820948572698
+            },
+            "changed_match_groups": 7168,
+            "match_level_counts": {
+              "geometry_overlap": 137,
+              "id_match": 8752,
+              "unmatched": 114
+            },
+            "modified_count": 7054,
+            "road_classes": {
+              "living_street": {
+                "baseline_count": 14,
+                "baseline_length_m": 1139.4438057128311,
+                "candidate_count": 15,
+                "candidate_length_m": 1340.216030916247,
+                "count_delta": 1,
+                "length_delta_m": 200.77222520341593
+              },
+              "motorway": {
+                "baseline_count": 241,
+                "baseline_length_m": 73843.45383426955,
+                "candidate_count": 238,
+                "candidate_length_m": 73827.92065902248,
+                "count_delta": -3,
+                "length_delta_m": -15.533175247066538
+              },
+              "motorway_link": {
+                "baseline_count": 377,
+                "baseline_length_m": 57021.972587079064,
+                "candidate_count": 382,
+                "candidate_length_m": 55081.80726857618,
+                "count_delta": 5,
+                "length_delta_m": -1940.1653185028845
+              },
+              "primary": {
+                "baseline_count": 884,
+                "baseline_length_m": 56777.34012311265,
+                "candidate_count": 910,
+                "candidate_length_m": 57108.76259392463,
+                "count_delta": 26,
+                "length_delta_m": 331.42247081198
+              },
+              "primary_link": {
+                "baseline_count": 47,
+                "baseline_length_m": 3160.7203901634207,
+                "candidate_count": 52,
+                "candidate_length_m": 3208.3057192371557,
+                "count_delta": 5,
+                "length_delta_m": 47.58532907373501
+              },
+              "residential": {
+                "baseline_count": 3573,
+                "baseline_length_m": 593582.8853265455,
+                "candidate_count": 3606,
+                "candidate_length_m": 591599.3055374302,
+                "count_delta": 33,
+                "length_delta_m": -1983.5797891152324
+              },
+              "secondary": {
+                "baseline_count": 1601,
+                "baseline_length_m": 140390.5701149322,
+                "candidate_count": 1645,
+                "candidate_length_m": 140063.58927134276,
+                "count_delta": 44,
+                "length_delta_m": -326.9808435894374
+              },
+              "secondary_link": {
+                "baseline_count": 51,
+                "baseline_length_m": 2863.9958969547915,
+                "candidate_count": 52,
+                "candidate_length_m": 2875.439884976474,
+                "count_delta": 1,
+                "length_delta_m": 11.443988021682344
+              },
+              "service": {
+                "baseline_count": 882,
+                "baseline_length_m": 170639.49236677133,
+                "candidate_count": 900,
+                "candidate_length_m": 170759.72350985193,
+                "count_delta": 18,
+                "length_delta_m": 120.2311430806003
+              },
+              "tertiary": {
+                "baseline_count": 914,
+                "baseline_length_m": 135476.53196839985,
+                "candidate_count": 939,
+                "candidate_length_m": 136112.97976875777,
+                "count_delta": 25,
+                "length_delta_m": 636.4478003579134
+              },
+              "tertiary_link": {
+                "baseline_count": 31,
+                "baseline_length_m": 2106.0600121649,
+                "candidate_count": 31,
+                "candidate_length_m": 2093.0416247239286,
+                "count_delta": 0,
+                "length_delta_m": -13.01838744097131
+              },
+              "trunk": {
+                "baseline_count": 24,
+                "baseline_length_m": 5988.839862029362,
+                "candidate_count": 24,
+                "candidate_length_m": 5989.420316292118,
+                "count_delta": 0,
+                "length_delta_m": 0.5804542627556657
+              },
+              "trunk_link": {
+                "baseline_count": 5,
+                "baseline_length_m": 183.34898936913055,
+                "candidate_count": 5,
+                "candidate_length_m": 183.34898936913055,
+                "count_delta": 0,
+                "length_delta_m": 0.0
+              },
+              "unclassified": {
+                "baseline_count": 312,
+                "baseline_length_m": 42312.9414530194,
+                "candidate_count": 315,
+                "candidate_length_m": 41859.47443123284,
+                "count_delta": 3,
+                "length_delta_m": -453.46702178655687
+              }
+            },
+            "split_merge": {
+              "group_count": 137,
+              "share_of_changed_groups": 0.019112723214285716
+            },
+            "total_length_change_ratio": -0.0026326672723076057,
+            "total_length_delta_m": -3384.2611248698086,
+            "total_match_groups": 9003
+          }
+        },
+        "graph": {
+          "engine_version": "m8-graph/v2",
+          "manifest_sha256": "4fa065535ac64c35a473b6ffa8ea0fcc1a42b7896d91edc1887f2bce99034db5",
+          "run_id": "4e5d6da5-d77b-5eea-aa75-70ba42ac9427",
+          "settings_sha256": "c243a121e1550aaff8fab9b9b09487c3f404882e667d2dfa09c271a243d37dea",
+          "summary": {
+            "baseline": {
+              "directed_edge_count": 29247,
+              "mapped_source_count": 8953,
+              "node_count": 11950
+            },
+            "candidate": {
+              "directed_edge_count": 29368,
+              "mapped_source_count": 9112,
+              "node_count": 12032
+            },
+            "impact": {
+              "changed_source_count": 7569,
+              "max_route_stretch_ratio": 0.08069660602535741,
+              "newly_unreachable_pair_count": 0,
+              "newly_unreachable_pair_ratio": 0.0,
+              "route_stretch_pair_count": 0,
+              "route_stretch_pair_ratio": 0.0
+            },
+            "issue_count": 1,
+            "rule_counts": {
+              "RG304_SAMPLE_MAPPING_LOSS": 1
+            },
+            "sampling": {
+              "excluded_pair_count": 20,
+              "mapped_pair_count": 280,
+              "mapping_loss_ratio": 0.06666666666666667,
+              "requested_pair_count": 300,
+              "seed": 20260817,
+              "selected_pair_count": 300
+            },
+            "severity_counts": {
+              "warning": 1
+            }
+          }
+        },
+        "validation": {
+          "engine_version": "m8-validation/v3",
+          "manifest_sha256": "2c64d4d1f4fc92c69ecc729a333af058f614f530dc81036df0487052f574890f",
+          "run_id": "6b97a086-c657-551e-a80c-e446128d6d30",
+          "settings_sha256": "fb80155822044bbb5b66bdca3d492bf30cf09e02c12bf52499df38c4858ce18a",
+          "summary": {
+            "baseline_feature_count": 8956,
+            "candidate_feature_count": 9114,
+            "engine_version": "m8-validation/v3",
+            "issue_count": 26,
+            "rule_counts": {
+              "RG004_LENGTH_OUTLIER": 13,
+              "RG102_ONEWAY_TRANSITION": 7,
+              "RG202_NEAR_MISS_ENDPOINT": 6
+            },
+            "severity_counts": {
+              "warning": 26
+            }
+          }
+        }
+      }
     }
   },
   "parameter_history": [
@@ -1743,7 +2608,8 @@
   ],
   "rebuild_commands": {
     "berlin-2024-2025": "uv run roadguard acquire --config config/m8-berlin-2024-2025.yaml --area berlin --out-dir .roadguard/runs/m8-berlin-2024-2025-first",
-    "heidelberg-2023-2024": "uv run roadguard acquire --config config/m8-heidelberg-2023-2024.yaml --area heidelberg --out-dir .roadguard/runs/m8-heidelberg-2023-2024-first"
+    "heidelberg-2023-2024": "uv run roadguard acquire --config config/m8-heidelberg-2023-2024.yaml --area heidelberg --out-dir .roadguard/runs/m8-heidelberg-2023-2024-first",
+    "seattle-2024-2025": "uv run roadguard acquire --config config/m8-seattle-2024-2025.yaml --area seattle --out-dir .roadguard/runs/m8-seattle-2024-2025-first"
   },
   "schema_version": "roadguard-m8-real-world-validation/v1"
 }

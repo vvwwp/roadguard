@@ -2,7 +2,7 @@
 
 ## 数据范围
 
-- 当前验收覆盖 Heidelberg 的两个时间段和 Berlin 的一个约 10 km x 10 km 区域，不代表整座城市、全国或全球规模。
+- 当前验收覆盖 Heidelberg 的两个时间段、Berlin 和 Seattle 各一个约 10 km x 10 km 区域，不代表整座城市、全国或全球规模。
 - 只保留配置中的机动车道路等级及 `service=alley`；步行、自行车、铁路、水路和完整交通限制不在范围内。
 - ohsome `/elements/geometry` 在验收环境返回 HTTP 403，因此真实获取固定使用 FullHistory，不会静默切换数据源。
 - 真实 OSM 提取不随仓库分发；无网络复现使用合成黄金网络。

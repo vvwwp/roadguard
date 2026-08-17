@@ -33,6 +33,7 @@ docker compose down --volumes
 ```bash
 uv sync --frozen --all-extras
 npm ci --prefix web
+uv run roadguard --version
 docker compose up -d db
 uv run alembic upgrade head
 make m8-ci
@@ -43,7 +44,7 @@ make m8-ci
 - Ruff lint 与格式检查；
 - mypy 严格类型检查；
 - 全部单元测试、离线集成测试和 PostGIS 集成测试；
-- M8 黄金 fixture、99 条 calibration 复核和两个 holdout 证据校验；
+- M8 黄金 fixture、99 条 calibration 复核和三个 holdout 证据校验；
 - 冻结 OpenAPI 漂移检查；
 - TypeScript 检查和 Vite 生产构建；
 - Compose 配置解析。
@@ -59,14 +60,14 @@ make m8-verify
 该命令检查：
 
 1. 原 Heidelberg 99 条问题身份唯一且全部有复核结论；
-2. 两个 holdout 的 107 条问题与首跑/最终 gate 历史完整；
+2. 三个 holdout 的 134 条问题与首跑/最终 gate 历史完整；
 3. Berlin 四条处置与原始错误计数一致；
 4. 声明有界的 overlap/ratio 字段都位于 `[0,1]`；
 5. 七类合成故障和组合在临时目录中重建并等于 M8 冻结基准；
 6. 所有 M8 报告哈希与 `reports/m8/manifest.json` 一致；
 7. 当前 FastAPI OpenAPI 等于 `docs/openapi.json`。
 
-`make m7-verify` 仍可校验 `v0.1.0` 历史制品哈希；当 M8 engine/settings contract 已生效时，它会明确报告历史基准已 superseded，不把合法的规则升级误报为回归。当前开发和 CI 验收使用 `make m8-verify`。
+`make m7-verify` 仍可校验 `v0.1.0` 历史制品哈希；当 M8 engine/settings contract 已生效时，它会明确报告历史基准已 superseded，不把合法的规则升级误报为回归。当前开发和 CI 验收使用 `make m8-verify`。M8 final pipeline 必须记录 `project_version=0.2.0rc1` 且 `git_dirty=false`，否则验证器失败。
 
 重新记录接受时的性能快照：
 

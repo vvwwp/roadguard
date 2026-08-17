@@ -9,20 +9,20 @@
       "sha256": "48bd64381706601c798fbeccd75881bd53c503cb453f1820c039859473aca5df"
     },
     "golden-benchmark.json": {
-      "bytes": 9258,
-      "sha256": "8e8d051ccdc19f4b9090516e81c6dc1bfef255bed0af8d255d9dae2554eb4d6f"
+      "bytes": 9261,
+      "sha256": "4a5ad742e665b8c15030bda7666486c20dbd1cbf07b73b362c98b971f24bda72"
     },
     "heidelberg-2024-2025-original-review.json": {
       "bytes": 72127,
       "sha256": "2c3813a50a8a50cf5bf2a8ca1b14371d9b9b8c48079a706cd0f7e75124e1236c"
     },
     "holdout-review.json": {
-      "bytes": 61131,
-      "sha256": "76e65d918dcaf379fc2d141dfde3f38154ec949869bba563736fe350cd20d6f3"
+      "bytes": 76271,
+      "sha256": "6f8bdbdba0cb1e84c844afd0aa669297c649f6fea2fe2dcc6c91e1b3d7d7cf07"
     },
     "real-world-validation.json": {
-      "bytes": 68628,
-      "sha256": "77ed7ae464ccc7e1c5bd30deb746bd5e089907f03088f3b93cc2e5e20b27ce22"
+      "bytes": 103253,
+      "sha256": "bd651afda86147c9bd3a13aa37f62179886913d94e9cf608f7e3b012eb823887"
     }
   },
   "schema_version": "roadguard-m8-evidence-artifacts/v1"

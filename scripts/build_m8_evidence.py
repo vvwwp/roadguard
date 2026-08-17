@@ -31,6 +31,15 @@ STUDIES = {
         "final_gate": "805b9317-e001-5612-9877-f1811677402d",
         "expected_statuses": ("FAIL", "WARN"),
     },
+    "seattle-2024-2025": {
+        "acquisition": LOCAL_ROOT / "runs" / "m8-seattle-2024-2025-first",
+        "prefix": "holdout-seattle-2024-2025",
+        "first_pipeline": True,
+        "final_suffix": "",
+        "first_gate": "51edacd6-224c-55d1-9735-2f197b3bc413",
+        "final_gate": "51edacd6-224c-55d1-9735-2f197b3bc413",
+        "expected_statuses": ("WARN", "WARN"),
+    },
 }
 
 BERLIN_SOURCE_VERSIONS = {
@@ -104,14 +113,29 @@ def _holdout_review() -> dict[str, Any]:
     reviews = []
     for study, values in STUDIES.items():
         prefix = str(values["prefix"])
+        first_root = (
+            LOCAL_ROOT / "m8" / f"{prefix}-pipeline-first"
+            if values.get("first_pipeline")
+            else LOCAL_ROOT / "m8"
+        )
         for stage in ("validation", "graph"):
-            issues = _load(LOCAL_ROOT / "m8" / f"{prefix}-{stage}-first" / "issues.json")
+            issue_path = (
+                first_root / stage / "issues.json"
+                if values.get("first_pipeline")
+                else first_root / f"{prefix}-{stage}-first" / "issues.json"
+            )
+            issues = _load(issue_path)
             reviews.extend(_review_issue(study, stage, issue) for issue in issues)
     counts = Counter(item["study"] for item in reviews)
     classifications = Counter(item["classification"] for item in reviews)
     return {
         "schema_version": "roadguard-m8-holdout-review/v1",
         "reviewed_at": "2026-08-17",
+        "reviewer": "RoadGuard M8 evidence review",
+        "review_basis": (
+            "Frozen geometry, tags, source-version presence, and deterministic stage evidence; "
+            "insufficient_information is conservative triage, not an independent gold label."
+        ),
         "classification_definitions": {
             "confirmed_issue": "Evidence confirms a road-data defect.",
             "insufficient_information": "The anomaly remains visible but is not decisive.",
@@ -143,8 +167,12 @@ def _input_evidence(acquisition_dir: Path) -> dict[str, Any]:
     }
 
 
-def _stage_evidence(prefix: str, stage: str) -> dict[str, Any]:
-    directory = LOCAL_ROOT / "m8" / f"{prefix}-{stage}-first"
+def _stage_evidence(prefix: str, stage: str, *, first_pipeline: bool = False) -> dict[str, Any]:
+    directory = (
+        LOCAL_ROOT / "m8" / f"{prefix}-pipeline-first" / stage
+        if first_pipeline
+        else LOCAL_ROOT / "m8" / f"{prefix}-{stage}-first"
+    )
     manifest = _load(directory / "manifest.json")
     return {
         "manifest_sha256": _sha256(directory / "manifest.json"),
@@ -157,9 +185,9 @@ def _stage_evidence(prefix: str, stage: str) -> dict[str, Any]:
     }
 
 
-def _final_pipeline_evidence(prefix: str) -> dict[str, Any]:
-    directory = LOCAL_ROOT / "m8" / f"{prefix}-pipeline-final"
-    report_dir = LOCAL_ROOT / "m8" / f"{prefix}-report-final"
+def _final_pipeline_evidence(prefix: str, *, suffix: str = "-rc1") -> dict[str, Any]:
+    directory = LOCAL_ROOT / "m8" / f"{prefix}-pipeline-final{suffix}"
+    report_dir = LOCAL_ROOT / "m8" / f"{prefix}-report-final{suffix}"
     manifest = _load(directory / "manifest.json")
     gate = _load(directory / "gate" / "gate.json")
     report = _load(report_dir / "report.json")
@@ -178,10 +206,33 @@ def _final_pipeline_evidence(prefix: str) -> dict[str, Any]:
 
 def _study_evidence(study: str, values: dict[str, Any]) -> dict[str, Any]:
     prefix = str(values["prefix"])
-    first_gate_dir = LOCAL_ROOT / "m8" / f"{prefix}-gate-first"
+    first_gate_dir = (
+        LOCAL_ROOT / "m8" / f"{prefix}-pipeline-first" / "gate"
+        if values.get("first_pipeline")
+        else LOCAL_ROOT / "m8" / f"{prefix}-gate-first"
+    )
     first_gate = _load(first_gate_dir / "gate.json")
-    first_report = _load(LOCAL_ROOT / "m8" / f"{prefix}-report-first" / "report.json")
-    final_pipeline = _final_pipeline_evidence(prefix)
+    first_report = _load(
+        LOCAL_ROOT
+        / "m8"
+        / (
+            f"{prefix}-report-first"
+            if not values.get("first_pipeline")
+            else f"{prefix}-report-first"
+        )
+        / "report.json"
+    )
+    final_pipeline = _final_pipeline_evidence(
+        prefix, suffix=str(values.get("final_suffix", "-rc1"))
+    )
+    first_pipeline_evidence: dict[str, Any] = {}
+    if values.get("first_pipeline"):
+        first_pipeline_dir = LOCAL_ROOT / "m8" / f"{prefix}-pipeline-first"
+        first_pipeline_manifest = _load(first_pipeline_dir / "manifest.json")
+        first_pipeline_evidence = {
+            "manifest_sha256": _sha256(first_pipeline_dir / "manifest.json"),
+            "build": first_pipeline_manifest["build"],
+        }
     return {
         "role": "temporal_holdout" if study.startswith("heidelberg") else "spatial_holdout",
         "config": {
@@ -190,7 +241,8 @@ def _study_evidence(study: str, values: dict[str, Any]) -> dict[str, Any]:
         },
         "input": _input_evidence(Path(values["acquisition"])),
         "stages": {
-            stage: _stage_evidence(prefix, stage) for stage in ("diff", "validation", "graph")
+            stage: _stage_evidence(prefix, stage, first_pipeline=bool(values.get("first_pipeline")))
+            for stage in ("diff", "validation", "graph")
         },
         "first_gate": {
             "manifest_sha256": _sha256(first_gate_dir / "manifest.json"),
@@ -199,6 +251,7 @@ def _study_evidence(study: str, values: dict[str, Any]) -> dict[str, Any]:
             "summary": first_gate["summary"],
             "report_counts": first_report["counts"],
         },
+        "first_pipeline": first_pipeline_evidence,
         "final_pipeline": final_pipeline,
         "final_gate": {
             "id": final_pipeline["runs"]["gate"],
@@ -255,6 +308,10 @@ def _real_world_evidence() -> dict[str, Any]:
             "berlin-2024-2025": (
                 "uv run roadguard acquire --config config/m8-berlin-2024-2025.yaml "
                 "--area berlin --out-dir .roadguard/runs/m8-berlin-2024-2025-first"
+            ),
+            "seattle-2024-2025": (
+                "uv run roadguard acquire --config config/m8-seattle-2024-2025.yaml "
+                "--area seattle --out-dir .roadguard/runs/m8-seattle-2024-2025-first"
             ),
         },
     }
@@ -350,6 +407,7 @@ def verify() -> None:
     if holdout_review["summary"]["study_counts"] != {
         "berlin-2024-2025": 87,
         "heidelberg-2023-2024": 20,
+        "seattle-2024-2025": 27,
     }:
         raise SystemExit("holdout review counts do not match the frozen runs")
     evidence = _load(OUT_DIR / "real-world-validation.json")
@@ -358,17 +416,31 @@ def verify() -> None:
         raise SystemExit("calibration final pipeline does not match its declared gate")
     if len(calibration["final_pipeline"]["build"].get("build_identity_sha256", "")) != 64:
         raise SystemExit("calibration final pipeline has no build identity")
+    if calibration["final_pipeline"]["build"].get("git_dirty") is not False:
+        raise SystemExit("calibration final pipeline must be built from a clean tree")
+    if calibration["final_pipeline"]["build"].get("project_version") != "0.2.0rc1":
+        raise SystemExit("calibration final pipeline has the wrong release version")
     for study, values in STUDIES.items():
         item = evidence["holdouts"][study]
         if (item["first_gate"]["status"], item["final_gate"]["status"]) != tuple(
             values["expected_statuses"]
         ):
             raise SystemExit(f"unexpected holdout gate history for {study}")
+        if item["first_gate"]["id"] != values["first_gate"]:
+            raise SystemExit(f"unexpected first gate id for {study}")
         if item["final_gate"]["id"] != values["final_gate"]:
             raise SystemExit(f"unexpected final gate id for {study}")
+        if values.get("first_pipeline") and not item.get("first_pipeline", {}).get(
+            "manifest_sha256"
+        ):
+            raise SystemExit(f"pipeline-first provenance is missing for {study}")
         pipeline = item["final_pipeline"]
         if len(pipeline["build"].get("build_identity_sha256", "")) != 64:
             raise SystemExit(f"final pipeline has no build identity for {study}")
+        if pipeline["build"].get("git_dirty") is not False:
+            raise SystemExit(f"final pipeline must be clean for {study}")
+        if pipeline["build"].get("project_version") != "0.2.0rc1":
+            raise SystemExit(f"final pipeline has the wrong release version for {study}")
         if set(pipeline["stage_manifests"]) != {"diff", "validation", "graph", "gate"}:
             raise SystemExit(f"final pipeline is missing a stage manifest for {study}")
     berlin = evidence["holdouts"]["berlin-2024-2025"]
@@ -381,7 +453,7 @@ def verify() -> None:
     if frozen_benchmark != _benchmark():
         raise SystemExit("M8 golden benchmark differs from a fresh offline evaluation")
     _validate_bounded_ratios(frozen_benchmark)
-    print("verified M8 evidence: 99 calibration issues, 107 holdout issues, 2 holdouts")
+    print("verified M8 evidence: 99 calibration issues, 134 holdout issues, 3 holdouts")
 
 
 def main() -> None:

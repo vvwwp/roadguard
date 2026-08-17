@@ -2,7 +2,7 @@
 
 RoadGuard 是一个面向道路网络版本更新的可审计质量门禁。它比较同一区域的基准与候选道路版本，生成要素差异、质量问题、网络影响、`PASS/WARN/FAIL` 发布结论和可定位的地图证据。
 
-`v0.1.0` MVP 已完成 M0 至 M7，M8 进一步修正真实数据暴露的规则边界，并用 Heidelberg 时间 holdout 与 Berlin 空间 holdout 验证。当前定位是可用于小型城市道路更新批处理复核的开源预发布项目，不是可直接公网部署的生产服务。
+`v0.2.0rc1` 是在 `v0.1.0` MVP 基础上的 M8 严格验证预发布版：修正真实数据暴露的规则边界，并用 Heidelberg 时间、Berlin 空间和 Seattle 空间 holdout 验证。当前定位是可用于小型城市道路更新批处理复核的开源预发布项目，不是可直接公网部署的生产服务。
 
 ![RoadGuard evidence review interface](docs/assets/roadguard-m8-evidence.png)
 
@@ -125,8 +125,9 @@ uv run roadguard report \
 | Heidelberg 2024→2025 calibration | 4,806→4,979 | 1,898 | 99 | `FAIL` | `WARN`，31 个非阻断证据 |
 | Heidelberg 2023→2024 holdout | 4,753→4,806 | 1,414 | 20 | `WARN` | `WARN` |
 | Berlin 2024→2025 holdout | 15,233→15,732 | 5,411 | 87 | `FAIL` | `WARN`，4 个基线既存重复段被逐项降级 |
+| Seattle 2024→2025 holdout | 8,956→9,114 | 7,168 | 27 | `WARN` | `WARN` |
 
-原 Heidelberg 99 条问题已逐条复核：69 条为旧算法伪影、15 条合法编辑、15 条信息不足。Berlin 的 4 条 `RG201` 被确认是真实重复道路，但两版均已存在，因此原始问题保留、仅对该候选 gate 逐项降为 warning。详情见 [M8 真实验证](docs/m8-real-world-validation.md)。这些数字不是全体真实道路错误的 precision/recall；合成故障的 9/9 检出只用于回归测试。
+原 Heidelberg 99 条问题已逐条复核：69 条为旧算法伪影、15 条合法编辑、15 条信息不足。三个 holdout 共 134 条候选问题，全部保留稳定身份和复核结论；Berlin 的 4 条 `RG201` 被确认是真实重复道路，但两版均已存在，因此原始问题保留、仅对该候选 gate 逐项降为 warning。详情见 [M8 真实验证](docs/m8-real-world-validation.md)。这些数字不是全体真实道路错误的 precision/recall；合成故障的 9/9 检出只用于回归测试。
 
 ## API 与界面
 
@@ -143,6 +144,7 @@ API 提供区域、版本、运行、变化、问题、指标、门禁和汇总�
 - [三分钟演示脚本](docs/demo-script.md)
 - [三分钟演示成片](docs/assets/roadguard-mvp-demo.mp4)
 - [v0.1.0 发布说明](docs/releases/v0.1.0.md)
+- [M8 `v0.2.0rc1` 发布说明](docs/releases/m8-validation-hardening.md)
 - [固定黄金基准](reports/m7/benchmark.md)
 - [更新记录](CHANGELOG.md)
 
