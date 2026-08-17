@@ -18,6 +18,7 @@ flowchart TB
         V["Validation M3"]
         G["Graph impact M4"]
         Q["Gate"]
+        R["JSON / CSV / Markdown report"]
         B["Fault benchmark M5"]
     end
     P[("PostgreSQL 16 + PostGIS")]
@@ -33,6 +34,7 @@ flowchart TB
     V --> Q
     G --> Q
     Q --> P
+    P --> R
     F --> B
     P --> API --> WEB
 ```
@@ -46,8 +48,8 @@ flowchart TB
 | `storage` | SQLAlchemy 模型、Alembic、事务导入与查询 | 业务规则聚合 |
 | `diff` | 稳定 ID、几何覆盖匹配、拆分/合并与变化证据 | 把所有变化当作质量问题 |
 | `validation` | `RG001-RG203` 静态、属性和拓扑规则 | 路径影响 |
-| `graph` | 有向图、固定 OD、可达性、绕行和 `RG301-RG303` | 完整导航产品 |
-| `gate` | 聚合结构化 finding 为 `PASS/WARN/FAIL` | 重新执行规则 |
+| `graph` | 有向图、固定 OD、可达性、绕行和 `RG301-RG304` | 完整导航产品 |
+| `gate` | 聚合结构化 finding 与逐问题 disposition 为 `PASS/WARN/FAIL` | 重新执行规则或删除原始问题 |
 | `reporting` | 故障评测、CSV/JSON/Markdown 和性能快照 | 声称真实总体 precision/recall |
 | `api` | 只读分页查询和 GeoJSON | 发起长时间计算或修改结果 |
 | `web` | 运行选择、筛选、地图定位和证据详情 | 承担权威计算 |
@@ -84,6 +86,7 @@ Compose 依赖链为 `db -> migrate -> seed -> api -> web`：
 
 - 原始输入和阶段输出不原地覆盖；已有输出目录通常被视为可重复性错误。
 - 版本、运行、问题和样本 ID 由输入身份与配置确定性生成。
+- 每个阶段 manifest 记录项目版本、Git commit、dirty 状态和源码内容派生的 build identity；build identity 不改变阶段 UUID。
 - 距离、覆盖和图计算使用研究区分析 CRS，交换与地图证据使用 WGS84。
 - PostGIS 是已加载版本与 M2-M6 结果的唯一权威来源。
 - API 与 Web 只读，计算由 CLI 显式触发。

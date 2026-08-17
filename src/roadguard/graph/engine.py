@@ -27,7 +27,7 @@ from shapely.strtree import STRtree  # type: ignore[import-untyped]
 
 from roadguard.normalization import NormalizedFeature
 
-GRAPH_ENGINE_VERSION = "m4-graph/v1"
+GRAPH_ENGINE_VERSION = "m8-graph/v2"
 GRAPH_ISSUE_NAMESPACE = UUID("10ff660b-47bb-4250-8516-f1f864168f7e")
 Severity = Literal["error", "warning"]
 
@@ -55,6 +55,11 @@ GRAPH_RULE_DEFINITIONS: tuple[GraphRuleDefinition, ...] = (
         "one edited source feature affects an unusually large share of sampled routes",
         "error",
     ),
+    GraphRuleDefinition(
+        "RG304_SAMPLE_MAPPING_LOSS",
+        "too many baseline OD anchors cannot be mapped into the candidate graph",
+        "warning",
+    ),
 )
 
 
@@ -68,6 +73,7 @@ class GraphSettings:
     route_stretch_ratio: float = 0.25
     small_edit_max_ratio: float = 0.15
     large_impact_pair_ratio: float = 0.02
+    mapping_loss_warn_ratio: float = 0.05
 
     def __post_init__(self) -> None:
         if self.endpoint_snap_tolerance_m <= 0 or self.sample_snap_tolerance_m <= 0:
@@ -80,6 +86,8 @@ class GraphSettings:
             raise ValueError("small_edit_max_ratio must be in (0, 1]")
         if not 0 < self.large_impact_pair_ratio <= 1:
             raise ValueError("large_impact_pair_ratio must be in (0, 1]")
+        if not 0 <= self.mapping_loss_warn_ratio <= 1:
+            raise ValueError("mapping_loss_warn_ratio must be in [0, 1]")
 
     @classmethod
     def from_mapping(cls, value: dict[str, Any]) -> GraphSettings:
@@ -97,6 +105,7 @@ class GraphSettings:
                 "route_stretch_ratio": self.route_stretch_ratio,
                 "small_edit_max_ratio": self.small_edit_max_ratio,
                 "large_impact_pair_ratio": self.large_impact_pair_ratio,
+                "mapping_loss_warn_ratio": self.mapping_loss_warn_ratio,
             },
         }
 
@@ -560,7 +569,7 @@ def analyze_graph_versions(
     settings: GraphSettings | None = None,
     identity: str = "standalone",
 ) -> GraphAnalysisResult:
-    """Compare fixed baseline OD samples and return RG301-RG303 evidence."""
+    """Compare fixed baseline OD samples and return RG301-RG304 evidence."""
     active = settings or GraphSettings()
     baseline_graph = build_road_graph(baseline, analysis_crs=analysis_crs, settings=active)
     candidate_graph = build_road_graph(candidate, analysis_crs=analysis_crs, settings=active)
@@ -694,6 +703,29 @@ def analyze_graph_versions(
             )
         sample_records.append(record)
 
+    sample_denominator = max(1, len(samples))
+    mapping_loss_ratio = excluded_count / sample_denominator
+    if mapping_loss_ratio > active.mapping_loss_warn_ratio:
+        excluded_sample_ids = [
+            str(record["sample_id"])
+            for record in sample_records
+            if record.get("status") == "excluded"
+        ]
+        issues.append(
+            _issue(
+                "RG304_SAMPLE_MAPPING_LOSS",
+                (),
+                identity=identity,
+                message="candidate graph cannot map enough frozen baseline OD anchors",
+                actual={
+                    "excluded_pair_count": excluded_count,
+                    "mapping_loss_ratio": mapping_loss_ratio,
+                },
+                expected={"max_mapping_loss_ratio": active.mapping_loss_warn_ratio},
+                evidence={"excluded_sample_ids": excluded_sample_ids},
+            )
+        )
+
     affected_denominator = max(1, mapped_count)
     edit_denominator = max(1, len(baseline), len(candidate))
     for source_id, impacted_samples in sorted(source_impacts.items()):
@@ -752,6 +784,7 @@ def analyze_graph_versions(
         _metric("sample_pair_count", len(samples), "pairs", active),
         _metric("mapped_pair_count", mapped_count, "pairs", active),
         _metric("excluded_pair_count", excluded_count, "pairs", active),
+        _metric("mapping_loss_pair_ratio", mapping_loss_ratio, "ratio", active),
         _metric("newly_unreachable_pair_count", unreachable_count, "pairs", active),
         _metric(
             "newly_unreachable_pair_ratio",
@@ -780,6 +813,7 @@ def analyze_graph_versions(
             "selected_pair_count": len(samples),
             "mapped_pair_count": mapped_count,
             "excluded_pair_count": excluded_count,
+            "mapping_loss_ratio": mapping_loss_ratio,
             "seed": active.sample_seed,
         },
         "impact": {

@@ -5,10 +5,12 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal
 
-GATE_ENGINE_VERSION = "m4-gate/v1"
+from roadguard.gate.dispositions import GateDisposition, GateDispositionDocument
+
+GATE_ENGINE_VERSION = "m8-gate/v2"
 GateStatus = Literal["PASS", "WARN", "FAIL"]
 
 
@@ -18,10 +20,29 @@ class GateSettings:
     fail_on_graph_error: bool = True
     warn_on_validation_warning: bool = True
     warn_on_graph_warning: bool = True
+    dispositions: tuple[GateDisposition, ...] = ()
+    disposition_document_sha256: str | None = None
+    disposition_baseline_version_id: str | None = None
+    disposition_candidate_version_id: str | None = None
 
     @classmethod
     def from_mapping(cls, value: dict[str, Any]) -> GateSettings:
-        return cls(**value)
+        payload = dict(value)
+        raw_dispositions = payload.pop("dispositions", ())
+        payload["dispositions"] = tuple(
+            item if isinstance(item, GateDisposition) else GateDisposition.from_mapping(dict(item))
+            for item in raw_dispositions
+        )
+        return cls(**payload)
+
+    def with_disposition_document(self, document: GateDispositionDocument) -> GateSettings:
+        return replace(
+            self,
+            dispositions=document.dispositions,
+            disposition_document_sha256=document.file_sha256,
+            disposition_baseline_version_id=str(document.baseline_version_id),
+            disposition_candidate_version_id=str(document.candidate_version_id),
+        )
 
     def contract_dict(self) -> dict[str, Any]:
         return {
@@ -31,6 +52,10 @@ class GateSettings:
                 "fail_on_graph_error": self.fail_on_graph_error,
                 "warn_on_validation_warning": self.warn_on_validation_warning,
                 "warn_on_graph_warning": self.warn_on_graph_warning,
+                "dispositions": [item.contract_dict() for item in self.dispositions],
+                "disposition_document_sha256": self.disposition_document_sha256,
+                "disposition_baseline_version_id": self.disposition_baseline_version_id,
+                "disposition_candidate_version_id": self.disposition_candidate_version_id,
             },
         }
 
@@ -54,6 +79,7 @@ class GateDecision:
     settings_sha256: str
     triggered_rules: tuple[dict[str, Any], ...]
     summary: dict[str, Any]
+    applied_dispositions: tuple[dict[str, Any], ...] = ()
 
 
 def evaluate_gate(

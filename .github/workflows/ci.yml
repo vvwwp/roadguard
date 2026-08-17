@@ -48,25 +48,43 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: uv sync --frozen --all-extras
       - run: uv run alembic upgrade head
-      - run: make m7-ci
+      - run: make m8-ci
 
   compose-smoke:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --prefix web
+      - run: make browser-install
       - name: Build and smoke-test the complete stack
         env:
-          COMPOSE_PROJECT_NAME: roadguard_m7_ci
+          COMPOSE_PROJECT_NAME: roadguard_m8_ci
           ROADGUARD_WEB_PORT: "18080"
           ROADGUARD_DB_PORT: "15432"
         run: make mvp-smoke
+      - name: Smoke-test desktop and mobile evidence workflows
+        env:
+          ROADGUARD_BROWSER_URL: http://127.0.0.1:18080
+        run: make browser-smoke
+      - name: Upload browser evidence after failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roadguard-browser-smoke
+          path: .playwright-cli/
+          if-no-files-found: ignore
       - name: Capture service logs after failure
         if: failure()
         env:
-          COMPOSE_PROJECT_NAME: roadguard_m7_ci
+          COMPOSE_PROJECT_NAME: roadguard_m8_ci
         run: docker compose logs --no-color api web seed migrate
       - name: Stop the isolated stack
         if: always()
         env:
-          COMPOSE_PROJECT_NAME: roadguard_m7_ci
+          COMPOSE_PROJECT_NAME: roadguard_m8_ci
         run: docker compose down --volumes

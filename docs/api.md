@@ -40,9 +40,9 @@ API 为只读 FastAPI 服务。Compose 默认通过 <http://localhost:8080> 暴�
 ```bash
 curl 'http://localhost:8080/api/runs?status=FAIL&limit=10'
 
-curl 'http://localhost:8080/api/runs/db08dc68-9bd7-5823-9638-591af7a6ea9e/issues?stage=validation&severity=error'
+curl 'http://localhost:8080/api/runs/85d70fc4-c2ac-51ab-86dc-8fa48d446856/issues?stage=validation&severity=error'
 
-curl 'http://localhost:8080/api/runs/d948d88c-d7ed-5b8f-9ba2-1c930d272f47/changes?change_type=removed'
+curl 'http://localhost:8080/api/runs/008ab52a-d9a8-558b-ad83-b61982fcce80/changes?change_type=removed'
 ```
 
 ## 错误结构
@@ -68,5 +68,6 @@ curl 'http://localhost:8080/api/runs/d948d88c-d7ed-5b8f-9ba2-1c930d272f47/change
 
 - 列表有稳定排序；分页不会依赖数据库自增 ID 的偶然顺序。
 - `/report` 的变化与问题计数和对应 GeoJSON 查询的 `page.total` 一致。
+- `roadguard report` 复用同一查询契约，并额外导出 CSV 与 Markdown。
 - `/changes` 不会在缺失关联时猜测其它 `diff_run`。
 - CORS 默认只允许本地 Vite 地址；Compose 额外允许默认 Web 地址。所有公开业务路由只有 `GET`。

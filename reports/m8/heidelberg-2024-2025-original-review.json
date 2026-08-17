@@ -1,0 +1,1720 @@
+{
+  "classification_definitions": {
+    "algorithm_artifact": "The old rule emitted a finding because its contract was defective.",
+    "confirmed_issue": "The evidence is sufficient to confirm a road-data defect.",
+    "insufficient_information": "The anomaly remains reviewable but available evidence is not decisive.",
+    "legitimate_edit": "The evidence identifies a supported, intentional edit."
+  },
+  "reviewed_at": "2026-08-17",
+  "reviewer": "RoadGuard M8 evidence review",
+  "reviews": [
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 126.84629389029818,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/455053741"
+      ],
+      "issue_id": "002ca639-6c0c-532e-bc8f-302826514dd7",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 31.915618940699055,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/161181449"
+      ],
+      "issue_id": "0032ea35-c8f2-5e76-95c1-d0c7e1f092eb",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "m8_regression": "not_emitted_by_symmetric_bounded_coverage",
+        "old_overlap_ratio": 1.4571986030850312
+      },
+      "feature_source_ids": [
+        "way/1289712372",
+        "way/42723395"
+      ],
+      "issue_id": "01f6c41d-dea7-5bfc-9010-b8648071b354",
+      "original_severity": "error",
+      "rationale": "The old one-direction buffered coverage was inflated by short segments and round buffer caps; M8 requires bounded symmetric coverage and vertical-layer compatibility.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 275.1945723061191,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/305688961"
+      ],
+      "issue_id": "02eb962c-cf19-5842-bf85-60fe07255d53",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "m8_regression": "not_emitted_by_symmetric_bounded_coverage",
+        "old_overlap_ratio": 1.0641041218572462
+      },
+      "feature_source_ids": [
+        "way/43126311",
+        "way/79368601"
+      ],
+      "issue_id": "063340d8-09c8-5ec5-924a-addf849fae0b",
+      "original_severity": "error",
+      "rationale": "The old one-direction buffered coverage was inflated by short segments and round buffer caps; M8 requires bounded symmetric coverage and vertical-layer compatibility.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "length_m": 0.685725225133579
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/42723395"
+      ],
+      "issue_id": "07c843af-7d64-53bc-972e-6facbe20b145",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 371.56038610643753,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/19165229"
+      ],
+      "issue_id": "09b6cda2-33b8-5273-8610-e2eb432292fa",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 41.11725547531923,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/26994708"
+      ],
+      "issue_id": "09cd7233-0592-541a-b2b5-8b7abefbe420",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 540.440051910235,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/24994016"
+      ],
+      "issue_id": "0a70005c-d2d5-5ee7-9385-17a17941a441",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 106.55442024614293,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/1074814337"
+      ],
+      "issue_id": "0b7dfae7-eb1d-5a6b-b057-11b9d1c16e96",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "endpoint_distance_m": 0.7692934501296229
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/24932224",
+        "way/859162879"
+      ],
+      "issue_id": "0b8768a7-7578-55fa-9ab3-2cfc87591a7c",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 384.3362418969855,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/361628188"
+      ],
+      "issue_id": "0db1f8e5-baaf-5bbf-87a6-07ae543799a3",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 60.7091670383495,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/26263411"
+      ],
+      "issue_id": "1041ef8b-cc17-537e-8229-6b40b223102d",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 149.48512487806494,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/24021103"
+      ],
+      "issue_id": "125e7c2d-1529-5ba6-95e7-305c2f3de2c2",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "diff_change_type": "merge",
+        "diff_run_id": "05386ae2-9ea4-54bb-9564-d3f0aed23931"
+      },
+      "feature_source_ids": [
+        "way/150549941"
+      ],
+      "issue_id": "16a5c867-61d9-5158-8cb3-7dd618ed67e0",
+      "original_severity": "warning",
+      "rationale": "The accepted M2 geometry-overlap diff classifies this large length change as an OSM way split or merge; retaining a warning is useful but it is not a blocking defect.",
+      "review_status": "adjudicated",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "baseline_length_m": 126.97089281222556,
+          "change_ratio": 14.337790460878637,
+          "length_m": 8.85568059867187
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/97117458"
+      ],
+      "issue_id": "1b8ad59e-7a1a-5e41-b000-667f93e9c806",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 28.770799219902486,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/42429596"
+      ],
+      "issue_id": "1c57d495-5b32-5e7e-a74e-6bfa979f1e40",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 87.50544575750412,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/160828513"
+      ],
+      "issue_id": "227f4ea9-d5f9-5404-af12-9feb5aa41033",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 106.36859383240507,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/1074814336"
+      ],
+      "issue_id": "22968030-c5ae-5966-82ec-4a4a4bd31842",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "baseline_length_m": 63.895867872979544,
+          "change_ratio": 10.864436514986156,
+          "length_m": 5.881194830936979
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/156623025"
+      ],
+      "issue_id": "23f69031-4614-503c-ad1b-f8317bf62b1d",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "diff_change_type": "split",
+        "diff_run_id": "05386ae2-9ea4-54bb-9564-d3f0aed23931"
+      },
+      "feature_source_ids": [
+        "way/1075753299"
+      ],
+      "issue_id": "248064be-4956-57a6-a9a4-a82174951f51",
+      "original_severity": "warning",
+      "rationale": "The accepted M2 geometry-overlap diff classifies this large length change as an OSM way split or merge; retaining a warning is useful but it is not a blocking defect.",
+      "review_status": "adjudicated",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 385.3758140047499,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/361628163"
+      ],
+      "issue_id": "24a15966-66b3-5a92-bcb1-aa8cbf7877e2",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 40.39944558476202,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/156623011"
+      ],
+      "issue_id": "28c25d75-3708-5e40-aaa6-ecc1224a48f1",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 65.01773188383575,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/26999274"
+      ],
+      "issue_id": "2a54805c-c265-5dcf-9b63-833d49cc7592",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 44.1700269573431,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/306641114"
+      ],
+      "issue_id": "341e7bd2-4b1d-5e3e-a02b-d123947f05dd",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "changeset_id": 153604542,
+        "comment": "Changed one-way streets to false one-way streets with turn restrictions",
+        "osm_changeset_url": "https://www.openstreetmap.org/changeset/153604542",
+        "source": "survey"
+      },
+      "feature_source_ids": [
+        "way/25039353"
+      ],
+      "issue_id": "34c45a3f-5482-5b48-ac40-21afdf4d5acd",
+      "original_severity": "error",
+      "rationale": "The OSM history records an intentional direction change supported by survey, local knowledge, or an explicit changeset explanation; it remains a review warning.",
+      "review_status": "adjudicated",
+      "rule_id": "RG102_ONEWAY_TRANSITION"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 178.21950558321456,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/196967329"
+      ],
+      "issue_id": "3b2eb2d5-2fe1-57a4-99c8-ce63120824ee",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 66.122558955861,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/155276998"
+      ],
+      "issue_id": "3c26d1b4-c0a2-5b82-8ece-5f66b044061c",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 262.65842224461926,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/33899283"
+      ],
+      "issue_id": "3dc81629-d05e-5221-9a74-e37f8abe1fa5",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 65.32172306577547,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/4643062"
+      ],
+      "issue_id": "3df19850-10f6-51e0-abc3-c9230fd918ab",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 263.61279834201906,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/77276218"
+      ],
+      "issue_id": "416b087a-6b0f-59ea-9acc-c7ce8bdbbb9a",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 28.81931401181348,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/30612392"
+      ],
+      "issue_id": "43385ab8-f8a1-5d46-bd21-e5ef9a2e248c",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 247.83423080187052,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/365830760"
+      ],
+      "issue_id": "46ceee85-b66e-5020-8aee-a33eb757be1e",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "baseline_length_m": 41.11646142849273,
+          "change_ratio": 13.870798344353712,
+          "length_m": 2.96424621047351
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/4276049"
+      ],
+      "issue_id": "4b6e7066-3014-5107-9c13-ccba19edeb12",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "endpoint_distance_m": 0.9390293505553726
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/43126311",
+        "way/43126312"
+      ],
+      "issue_id": "4fbba5f4-d68d-583a-9d04-43b33b9c4c3a",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 41.11725547531923,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/27518244"
+      ],
+      "issue_id": "5076b8d4-c036-58c4-83cb-860aaabf965a",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 142.92807034685887,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/968726602"
+      ],
+      "issue_id": "50a637c9-f2ec-5f1f-a5b9-7ac8c42f2df5",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "m8_regression": "not_emitted_by_symmetric_bounded_coverage",
+        "old_overlap_ratio": 1.0646658659840071
+      },
+      "feature_source_ids": [
+        "way/43126312",
+        "way/79368601"
+      ],
+      "issue_id": "516cc7ed-96c5-5a16-a068-c78a6853f6bc",
+      "original_severity": "error",
+      "rationale": "The old one-direction buffered coverage was inflated by short segments and round buffer caps; M8 requires bounded symmetric coverage and vertical-layer compatibility.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "m8_regression": "not_emitted_by_symmetric_bounded_coverage",
+        "old_overlap_ratio": 1.457663909243344
+      },
+      "feature_source_ids": [
+        "way/244565455",
+        "way/42723395"
+      ],
+      "issue_id": "5195f7d4-9b22-51cb-b427-a7b723089546",
+      "original_severity": "error",
+      "rationale": "The old one-direction buffered coverage was inflated by short segments and round buffer caps; M8 requires bounded symmetric coverage and vertical-layer compatibility.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "diff_change_type": "merge",
+        "diff_run_id": "05386ae2-9ea4-54bb-9564-d3f0aed23931"
+      },
+      "feature_source_ids": [
+        "way/525627822"
+      ],
+      "issue_id": "555f9dc3-78da-5691-950e-7444667f8292",
+      "original_severity": "warning",
+      "rationale": "The accepted M2 geometry-overlap diff classifies this large length change as an OSM way split or merge; retaining a warning is useful but it is not a blocking defect.",
+      "review_status": "adjudicated",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "baseline_length_m": 17.928358320770574,
+          "change_ratio": 10.12941885178922,
+          "length_m": 181.60385075604557
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/1205938136"
+      ],
+      "issue_id": "55db544f-2dcc-57bb-9c48-8c50af25af9a",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 45.8673579624169,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/121672197"
+      ],
+      "issue_id": "5717bdcf-1c46-5208-a9c2-c583751710a2",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 87.79990960066148,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/116452220"
+      ],
+      "issue_id": "58b03a02-f3e7-56e0-a20d-1545aafd4c96",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "changeset_id": 149345738,
+        "comment": "One-way streets reversed until the end of 2026 for construction",
+        "osm_changeset_url": "https://www.openstreetmap.org/changeset/149345738",
+        "source": "local knowledge"
+      },
+      "feature_source_ids": [
+        "way/154935683"
+      ],
+      "issue_id": "58b72a86-4f74-58e0-9671-f9d4c54b050f",
+      "original_severity": "error",
+      "rationale": "The OSM history records an intentional direction change supported by survey, local knowledge, or an explicit changeset explanation; it remains a review warning.",
+      "review_status": "adjudicated",
+      "rule_id": "RG102_ONEWAY_TRANSITION"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 80.94313694100487,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/27262271"
+      ],
+      "issue_id": "590cc7cd-4bb5-5228-a5f4-342a6f48d6bf",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 114.7230791326578,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/137748237"
+      ],
+      "issue_id": "598f047d-efa1-5110-a967-04ee1c2a0dd7",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 27.933403263027113,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/308609212"
+      ],
+      "issue_id": "5ad58634-8219-5360-8dd0-8165a878cc4f",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 39.12265894149482,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/638657800"
+      ],
+      "issue_id": "60a3cae0-47ac-5405-9e0e-e5d56c1fe717",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "length_m": 0.9390293505553726
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/79368601"
+      ],
+      "issue_id": "61935d04-943a-5b01-95f8-5ee5875122fe",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "baseline_length_m": 133.0656426145934,
+          "change_ratio": 11.293336250689977,
+          "length_m": 11.782668970514681
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/721164929"
+      ],
+      "issue_id": "634d814a-4d73-565d-b358-d16fe39a3fdd",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 31.623968032622788,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/26175174"
+      ],
+      "issue_id": "66c77a40-8595-5f2d-96e9-e45d51d4dac0",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "endpoint_distance_m": 0.685725225133579
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/1289712372",
+        "way/50345415"
+      ],
+      "issue_id": "67d358a1-9f5a-5521-a7c3-662d461e63fe",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "diff_change_type": "split",
+        "diff_run_id": "05386ae2-9ea4-54bb-9564-d3f0aed23931"
+      },
+      "feature_source_ids": [
+        "way/24469672"
+      ],
+      "issue_id": "6b25b627-5996-5657-86f4-bda8f0158c83",
+      "original_severity": "warning",
+      "rationale": "The accepted M2 geometry-overlap diff classifies this large length change as an OSM way split or merge; retaining a warning is useful but it is not a blocking defect.",
+      "review_status": "adjudicated",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "endpoint_distance_m": 0.685725225133579
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/1289712372",
+        "way/244565455"
+      ],
+      "issue_id": "6e286412-724d-5d0a-86b5-8365181474d8",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 55.82178684597471,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/292668769"
+      ],
+      "issue_id": "727ec739-53aa-519f-baa5-308f4f6d210b",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 89.96128325627501,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/25382139"
+      ],
+      "issue_id": "74492c64-d68e-5554-a788-715809a19efe",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 227.78351584672427,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/183992317"
+      ],
+      "issue_id": "76409b3d-3ac0-575f-beb4-55d53d466050",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "changeset_id": 154299782,
+        "comment": "One-way restriction starts only after the garage exit",
+        "osm_changeset_url": "https://www.openstreetmap.org/changeset/154299782",
+        "source": "survey"
+      },
+      "feature_source_ids": [
+        "way/127991580"
+      ],
+      "issue_id": "7b33597f-6e68-5703-ac86-49516934e4f4",
+      "original_severity": "error",
+      "rationale": "The OSM history records an intentional direction change supported by survey, local knowledge, or an explicit changeset explanation; it remains a review warning.",
+      "review_status": "adjudicated",
+      "rule_id": "RG102_ONEWAY_TRANSITION"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 351.9773145567661,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/322323039"
+      ],
+      "issue_id": "7b56b05c-32ec-53bc-947a-26d85f23311b",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "endpoint_distance_m": 0.9390293505553726
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/121672177",
+        "way/43126312"
+      ],
+      "issue_id": "84bdff01-5352-51d0-81ff-2824a60e6d2e",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 196.23101773292092,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/213904890"
+      ],
+      "issue_id": "8ed8437d-a3b2-59f0-bf7d-77803ca32872",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 1175.8964136856894,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/143862045"
+      ],
+      "issue_id": "8f9462eb-69ec-5901-99cd-c980a7f830f1",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "m8_regression": "not_emitted_by_symmetric_bounded_coverage",
+        "old_overlap_ratio": 1.0644183488202803
+      },
+      "feature_source_ids": [
+        "way/121672177",
+        "way/79368601"
+      ],
+      "issue_id": "91f026a0-9a63-5777-9370-60052aff11c3",
+      "original_severity": "error",
+      "rationale": "The old one-direction buffered coverage was inflated by short segments and round buffer caps; M8 requires bounded symmetric coverage and vertical-layer compatibility.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 155.83408720546566,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/196969026"
+      ],
+      "issue_id": "92c484d9-0c7b-555d-ad35-b7e93c880d58",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "changeset_id": 153604542,
+        "comment": "Changed one-way streets to false one-way streets with turn restrictions",
+        "osm_changeset_url": "https://www.openstreetmap.org/changeset/153604542",
+        "source": "survey"
+      },
+      "feature_source_ids": [
+        "way/25039351"
+      ],
+      "issue_id": "931a4a8f-1729-5052-adc9-6db5582e6aed",
+      "original_severity": "error",
+      "rationale": "The OSM history records an intentional direction change supported by survey, local knowledge, or an explicit changeset explanation; it remains a review warning.",
+      "review_status": "adjudicated",
+      "rule_id": "RG102_ONEWAY_TRANSITION"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "baseline_length_m": 167.24321635904207,
+          "change_ratio": 14.145064601467292,
+          "length_m": 11.82343248836726
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/28473724"
+      ],
+      "issue_id": "93900703-610f-54d5-b720-90851e40a2a9",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "changeset_id": 157160588,
+        "comment": "Corrected Untere Seegasse to a false one-way street",
+        "osm_changeset_url": "https://www.openstreetmap.org/changeset/157160588",
+        "source": "changeset comment and aerial imagery"
+      },
+      "feature_source_ids": [
+        "way/31789289"
+      ],
+      "issue_id": "948785d6-7d9e-5201-afaf-163df6b070ce",
+      "original_severity": "error",
+      "rationale": "The OSM history records an intentional direction change supported by survey, local knowledge, or an explicit changeset explanation; it remains a review warning.",
+      "review_status": "adjudicated",
+      "rule_id": "RG102_ONEWAY_TRANSITION"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 351.91584871466733,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/356386673"
+      ],
+      "issue_id": "991a5c73-5e26-5f15-a162-99dc30e28b18",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 51.455485042870556,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/143862049"
+      ],
+      "issue_id": "9a88e5fa-85c5-5807-a70e-ff576b4b35a4",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "m8_regression": "not_emitted_by_symmetric_bounded_coverage",
+        "old_overlap_ratio": 1.0
+      },
+      "feature_source_ids": [
+        "way/42723395",
+        "way/50345415"
+      ],
+      "issue_id": "9e0c3f1a-24c9-5e12-b37b-5d6e557e751a",
+      "original_severity": "error",
+      "rationale": "The old one-direction buffered coverage was inflated by short segments and round buffer caps; M8 requires bounded symmetric coverage and vertical-layer compatibility.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "changeset_id": 149345738,
+        "comment": "One-way streets reversed until the end of 2026 for construction",
+        "osm_changeset_url": "https://www.openstreetmap.org/changeset/149345738",
+        "source": "local knowledge"
+      },
+      "feature_source_ids": [
+        "way/5123672"
+      ],
+      "issue_id": "a1d348c5-d6d3-5aa8-804d-770e8e9a16e2",
+      "original_severity": "error",
+      "rationale": "The OSM history records an intentional direction change supported by survey, local knowledge, or an explicit changeset explanation; it remains a review warning.",
+      "review_status": "adjudicated",
+      "rule_id": "RG102_ONEWAY_TRANSITION"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 375.35794735897406,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/585594877"
+      ],
+      "issue_id": "a6ee889b-9dfb-5931-8584-85cf5f44fd1e",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 98.8048836595831,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/968726603"
+      ],
+      "issue_id": "a74d6c23-f0d3-5e42-b751-ca6e1411db22",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "diff_change_type": "merge",
+        "diff_run_id": "05386ae2-9ea4-54bb-9564-d3f0aed23931"
+      },
+      "feature_source_ids": [
+        "way/525627823"
+      ],
+      "issue_id": "a82cee8a-e303-521c-a3b9-573ce019cd08",
+      "original_severity": "warning",
+      "rationale": "The accepted M2 geometry-overlap diff classifies this large length change as an OSM way split or merge; retaining a warning is useful but it is not a blocking defect.",
+      "review_status": "adjudicated",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 28.984812469103616,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/172538388"
+      ],
+      "issue_id": "aadd6a93-d756-5508-89ac-70acc7ff3e32",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 118.43670986882327,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/44632864"
+      ],
+      "issue_id": "ae392375-babb-5eae-96c5-ae12254bd263",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 147.04434996706533,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/30612394"
+      ],
+      "issue_id": "b156cbc4-a14a-561e-b893-394ed0d7f1f9",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 190.53181372858685,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/258562274"
+      ],
+      "issue_id": "b2c4c93e-c5ea-58f8-8f8e-8e813531b787",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "changeset_id": 155114189,
+        "comment": "Roads adjusted to local conditions and what is visible on site",
+        "osm_changeset_url": "https://www.openstreetmap.org/changeset/155114189",
+        "source": "survey"
+      },
+      "feature_source_ids": [
+        "way/1024469343"
+      ],
+      "issue_id": "b9c03865-f62b-5462-a3bb-e908d14b603e",
+      "original_severity": "error",
+      "rationale": "The OSM history records an intentional direction change supported by survey, local knowledge, or an explicit changeset explanation; it remains a review warning.",
+      "review_status": "adjudicated",
+      "rule_id": "RG102_ONEWAY_TRANSITION"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "endpoint_distance_m": 0.7692934501296229
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/24932223",
+        "way/859162879"
+      ],
+      "issue_id": "bb9469e9-89a8-5687-b89f-1872a623d475",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 28.81931401181348,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/24772171"
+      ],
+      "issue_id": "bd2b9796-ab12-52ec-8fd8-5dc9a00988a0",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "m8_regression": "not_emitted_by_symmetric_bounded_coverage",
+        "old_overlap_ratio": 1.0551179378656639
+      },
+      "feature_source_ids": [
+        "way/155058411",
+        "way/253470289"
+      ],
+      "issue_id": "c73f11ba-8bfc-53af-93fe-56ce6c68fe91",
+      "original_severity": "error",
+      "rationale": "The old one-direction buffered coverage was inflated by short segments and round buffer caps; M8 requires bounded symmetric coverage and vertical-layer compatibility.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "diff_change_type": "split",
+        "diff_run_id": "05386ae2-9ea4-54bb-9564-d3f0aed23931"
+      },
+      "feature_source_ids": [
+        "way/109096910"
+      ],
+      "issue_id": "c7566ddf-ed2d-502b-984d-3482371bd437",
+      "original_severity": "warning",
+      "rationale": "The accepted M2 geometry-overlap diff classifies this large length change as an OSM way split or merge; retaining a warning is useful but it is not a blocking defect.",
+      "review_status": "adjudicated",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "changeset_id": 154299782,
+        "comment": "One-way restriction starts only after the garage exit",
+        "osm_changeset_url": "https://www.openstreetmap.org/changeset/154299782",
+        "source": "survey"
+      },
+      "feature_source_ids": [
+        "way/1119200040"
+      ],
+      "issue_id": "c9b709ea-e54d-581b-b028-2e2d05ff23ed",
+      "original_severity": "error",
+      "rationale": "The OSM history records an intentional direction change supported by survey, local knowledge, or an explicit changeset explanation; it remains a review warning.",
+      "review_status": "adjudicated",
+      "rule_id": "RG102_ONEWAY_TRANSITION"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 228.18150591088266,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/24788967"
+      ],
+      "issue_id": "ca1a2c8a-8989-5b68-80ee-8e8e93235bf2",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 87.98547081622371,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/186264721"
+      ],
+      "issue_id": "ca67178c-0d1f-5455-8cf8-9c3c713bed74",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 152.10795025254745,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/135888713"
+      ],
+      "issue_id": "d055b4da-635a-5640-a0cc-79273a1fe189",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 243.96006959339243,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/172549466"
+      ],
+      "issue_id": "d833831f-3ce3-5b6c-a876-88469d3198e9",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 34.36520776358125,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/380538980"
+      ],
+      "issue_id": "d8e1b82c-bbb1-5f93-9192-8ada8145e807",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "legitimate_edit",
+      "evidence": {
+        "diff_change_type": "split",
+        "diff_run_id": "05386ae2-9ea4-54bb-9564-d3f0aed23931"
+      },
+      "feature_source_ids": [
+        "way/76903629"
+      ],
+      "issue_id": "da319a40-9437-5ae1-8133-4d882853804d",
+      "original_severity": "warning",
+      "rationale": "The accepted M2 geometry-overlap diff classifies this large length change as an OSM way split or merge; retaining a warning is useful but it is not a blocking defect.",
+      "review_status": "adjudicated",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 39.12265894149482,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/26175172"
+      ],
+      "issue_id": "ddcc483b-360a-5cc7-bc7d-8b56d1abe216",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 45.50412947544768,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/172550359"
+      ],
+      "issue_id": "e2645882-c37d-5fc3-950f-07c7f0d36c4a",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 110.90626077578679,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/113573929"
+      ],
+      "issue_id": "e76a9e5f-0f17-57b6-ab89-262b27013b46",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 28.770799219902486,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/258253843"
+      ],
+      "issue_id": "e941846e-e6a0-5639-aa47-4c51fe390bf3",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 323.7533253743779,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/24909771"
+      ],
+      "issue_id": "f42749d8-08cc-54ea-8f6f-7d9e37605493",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 350.03229128236984,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/136753549"
+      ],
+      "issue_id": "f4ff8b39-83a3-571f-aaac-d1abba48c4e5",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "insufficient_information",
+      "evidence": {
+        "actual": {
+          "baseline_length_m": 12.345844593542862,
+          "change_ratio": 9.883276854700474,
+          "length_m": 122.01740012309116
+        },
+        "review_action": "retain_non_blocking_warning"
+      },
+      "feature_source_ids": [
+        "way/27744721"
+      ],
+      "issue_id": "f6c3bdd2-0e2b-566f-a018-25fb8236c836",
+      "original_severity": "warning",
+      "rationale": "The deterministic rule identifies a reviewable anomaly, but the frozen OSM history and tags do not prove either a road-data defect or a false positive.",
+      "review_status": "needs_domain_review",
+      "rule_id": "RG004_LENGTH_OUTLIER"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 142.40022015408798,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/27408313"
+      ],
+      "issue_id": "fb009a61-85cf-5888-a7b5-a30b571dcde0",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    },
+    {
+      "classification": "algorithm_artifact",
+      "evidence": {
+        "intersects_study_bbox": true,
+        "m8_contract": "geometry_intersects_study_area_buffer",
+        "max_distance_outside_bbox_m": 335.84374551350714,
+        "old_contract": "study_area_buffer_covers_entire_geometry"
+      },
+      "feature_source_ids": [
+        "way/309858482"
+      ],
+      "issue_id": "fe75d8bd-c5f7-5036-b86d-1ecd89a7f25f",
+      "original_severity": "error",
+      "rationale": "The complete ohsome way intersects the requested bbox; the old covers() contract incorrectly treated legitimate boundary-crossing geometry as out of bounds.",
+      "review_status": "adjudicated",
+      "rule_id": "RG003_COORDINATE_BOUNDS"
+    }
+  ],
+  "schema_version": "roadguard-m8-real-review/v1",
+  "study": {
+    "area_id": "heidelberg",
+    "baseline": "2024-01-01T00:00:00Z",
+    "candidate": "2025-01-01T00:00:00Z",
+    "data_attribution": "OpenStreetMap contributors via HeiGIT ohsome; ODbL-1.0",
+    "input_issues_sha256": "af4c01b5935a859b4f8a918dde9e883744344ff369d4e22661fc8bfddae64e07",
+    "original_validation_run_id": "87fe19d1-2426-570a-a4ef-084308a97199"
+  },
+  "summary": {
+    "blocking_algorithm_artifact_count": 69,
+    "classification_counts": {
+      "algorithm_artifact": 69,
+      "insufficient_information": 15,
+      "legitimate_edit": 15
+    },
+    "remaining_domain_review_count": 15,
+    "reviewed_issue_count": 99,
+    "rule_counts": {
+      "RG003_COORDINATE_BOUNDS": 62,
+      "RG004_LENGTH_OUTLIER": 16,
+      "RG102_ONEWAY_TRANSITION": 8,
+      "RG201_DUPLICATE_SEGMENT": 7,
+      "RG202_NEAR_MISS_ENDPOINT": 6
+    }
+  }
+}

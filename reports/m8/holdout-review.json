@@ -1,0 +1,1495 @@
+{
+  "classification_definitions": {
+    "confirmed_issue": "Evidence confirms a road-data defect.",
+    "insufficient_information": "The anomaly remains visible but is not decisive."
+  },
+  "reviewed_at": "2026-08-17",
+  "reviews": [
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [],
+      "issue_id": "a79704c9-235a-5f45-9fe2-9c592740059e",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG304_SAMPLE_MAPPING_LOSS",
+      "severity": "warning",
+      "stage": "graph",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1102794395"
+      ],
+      "issue_id": "0d989665-e994-5912-b05a-764dfd9549e5",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/285844578"
+      ],
+      "issue_id": "0f0c6e92-4772-56da-a8ae-b45c3beb22d0",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/996986682"
+      ],
+      "issue_id": "18934954-8b81-545b-b605-2e56f54bf90b",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/59619722"
+      ],
+      "issue_id": "194799e5-40b1-51da-a384-571f8d390bbd",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/764003855"
+      ],
+      "issue_id": "1ac6c319-4774-5f66-a97d-d9f45623b802",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1000383790"
+      ],
+      "issue_id": "1b07e19e-0b49-5a77-bddd-dc7aa4d2e166",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1139160077"
+      ],
+      "issue_id": "1b8332a2-064a-52d9-a07c-787e3b42c0ff",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/4638304"
+      ],
+      "issue_id": "218c3c44-3525-540e-8953-7054dd8ce5fe",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1234160296"
+      ],
+      "issue_id": "228b98be-1409-522a-aa13-796270bf1dbc",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "confirmed_issue",
+      "evidence": {
+        "overlap_ratio": 1.0,
+        "present_in_baseline": true,
+        "present_in_candidate": true,
+        "source_versions": {
+          "way/1191505114": {
+            "baseline": 1,
+            "candidate": 1
+          },
+          "way/1191505453": {
+            "baseline": 3,
+            "candidate": 3
+          }
+        }
+      },
+      "feature_source_ids": [
+        "way/1191505114",
+        "way/1191505453"
+      ],
+      "issue_id": "284da29a-1a83-5c58-89bc-fd0e260c5efc",
+      "rationale": "Both fully overlapping OSM ways exist in the frozen baseline and candidate; the candidate did not introduce the defect, so the raw issue is retained and downgraded only for this gate.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT",
+      "severity": "error",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/4574161"
+      ],
+      "issue_id": "354f3e0c-6c7c-5b5c-84c4-716e4f362664",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/823635956"
+      ],
+      "issue_id": "367ae2a3-1578-5752-ac3b-f9d3f5ca9115",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/4581788"
+      ],
+      "issue_id": "3a04e7b8-b2a1-5bf1-b61b-416a5ceeb9b4",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/169753564"
+      ],
+      "issue_id": "3aabc4fd-8529-5bee-817a-56c48fc55ca4",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1216575599",
+        "way/268002745"
+      ],
+      "issue_id": "3b5db35e-d754-528f-9226-e02d67391787",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1147029671",
+        "way/975295127"
+      ],
+      "issue_id": "4737e99e-eea0-5163-9436-f4ca9a2a0057",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1144872884"
+      ],
+      "issue_id": "47f9ac94-6e16-5cbc-a949-af1fe00f6e88",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/4616196"
+      ],
+      "issue_id": "4a1c312f-b2f0-5c67-bb04-3ae06615055b",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/23851919"
+      ],
+      "issue_id": "4acb5e94-1dd3-5613-b241-4bc8ec01de9b",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/203884042"
+      ],
+      "issue_id": "4bf987a6-e897-5581-b5a2-4e90fb6a7cea",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/4687136"
+      ],
+      "issue_id": "4d097b70-9d78-5ad3-84c9-9de616fb1238",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/4396233"
+      ],
+      "issue_id": "4d7f0d1e-a9cc-5186-a790-1b9dea40d1cf",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/4684910"
+      ],
+      "issue_id": "4fec6965-ca5f-5f45-9bca-ff13437819cd",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/716599168"
+      ],
+      "issue_id": "50e1531a-ee58-5e89-87ea-673390b4535d",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/460217104"
+      ],
+      "issue_id": "59386ed3-52b5-5841-9d6e-2e8f140d2a9d",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/306687127"
+      ],
+      "issue_id": "5b8ea600-1ad6-5de6-99e7-8fb92eedaa92",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/764003856"
+      ],
+      "issue_id": "5eb60cbb-e27c-5732-bc0a-a8c43c691bf8",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/172078325"
+      ],
+      "issue_id": "603709ab-fd12-5415-a3cd-0210f0e0e23a",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/440078646"
+      ],
+      "issue_id": "605b129d-8df6-5f8e-b268-27d9a93d5e3b",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/123951410"
+      ],
+      "issue_id": "60f3d054-3bde-537e-a98e-1a5ec3400841",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/30861004",
+        "way/626027609"
+      ],
+      "issue_id": "61b50efa-2b19-55b1-be04-7b58f5d3d9d5",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1101061990"
+      ],
+      "issue_id": "63736603-8740-58d9-84df-d147f18322c3",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1185280260"
+      ],
+      "issue_id": "65eb4644-4c8f-5637-b5ba-ba5885bd6ff1",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1101407175"
+      ],
+      "issue_id": "696fc4ab-4e36-5405-9246-9295c8b1a958",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1124344240"
+      ],
+      "issue_id": "69aa4905-19fa-5a37-b30a-0216f3a56103",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/142572168"
+      ],
+      "issue_id": "6db51c99-8773-5d0f-a22a-32cfb5a09226",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/188633782"
+      ],
+      "issue_id": "7294c6da-6f96-56d2-8497-7f31cb3d26d1",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/440078647"
+      ],
+      "issue_id": "748f5c17-3502-507a-9078-d61f02acb3d7",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/169711650"
+      ],
+      "issue_id": "76cb2207-3416-5591-b546-7b05ae915bf8",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/460217105"
+      ],
+      "issue_id": "7e71200e-8578-5317-88da-b8241d4036d2",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/753316505"
+      ],
+      "issue_id": "852670d6-7041-5066-8145-9e7dfdb42885",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/192158391"
+      ],
+      "issue_id": "8843b1b9-0872-5bd3-acb9-78debfa3ef55",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1170485769"
+      ],
+      "issue_id": "8b1d1c83-ec37-56b1-a6f9-6fe09fe9a8ce",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1128081137",
+        "way/1128081174"
+      ],
+      "issue_id": "8b9fa61f-c6b8-55ff-838c-d0c01b256416",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/4412932"
+      ],
+      "issue_id": "8c628b71-2560-5782-8448-1f1bf728d277",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/716599167",
+        "way/716599168"
+      ],
+      "issue_id": "91f4fb71-6db2-5495-8bd9-3faf0f47af7f",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1145444598"
+      ],
+      "issue_id": "93c681f5-e1a7-557a-bb5e-2f39a8242ff6",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/440078645"
+      ],
+      "issue_id": "9651df11-216f-567d-95fe-405968652f5d",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1144872882"
+      ],
+      "issue_id": "993b7b02-260d-5d91-82b9-e94b82c33df1",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/689006789"
+      ],
+      "issue_id": "a0f35b52-4041-58be-b128-eb243e94806f",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/112128825"
+      ],
+      "issue_id": "a247ae8b-dcc7-51b5-8235-32f20239a4f2",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1188508764"
+      ],
+      "issue_id": "a33f47da-00e0-5805-b36b-9d01b458d70e",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/329967771"
+      ],
+      "issue_id": "a5377e9a-4cde-500b-8512-019be9980fc6",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/29212660"
+      ],
+      "issue_id": "a69d3dca-0422-54b1-be7c-073c0c7a9682",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1216575599",
+        "way/312651888"
+      ],
+      "issue_id": "ae2f60e0-5bdb-548b-a0cc-43bc0968adfd",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/268002745",
+        "way/36689633"
+      ],
+      "issue_id": "b06baa61-780c-5f8f-8291-a118461823fd",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1110756316"
+      ],
+      "issue_id": "b5cbe28d-2c7b-515a-b153-5eb1af805490",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/11406684"
+      ],
+      "issue_id": "b725c636-373f-59fd-9def-43a30da1949b",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1147029671",
+        "way/570662585"
+      ],
+      "issue_id": "b7bff1e3-1fb5-5870-919d-5c7398c83fc3",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1082929716"
+      ],
+      "issue_id": "b8536571-704e-58ee-8f32-c00b1878e65d",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1108492317"
+      ],
+      "issue_id": "ba370914-a301-56a2-b7a8-59041ae11281",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1103847179"
+      ],
+      "issue_id": "bbbe98ef-c607-51de-8464-3c8eed1ca2d7",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1153231673"
+      ],
+      "issue_id": "bd500f11-0c76-5726-acf1-8ffdcceac799",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/837376157"
+      ],
+      "issue_id": "be7ec1b5-04ab-57b4-a4af-1080dd84c8a2",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1133993735"
+      ],
+      "issue_id": "c5f6a67d-efe4-596c-bcba-362913435619",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/312651888",
+        "way/36689633"
+      ],
+      "issue_id": "c78c87dd-cdba-5b0c-8507-a504dcd94979",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/36738527"
+      ],
+      "issue_id": "cd9f7673-604b-5523-9ddc-e6e6d8b9d5f4",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/309600206"
+      ],
+      "issue_id": "ce5f70a3-bcbf-536d-a8b2-768c432bc044",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/716599166",
+        "way/975295127"
+      ],
+      "issue_id": "cf12ec61-1965-55d2-a94d-2b203c39d204",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/440078644"
+      ],
+      "issue_id": "cf1d0977-96f0-5869-b677-0a7e14bd31bf",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/716599166",
+        "way/716599168"
+      ],
+      "issue_id": "d0030244-1dcb-55b6-8a4f-9abd354f775a",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/4596985"
+      ],
+      "issue_id": "d8b89421-bc59-5054-9134-19e33f772141",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/23851930"
+      ],
+      "issue_id": "daebadea-24d0-505a-a48e-e494271bbea5",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/645343612"
+      ],
+      "issue_id": "e58d282e-6aac-545c-baab-b56dc8f0b644",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/716599167",
+        "way/975295127"
+      ],
+      "issue_id": "e676aa07-8f83-51db-978a-7e20d24d5c37",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1263208534",
+        "way/82455846"
+      ],
+      "issue_id": "e97bff8b-eaa5-5d2c-b108-4bd7d4104d71",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1107733412"
+      ],
+      "issue_id": "eb973740-d422-5246-8d91-9c5a723d8660",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "confirmed_issue",
+      "evidence": {
+        "overlap_ratio": 1.0,
+        "present_in_baseline": true,
+        "present_in_candidate": true,
+        "source_versions": {
+          "way/1191505117": {
+            "baseline": 2,
+            "candidate": 2
+          },
+          "way/1191505456": {
+            "baseline": 2,
+            "candidate": 2
+          }
+        }
+      },
+      "feature_source_ids": [
+        "way/1191505117",
+        "way/1191505456"
+      ],
+      "issue_id": "ee7334a1-710b-597e-a116-3a874590eb13",
+      "rationale": "Both fully overlapping OSM ways exist in the frozen baseline and candidate; the candidate did not introduce the defect, so the raw issue is retained and downgraded only for this gate.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT",
+      "severity": "error",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "confirmed_issue",
+      "evidence": {
+        "overlap_ratio": 1.0,
+        "present_in_baseline": true,
+        "present_in_candidate": true,
+        "source_versions": {
+          "way/1191505115": {
+            "baseline": 2,
+            "candidate": 2
+          },
+          "way/1191505454": {
+            "baseline": 3,
+            "candidate": 3
+          }
+        }
+      },
+      "feature_source_ids": [
+        "way/1191505115",
+        "way/1191505454"
+      ],
+      "issue_id": "eea4a4d8-6295-55f5-8045-205e36f12b7a",
+      "rationale": "Both fully overlapping OSM ways exist in the frozen baseline and candidate; the candidate did not introduce the defect, so the raw issue is retained and downgraded only for this gate.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT",
+      "severity": "error",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "confirmed_issue",
+      "evidence": {
+        "overlap_ratio": 1.0,
+        "present_in_baseline": true,
+        "present_in_candidate": true,
+        "source_versions": {
+          "way/1203115046": {
+            "baseline": 2,
+            "candidate": 3
+          },
+          "way/1207837625": {
+            "baseline": 1,
+            "candidate": 2
+          }
+        }
+      },
+      "feature_source_ids": [
+        "way/1203115046",
+        "way/1207837625"
+      ],
+      "issue_id": "f0c0c388-5452-5018-be4a-ac30a9ec2488",
+      "rationale": "Both fully overlapping OSM ways exist in the frozen baseline and candidate; the candidate did not introduce the defect, so the raw issue is retained and downgraded only for this gate.",
+      "review_status": "adjudicated",
+      "rule_id": "RG201_DUPLICATE_SEGMENT",
+      "severity": "error",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/716599167"
+      ],
+      "issue_id": "f0cdc0e8-361c-5450-9788-63c93057ef9b",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/48443404"
+      ],
+      "issue_id": "f1d25614-2a70-51f3-9138-0a5a90046cc4",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/123951385"
+      ],
+      "issue_id": "f938575d-1f0c-5837-9964-91de754e5660",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1188508765"
+      ],
+      "issue_id": "fa35011b-6c2b-556e-a01f-b30f5c07ba44",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/570662585",
+        "way/716599166"
+      ],
+      "issue_id": "fbe547ad-4d0e-5a99-b150-807480bd0b0d",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1144872905"
+      ],
+      "issue_id": "fd45e060-f798-591f-b1c2-90c72c79b1db",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "berlin-2024-2025"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [],
+      "issue_id": "322ba834-a23d-5b3a-b287-144567003f83",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG304_SAMPLE_MAPPING_LOSS",
+      "severity": "warning",
+      "stage": "graph",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/888811513"
+      ],
+      "issue_id": "14a789bf-e52a-5c1a-96d9-bc3bdc1944bf",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/42723395"
+      ],
+      "issue_id": "29f8393f-8681-57ed-8f86-06a2d6de93ae",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/372943890"
+      ],
+      "issue_id": "2ad6e15d-180b-5932-80f2-f8425353f0a0",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/121672177",
+        "way/43126312"
+      ],
+      "issue_id": "523b0489-b8dd-53fc-8b03-3af1d8152550",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/24932223",
+        "way/859162879"
+      ],
+      "issue_id": "75783277-9470-5d3d-b748-4c32ac1b6e6a",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/1030916967"
+      ],
+      "issue_id": "7b72593f-d951-50d5-9836-4c48136f0d04",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/234964397"
+      ],
+      "issue_id": "82b043c1-fd36-56f4-bde7-6d44b807d49c",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/939493367"
+      ],
+      "issue_id": "86107276-900d-5916-9c46-52a137d3d113",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/722916169",
+        "way/724107562"
+      ],
+      "issue_id": "89048d4c-46c0-50d3-a897-cf00e7fd72a6",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/204559375"
+      ],
+      "issue_id": "9b1734d2-8bc2-5952-a1ec-b8003b43355d",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/32570190",
+        "way/50345415"
+      ],
+      "issue_id": "9f72b5e1-f12f-5241-9e64-a59567b485de",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/102515287",
+        "way/724107562"
+      ],
+      "issue_id": "b06f3567-5589-59cb-8a3c-207c28929c4b",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/24970887"
+      ],
+      "issue_id": "b1e52369-73ef-565e-a394-5e3b5c05b2c0",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG102_ONEWAY_TRANSITION",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/79368601"
+      ],
+      "issue_id": "b2108563-2508-55b7-8670-8e6199de8e46",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/24932224",
+        "way/859162879"
+      ],
+      "issue_id": "b71c5ec8-8e01-5eff-a901-117fec134db1",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/244565455",
+        "way/32570190"
+      ],
+      "issue_id": "d66c2e11-ac14-5d07-a040-7e215a10d478",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/816478073"
+      ],
+      "issue_id": "dab04fcc-372e-56e9-858d-3bcc732a55ea",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG004_LENGTH_OUTLIER",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/25128663",
+        "way/50365400"
+      ],
+      "issue_id": "e8b37354-d150-5e3c-90f1-f90f7bc07bc3",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    },
+    {
+      "classification": "insufficient_information",
+      "feature_source_ids": [
+        "way/43126311",
+        "way/43126312"
+      ],
+      "issue_id": "f48256bf-5421-5881-9cda-cbdc6bfb1c8b",
+      "rationale": "The deterministic rule exposes a reviewable warning, but frozen geometry and tags alone do not prove a defect; retain it as non-blocking evidence.",
+      "review_status": "retained_non_blocking_warning",
+      "rule_id": "RG202_NEAR_MISS_ENDPOINT",
+      "severity": "warning",
+      "stage": "validation",
+      "study": "heidelberg-2023-2024"
+    }
+  ],
+  "schema_version": "roadguard-m8-holdout-review/v1",
+  "summary": {
+    "classification_counts": {
+      "confirmed_issue": 4,
+      "insufficient_information": 103
+    },
+    "reviewed_issue_count": 107,
+    "study_counts": {
+      "berlin-2024-2025": 87,
+      "heidelberg-2023-2024": 20
+    }
+  }
+}

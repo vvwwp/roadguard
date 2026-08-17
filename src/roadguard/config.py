@@ -146,6 +146,7 @@ class GraphConfig(BaseModel):
     route_stretch_ratio: float = Field(default=0.25, gt=0, le=100)
     small_edit_max_ratio: float = Field(default=0.15, gt=0, le=1)
     large_impact_pair_ratio: float = Field(default=0.02, gt=0, le=1)
+    mapping_loss_warn_ratio: float = Field(default=0.05, ge=0, le=1)
 
 
 class GateConfig(BaseModel):

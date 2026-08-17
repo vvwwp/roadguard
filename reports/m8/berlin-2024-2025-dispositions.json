@@ -1,0 +1,55 @@
+{
+  "schema_version": "roadguard-gate-dispositions/v1",
+  "baseline_version_id": "b2ade02f-aaf2-5816-b6de-dfdbe44551b4",
+  "candidate_version_id": "79b7d548-793b-51c4-af47-0f3590714b37",
+  "dispositions": [
+    {
+      "stage": "validation",
+      "issue_id": "284da29a-1a83-5c58-89bc-fd0e260c5efc",
+      "rule_id": "RG201_DUPLICATE_SEGMENT",
+      "feature_source_ids": [
+        "way/1191505114",
+        "way/1191505453"
+      ],
+      "action": "downgrade_to_warning",
+      "reason": "Confirmed fully overlapping OSM ways already present in the frozen baseline; retain the issue as a non-blocking warning because this candidate did not introduce the defect.",
+      "identity_sha256": "f2989fee31e138d5dffaa0878821430b6bff933ee51ec09566e7c5f5b9e3b47b"
+    },
+    {
+      "stage": "validation",
+      "issue_id": "ee7334a1-710b-597e-a116-3a874590eb13",
+      "rule_id": "RG201_DUPLICATE_SEGMENT",
+      "feature_source_ids": [
+        "way/1191505117",
+        "way/1191505456"
+      ],
+      "action": "downgrade_to_warning",
+      "reason": "Confirmed fully overlapping OSM ways already present in the frozen baseline; retain the issue as a non-blocking warning because this candidate did not introduce the defect.",
+      "identity_sha256": "ea54fd4f727ab3a16c14e5fb2aeba509cbc0588b966cfd1e51bf1201753bb123"
+    },
+    {
+      "stage": "validation",
+      "issue_id": "eea4a4d8-6295-55f5-8045-205e36f12b7a",
+      "rule_id": "RG201_DUPLICATE_SEGMENT",
+      "feature_source_ids": [
+        "way/1191505115",
+        "way/1191505454"
+      ],
+      "action": "downgrade_to_warning",
+      "reason": "Confirmed fully overlapping OSM ways already present in the frozen baseline; retain the issue as a non-blocking warning because this candidate did not introduce the defect.",
+      "identity_sha256": "6893849ac9bd84c02a3bb0acbab6279d590ee97742937f3bbd37c72e4abdbb7b"
+    },
+    {
+      "stage": "validation",
+      "issue_id": "f0c0c388-5452-5018-be4a-ac30a9ec2488",
+      "rule_id": "RG201_DUPLICATE_SEGMENT",
+      "feature_source_ids": [
+        "way/1203115046",
+        "way/1207837625"
+      ],
+      "action": "downgrade_to_warning",
+      "reason": "Confirmed fully overlapping OSM ways already present in the frozen baseline; retain the issue as a non-blocking warning because this candidate did not introduce the defect.",
+      "identity_sha256": "3942c43e1c5f9323363bd4b4ab00c405b157127e09f69f6593953200747a7c3f"
+    }
+  ]
+}

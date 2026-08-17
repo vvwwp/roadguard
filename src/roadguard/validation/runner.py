@@ -16,6 +16,7 @@ from sqlalchemy import func, insert, select
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import SQLAlchemyError
 
+from roadguard.build import build_identity
 from roadguard.canonical import file_sha256
 from roadguard.diff.runner import _load_features, _load_pair
 from roadguard.errors import ContractError, ReproducibilityError, StorageError
@@ -223,6 +224,7 @@ def _write_artifacts(
     artifact_names = ("summary.json", "issues.json", "issues.geojson")
     manifest = {
         "schema_version": VALIDATION_SCHEMA_VERSION,
+        "build": build_identity(),
         "run_id": str(run_id),
         "area_id": context.area_id,
         "analysis_crs": context.analysis_crs,

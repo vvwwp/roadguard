@@ -1,6 +1,6 @@
 # M4 网络影响与门禁
 
-M4 从两个已导入的 `road_feature` 版本直接构建 NetworkX 有向多重图，对固定起终点执行距离最短路比较，并将 `RG301` 至 `RG303`、指标和最终门禁结论持久化。主管线不使用 OSMnx 简化，因此每条图边都保留稳定 `edge_id` 与 `source_id`，问题记录可以回到原始道路要素。
+M4 从两个已导入的 `road_feature` 版本直接构建 NetworkX 有向多重图，对固定起终点执行距离最短路比较，并将 `RG301` 至 `RG304`、指标和最终门禁结论持久化。主管线不使用 OSMnx 简化，因此每条图边都保留稳定 `edge_id` 与 `source_id`，问题记录可以回到原始道路要素。
 
 ## 图与抽样契约
 
@@ -8,7 +8,7 @@ M4 从两个已导入的 `road_feature` 版本直接构建 NetworkX 有向多重
 - `forward` / `reverse` 按规范化方向生成单向边；`both` 与 `unknown` 生成双向边。
 - 小于 1 m 的分段不进入图。每条边记录 `source_id`、分段序号、方向、米制长度和几何。
 - 使用种子 `20260817` 对基准图中可达的有序 OD 对稳定排序，最多选 300 对。
-- OD 坐标由基准图冻结，在候选图中 1 m 内映射。无法映射的样本保留排除原因，不计作不可达。
+- OD 坐标由基准图冻结，在候选图中 1 m 内映射。无法映射的样本保留排除原因、计入原始 300 对分母，并由 `RG304` 检查映射损失比例。
 - 当前权重是距离；旅行时间仍是后续可选权重，不参与本版门禁。
 
 全部参数冻结在 `config/m0.yaml` 的 `graph` 节，并进入 `settings_sha256`。相同版本和配置生成相同运行 UUID、样本、问题 UUID 与字节一致的导出制品。
@@ -20,6 +20,7 @@ M4 从两个已导入的 `road_feature` 版本直接构建 NetworkX 有向多重
 | `RG301_REACHABILITY_LOSS` | error | 基准可达且候选映射成功的 OD 对在候选中不可达；记录基准路径与 source ID |
 | `RG302_ROUTE_STRETCH` | warning | 候选距离比基准增加超过 25%；记录前后距离、比例和两条路径的 source ID |
 | `RG303_SMALL_EDIT_LARGE_IMPACT` | error | 单个网络相关编辑不超过要素数的 15%，且影响至少 2% 已映射样本；记录具体 source ID 与样本 ID |
+| `RG304_SAMPLE_MAPPING_LOSS` | warning | 无法映射的冻结 OD 对超过全部请求样本的 5%；记录损失比例、数量和样本 ID |
 
 `RG303` 只把增删、几何或单行方向变化视为当前距离图的潜在原因。名称、道路等级等不会改变当前图权重的属性变化不参与路径归因。归因含义是“该编辑位于受影响的基准最短路径”，用于生成可复核候选，并不宣称反事实因果证明。
 
@@ -28,11 +29,13 @@ M4 从两个已导入的 `road_feature` 版本直接构建 NetworkX 有向多重
 迁移 `0004_m4` 增加：
 
 - `graph_run`：输入版本、可选 diff 运行、完整配置与哈希、摘要和问题数。
-- `graph_issue`：`RG301` 至 `RG303` 的阈值、实际值、source ID、样本和 WGS84 几何证据。
+- `graph_issue`：`RG301` 至 `RG304` 的阈值、实际值、source ID、样本和 WGS84 几何证据。
 - `metric_result`：节点、边、样本、不可达、绕行和编辑计数/比例。
 - `gate_result`：关联的 M3 验证运行、M4 图运行、聚合策略、触发规则和最终状态。
 
-`roadguard analyze-graph` 导出 `summary.json`、`metrics.json`、`samples.json`、`issues.json`、`issues.geojson` 和带哈希的 `manifest.json`。`roadguard gate` 导出 `gate.json` 与 manifest；门禁为 `FAIL` 时 CLI 返回退出码 1，可直接阻断 CI。
+迁移 `0005_m8` 将 `RG304_SAMPLE_MAPPING_LOSS` 加入持久化规则约束。
+
+`roadguard analyze-graph` 导出 `summary.json`、`metrics.json`、`samples.json`、`issues.json`、`issues.geojson` 和带哈希的 `manifest.json`。`roadguard gate` 导出 `gate.json` 与 manifest；门禁为 `FAIL` 时 CLI 返回退出码 1，可直接阻断 CI。所有 manifest 还记录项目版本、Git commit、dirty 状态和源码内容派生的 build identity。
 
 ```bash
 uv run alembic upgrade head
@@ -46,6 +49,8 @@ uv run roadguard gate \
   --graph-run-id <graph-run-uuid> \
   --out-dir .roadguard/m4/gate-v1
 ```
+
+需要接受已逐项复核的问题时，传入 `--dispositions <json>`。文档必须绑定版本对、stage、issue UUID、规则、排序后的 source IDs、动作、理由和身份哈希；原始 `validation_issue` / `graph_issue` 不会修改或删除。gate summary 同时报告原始与处置后计数。
 
 ## 门禁聚合
 

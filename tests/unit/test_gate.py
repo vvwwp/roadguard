@@ -8,6 +8,10 @@ def test_gate_pass_warn_and_fail_precedence() -> None:
     assert warning.status == "WARN"
     assert warning.triggered_rules[0]["action"] == "WARN"
 
+    mapping_loss = evaluate_gate((GateFinding("graph", "RG304_SAMPLE_MAPPING_LOSS", "warning", 1),))
+    assert mapping_loss.status == "WARN"
+    assert mapping_loss.triggered_rules[0]["rule_id"] == "RG304_SAMPLE_MAPPING_LOSS"
+
     failed = evaluate_gate(
         (
             GateFinding("graph", "RG302_ROUTE_STRETCH", "warning", 2),

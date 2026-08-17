@@ -14,11 +14,12 @@ from roadguard.config import load_config
 from roadguard.diff import DiffSettings, execute_diff
 from roadguard.errors import ContractError, RoadGuardError
 from roadguard.faults import FaultSettings, inject_faults
-from roadguard.gate import GateSettings, execute_gate
+from roadguard.gate import GateSettings, execute_gate, load_disposition_document
 from roadguard.graph import GraphSettings, execute_graph_analysis
 from roadguard.normalization import normalize_run
+from roadguard.orchestration import run_pipeline
 from roadguard.pipeline import acquire, probe_data
-from roadguard.reporting import benchmark_faults
+from roadguard.reporting import benchmark_faults, export_run_report
 from roadguard.storage import get_feature, list_versions, load_normalized, query_features
 from roadguard.validation import ValidationSettings, execute_validation
 
@@ -282,7 +283,7 @@ def analyze_graph_command(
     ] = None,
     diff_run_id: Annotated[str | None, typer.Option("--diff-run-id")] = None,
 ) -> None:
-    """Build both road graphs and run RG301-RG303 on fixed OD pairs."""
+    """Build both road graphs and run RG301-RG304 on fixed OD pairs."""
     try:
         loaded_config = load_config(config)
         settings = GraphSettings.from_mapping(loaded_config.graph.model_dump())
@@ -311,11 +312,20 @@ def gate_command(
     database_url: Annotated[
         str | None, typer.Option("--database-url", envvar="ROADGUARD_DATABASE_URL")
     ] = None,
+    dispositions: Annotated[
+        Path | None,
+        typer.Option(
+            "--dispositions",
+            help="Audited issue-level disposition document.",
+        ),
+    ] = None,
 ) -> None:
     """Aggregate persisted M3 and M4 findings into PASS, WARN, or FAIL."""
     try:
         loaded_config = load_config(config)
         settings = GateSettings.from_mapping(loaded_config.gate.model_dump())
+        if dispositions is not None:
+            settings = settings.with_disposition_document(load_disposition_document(dispositions))
         result = execute_gate(
             _parse_version(validation_run_id),
             _parse_version(graph_run_id),
@@ -329,6 +339,71 @@ def gate_command(
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
     if result["status"] == "FAIL":
         raise typer.Exit(code=1)
+
+
+@app.command("run")
+def run_command(
+    out_dir: Annotated[Path, typer.Option("--out-dir", help="New pipeline artifact directory.")],
+    baseline_version_id: Annotated[str | None, typer.Option("--baseline-version-id")] = None,
+    candidate_version_id: Annotated[str | None, typer.Option("--candidate-version-id")] = None,
+    normalized_dir: Annotated[
+        Path | None,
+        typer.Option("--normalized-dir", help="Load this normalized version pair first."),
+    ] = None,
+    config: Annotated[Path, typer.Option("--config", help="Path to YAML configuration.")] = Path(
+        "config/m0.yaml"
+    ),
+    dispositions: Annotated[
+        Path | None, typer.Option("--dispositions", help="Audited gate dispositions.")
+    ] = None,
+    database_url: Annotated[
+        str | None, typer.Option("--database-url", envvar="ROADGUARD_DATABASE_URL")
+    ] = None,
+) -> None:
+    """Run diff, validation, graph analysis, and gate in one operation."""
+    try:
+        result = run_pipeline(
+            out_dir,
+            config=load_config(config),
+            baseline_version_id=(
+                None if baseline_version_id is None else _parse_version(baseline_version_id)
+            ),
+            candidate_version_id=(
+                None if candidate_version_id is None else _parse_version(candidate_version_id)
+            ),
+            normalized_dir=normalized_dir,
+            disposition_document=(
+                None if dispositions is None else load_disposition_document(dispositions)
+            ),
+            database_url=database_url,
+        )
+    except RoadGuardError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=exc.exit_code) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+    if result["status"] == "FAIL":
+        raise typer.Exit(code=1)
+
+
+@app.command("report")
+def report_command(
+    run_id: Annotated[str, typer.Option("--run-id", help="Persisted gate result UUID.")],
+    out_dir: Annotated[Path, typer.Option("--out-dir", help="New report artifact directory.")],
+    database_url: Annotated[
+        str | None, typer.Option("--database-url", envvar="ROADGUARD_DATABASE_URL")
+    ] = None,
+) -> None:
+    """Export a persisted run as JSON, CSV, and Markdown."""
+    try:
+        result = export_run_report(
+            _parse_version(run_id),
+            out_dir,
+            database_url=database_url,
+        )
+    except RoadGuardError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=exc.exit_code) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
 
 
 @app.command("inject-faults")

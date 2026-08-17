@@ -25,7 +25,7 @@ from shapely.strtree import STRtree  # type: ignore[import-untyped]
 from roadguard.normalization import NormalizedFeature
 
 Severity = Literal["error", "warning"]
-VALIDATION_ENGINE_VERSION = "m3-validation/v1"
+VALIDATION_ENGINE_VERSION = "m8-validation/v3"
 ISSUE_NAMESPACE = UUID("3c00a8e2-6da5-4c3f-9b56-43fd6ab5ccde")
 
 
@@ -159,6 +159,7 @@ def _issue(
     rule: RuleDefinition,
     feature_ids: Sequence[str],
     *,
+    severity: Severity | None = None,
     message: str,
     actual: dict[str, Any],
     expected: dict[str, Any],
@@ -166,9 +167,11 @@ def _issue(
     evidence_geometry: bytes | None = None,
 ) -> ValidationIssue:
     ids = tuple(sorted(str(item) for item in feature_ids))
+    active_severity = severity or rule.severity
     identity = json.dumps(
         {
             "rule_id": rule.rule_id,
+            "severity": active_severity,
             "feature_source_ids": ids,
             "message": message,
             "actual": actual,
@@ -182,7 +185,7 @@ def _issue(
     return ValidationIssue(
         id=uuid5(ISSUE_NAMESPACE, identity),
         rule_id=rule.rule_id,
-        severity=rule.severity,
+        severity=active_severity,
         feature_source_ids=ids,
         message=message,
         actual=actual,
@@ -314,14 +317,17 @@ def _rule_003(
     issues: list[ValidationIssue] = []
     for feature in candidate:
         geometry = _geometry(feature)
-        if isinstance(geometry, LineString) and not allowed.covers(geometry):
+        if isinstance(geometry, LineString) and not allowed.intersects(geometry):
             issues.append(
                 _issue(
                     rule,
                     (str(feature.source_id),),
-                    message="geometry exceeds study area buffer",
-                    actual={"within_buffer": False},
-                    expected={"within_buffer": True, "buffer_m": buffer_m},
+                    message="geometry does not intersect the study area buffer",
+                    actual={"intersects_study_area_buffer": False},
+                    expected={
+                        "intersects_study_area_buffer": True,
+                        "buffer_m": buffer_m,
+                    },
                     evidence_geometry=geometry.wkb,
                 )
             )
@@ -418,6 +424,7 @@ def _rule_102(
                 _issue(
                     rule,
                     (str(feature.source_id),),
+                    severity="warning",
                     message="candidate introduces a high-risk oneway direction transition",
                     actual={"baseline": str(old.oneway_direction), "candidate": direction},
                     expected={"review": True},
@@ -499,33 +506,64 @@ def _rule_201(
                 continue
             seen.add(pair)
             second = geometries[other_index]
-            denominator = min(first.length, second.length)
-            if denominator <= 0 or first.distance(second) > settings.near_miss_tolerance_m:
+            if (
+                min(first.length, second.length) <= 0
+                or first.distance(second) > settings.near_miss_tolerance_m
+            ):
                 continue
-            overlap = (
-                first.intersection(second.buffer(settings.near_miss_tolerance_m)).length
-                / denominator
-            )
+            first_feature = projected[source_id][0]
+            second_feature = projected[pair[1]][0]
+            if _has_explicit_vertical_separation(first_feature, second_feature):
+                continue
+            first_coverage = _buffered_line_coverage(first, second, settings.near_miss_tolerance_m)
+            second_coverage = _buffered_line_coverage(second, first, settings.near_miss_tolerance_m)
+            overlap = min(first_coverage, second_coverage)
             if overlap >= settings.duplicate_overlap_ratio:
-                first_geometry = _geometry(projected[source_id][0])
-                second_geometry = _geometry(projected[pair[1]][0])
+                first_geometry = _geometry(first_feature)
+                second_geometry = _geometry(second_feature)
                 issues.append(
                     _issue(
                         rule,
                         pair,
                         message="candidate contains highly overlapping road segments",
-                        actual={"overlap_ratio": overlap},
+                        actual={
+                            "overlap_ratio": overlap,
+                            "first_coverage_ratio": first_coverage,
+                            "second_coverage_ratio": second_coverage,
+                        },
                         expected={"max_overlap_ratio": settings.duplicate_overlap_ratio},
                         evidence={
                             "road_class_pair": [
-                                projected[source_id][0].road_class,
-                                projected[pair[1]][0].road_class,
+                                first_feature.road_class,
+                                second_feature.road_class,
                             ]
                         },
                         evidence_geometry=unary_union([first_geometry, second_geometry]).wkb,
                     )
                 )
     return issues
+
+
+def _buffered_line_coverage(source: LineString, reference: LineString, tolerance_m: float) -> float:
+    """Return a bounded directional coverage without round buffer end-cap inflation."""
+    if source.length <= 0:
+        return 0.0
+    covered = source.intersection(reference.buffer(tolerance_m, cap_style=2)).length
+    return min(1.0, max(0.0, float(covered / source.length)))
+
+
+def _has_explicit_vertical_separation(first: NormalizedFeature, second: NormalizedFeature) -> bool:
+    def active(value: object) -> bool:
+        return str(value).strip().lower() not in {"", "0", "false", "no", "none"}
+
+    first_layer = str(first.tags.get("layer", "0")).strip()
+    second_layer = str(second.tags.get("layer", "0")).strip()
+    if first_layer != second_layer:
+        return True
+    for key in ("bridge", "tunnel"):
+        if active(first.tags.get(key)) != active(second.tags.get(key)):
+            return True
+    return False
 
 
 def _rule_202(

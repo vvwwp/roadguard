@@ -17,6 +17,7 @@ from sqlalchemy import func, insert, select
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import SQLAlchemyError
 
+from roadguard.build import build_identity
 from roadguard.canonical import file_sha256
 from roadguard.diff.engine import (
     DIFF_ENGINE_VERSION,
@@ -288,6 +289,7 @@ def _write_artifacts(
     )
     manifest = {
         "schema_version": DIFF_SCHEMA_VERSION,
+        "build": build_identity(),
         "run_id": str(run_id),
         "area_id": pair.area_id,
         "analysis_crs": pair.analysis_crs,

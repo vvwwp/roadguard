@@ -21,6 +21,7 @@ from shapely.errors import GEOSException  # type: ignore[import-untyped]
 from shapely.geometry import LineString, shape  # type: ignore[import-untyped]
 from shapely.ops import transform  # type: ignore[import-untyped]
 
+from roadguard.build import build_identity
 from roadguard.canonical import canonical_sha256, file_sha256
 from roadguard.config import M0Config
 from roadguard.errors import ContractError, ReproducibilityError
@@ -385,6 +386,7 @@ def normalize_run(config: M0Config, run_dir: Path, out_dir: Path | None = None) 
         source_manifest_sha = file_sha256(str(manifest_path))
         report: dict[str, Any] = {
             "schema_version": NORMALIZATION_SCHEMA_VERSION,
+            "build": build_identity(),
             "source": {
                 "run_id": manifest.get("run_id"),
                 "manifest_path": os.path.relpath(manifest_path, partial),

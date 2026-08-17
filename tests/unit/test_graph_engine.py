@@ -118,6 +118,7 @@ def test_golden_network_impact_and_repeatability() -> None:
         "selected_pair_count": 56,
         "mapped_pair_count": 56,
         "excluded_pair_count": 0,
+        "mapping_loss_ratio": 0.0,
         "seed": 20260817,
     }
     rg303 = next(issue for issue in first.issues if issue.rule_id.startswith("RG303"))
@@ -130,3 +131,30 @@ def test_golden_network_impact_and_repeatability() -> None:
     assert first.summary == second.summary
     assert first.samples == second.samples
     assert first.issues == second.issues
+
+
+def test_candidate_anchor_mapping_loss_is_a_structured_warning() -> None:
+    baseline = [_feature("way/road", [(0.0, 0.0), (0.01, 0.0)])]
+    shifted = [_feature("way/road", [(0.0, 0.001), (0.01, 0.001)])]
+    settings = GraphSettings(
+        min_edge_length_m=0.1,
+        sample_pair_count=10,
+        sample_snap_tolerance_m=1.0,
+        mapping_loss_warn_ratio=0.05,
+    )
+
+    result = analyze_graph_versions(
+        baseline,
+        shifted,
+        analysis_crs=ANALYSIS_CRS,
+        settings=settings,
+        identity="mapping-loss",
+    )
+    issue = next(issue for issue in result.issues if issue.rule_id == "RG304_SAMPLE_MAPPING_LOSS")
+    metrics = {metric.name: metric.value for metric in result.metrics}
+
+    assert issue.severity == "warning"
+    assert issue.actual == {"excluded_pair_count": 2, "mapping_loss_ratio": 1.0}
+    assert issue.expected == {"max_mapping_loss_ratio": 0.05}
+    assert result.summary["sampling"]["mapping_loss_ratio"] == 1.0
+    assert metrics["mapping_loss_pair_ratio"] == 1.0

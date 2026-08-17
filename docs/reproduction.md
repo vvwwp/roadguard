@@ -13,18 +13,18 @@ make mvp-smoke
 如需证明是全新的卷和端口，可使用独立 Compose 项目：
 
 ```bash
-COMPOSE_PROJECT_NAME=roadguard_m7_clean \
+COMPOSE_PROJECT_NAME=roadguard_m8_clean \
 ROADGUARD_WEB_PORT=18080 \
 ROADGUARD_DB_PORT=15432 \
 make mvp-smoke
 
-COMPOSE_PROJECT_NAME=roadguard_m7_clean \
+COMPOSE_PROJECT_NAME=roadguard_m8_clean \
 ROADGUARD_WEB_PORT=18080 \
 ROADGUARD_DB_PORT=15432 \
 docker compose down --volumes
 ```
 
-第二条命令只删除名为 `roadguard_m7_clean` 的隔离栈和卷。默认栈可用 `make mvp-down` 停止，数据库卷会保留。
+第二条命令只删除名为 `roadguard_m8_clean` 的隔离栈和卷。默认栈可用 `make mvp-down` 停止，数据库卷会保留。
 
 ## 开发与 CI 路径
 
@@ -35,42 +35,44 @@ uv sync --frozen --all-extras
 npm ci --prefix web
 docker compose up -d db
 uv run alembic upgrade head
-make m7-ci
+make m8-ci
 ```
 
-`make m7-ci` 覆盖：
+`make m8-ci` 覆盖：
 
 - Ruff lint 与格式检查；
 - mypy 严格类型检查；
 - 全部单元测试、离线集成测试和 PostGIS 集成测试；
-- M7 黄金 fixture 哈希与故障评测重算；
+- M8 黄金 fixture、99 条 calibration 复核和两个 holdout 证据校验；
 - 冻结 OpenAPI 漂移检查；
 - TypeScript 检查和 Vite 生产构建；
 - Compose 配置解析。
 
-GitHub Actions 的 `offline-mvp` job 使用 PostGIS service 执行同一目标；`compose-smoke` job 另起完整隔离栈。测试不会请求 ohsome，只有包与容器安装需要网络。
+GitHub Actions 的 `offline-mvp` job 使用 PostGIS service 执行同一目标；`compose-smoke` job 另起完整隔离栈并运行 Chromium 桌面/移动冒烟。测试不会请求 ohsome，只有包、浏览器与容器安装需要网络。
 
 ## 固定发布证据
 
 ```bash
-make m7-verify
+make m8-verify
 ```
 
 该命令检查：
 
-1. 黄金 fixture 当前哈希与 `demo-manifest.json` 一致；
-2. 七类故障和组合在临时目录中重新生成；
-3. M2-M4 全管线重新执行；
-4. 确定性场景、门禁、规则和匹配结果逐字段等于冻结基准；
-5. 性能快照包含正的耗时与内存观测；
-6. 所有发布报告的文件哈希与 `reports/m7/manifest.json` 一致；
+1. 原 Heidelberg 99 条问题身份唯一且全部有复核结论；
+2. 两个 holdout 的 107 条问题与首跑/最终 gate 历史完整；
+3. Berlin 四条处置与原始错误计数一致；
+4. 声明有界的 overlap/ratio 字段都位于 `[0,1]`；
+5. 七类合成故障和组合在临时目录中重建并等于 M8 冻结基准；
+6. 所有 M8 报告哈希与 `reports/m8/manifest.json` 一致；
 7. 当前 FastAPI OpenAPI 等于 `docs/openapi.json`。
+
+`make m7-verify` 仍可校验 `v0.1.0` 历史制品哈希；当 M8 engine/settings contract 已生效时，它会明确报告历史基准已 superseded，不把合法的规则升级误报为回归。当前开发和 CI 验收使用 `make m8-verify`。
 
 重新记录接受时的性能快照：
 
 ```bash
-make m7-artifacts
-git diff -- reports/m7 docs/openapi.json
+make m8-artifacts
+git diff -- reports/m8 docs/openapi.json
 ```
 
 性能受机器影响，不应仅因毫秒级变化更新确定性声明。
@@ -94,7 +96,20 @@ uv run roadguard load \
 uv run roadguard versions --area heidelberg
 ```
 
-从 `versions` 输出取得两个 UUID 后，依次执行：
+从 `versions` 输出取得两个 UUID 后，可以一次执行：
+
+```bash
+uv run roadguard run \
+  --baseline-version-id <baseline-uuid> \
+  --candidate-version-id <candidate-uuid> \
+  --out-dir .roadguard/pipeline/heidelberg-release
+
+uv run roadguard report \
+  --run-id <gate-result-uuid> \
+  --out-dir .roadguard/reports/heidelberg-release
+```
+
+`run` 与以下逐阶段命令产生相同的阶段 UUID 和核心结果；`FAIL` 返回 1，`PASS/WARN` 返回 0。需要单独重跑时依次执行：
 
 ```bash
 uv run roadguard diff \

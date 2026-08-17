@@ -332,7 +332,7 @@ class GraphIssue(Base):
         ),
         CheckConstraint(
             "rule_id IN ('RG301_REACHABILITY_LOSS', 'RG302_ROUTE_STRETCH', "
-            "'RG303_SMALL_EDIT_LARGE_IMPACT')",
+            "'RG303_SMALL_EDIT_LARGE_IMPACT', 'RG304_SAMPLE_MAPPING_LOSS')",
             name="ck_graph_issue_rule_id",
         ),
     )

@@ -27,6 +27,7 @@ def _feature(
     oneway_direction: str = "both",
     geometry: bytes | None = None,
     length_m: float | None = None,
+    tags: dict[str, str] | None = None,
 ) -> NormalizedFeature:
     line = LineString(points)
     projected = transform(_TO_ANALYSIS.transform, line)
@@ -40,7 +41,7 @@ def _feature(
         name=name,
         oneway_direction=oneway_direction,
         maxspeed_raw=maxspeed,
-        tags={"highway": road_class},
+        tags={"highway": road_class, **(tags or {})},
         geometry=line.wkb if geometry is None else geometry,
         length_m=float(projected.length) if length_m is None else length_m,
     )
@@ -161,6 +162,38 @@ def test_version_regression_rules_and_deterministic_issue_ids() -> None:
     assert [issue.id for issue in first.issues] == [issue.id for issue in second.issues]
 
 
+def test_oneway_transition_is_review_warning_but_invalid_enum_is_error() -> None:
+    baseline = [
+        _feature(
+            "way/review",
+            _coordinates((450000, 5460000), (450010, 5460000)),
+            oneway_direction="forward",
+        )
+    ]
+    candidate = [
+        _feature(
+            "way/review",
+            _coordinates((450000, 5460000), (450010, 5460000)),
+            oneway_direction="both",
+        ),
+        _feature(
+            "way/invalid",
+            _coordinates((450020, 5460000), (450030, 5460000)),
+            oneway_direction="sideways",
+        ),
+    ]
+
+    result = validate_features(baseline, candidate, analysis_crs=ANALYSIS_CRS)
+    issues = {
+        issue.feature_source_ids[0]: issue
+        for issue in result.issues
+        if issue.rule_id == "RG102_ONEWAY_TRANSITION"
+    }
+
+    assert issues["way/review"].severity == "warning"
+    assert issues["way/invalid"].severity == "error"
+
+
 def test_attribute_regression_respects_dataset_threshold() -> None:
     baseline = [
         _feature(
@@ -201,3 +234,59 @@ def test_topology_rules_respect_connection_tolerance() -> None:
 
     assert "RG201_DUPLICATE_SEGMENT" in rules
     assert "RG202_NEAR_MISS_ENDPOINT" in rules
+
+
+def test_coordinate_bounds_accepts_complete_crossing_way_and_rejects_disjoint_geometry() -> None:
+    crossing = _feature("way/crossing", [(8.66, 49.40), (8.70, 49.40)])
+    disjoint = _feature("way/disjoint", [(8.80, 49.40), (8.81, 49.40)])
+
+    result = validate_features(
+        [],
+        [crossing, disjoint],
+        analysis_crs=ANALYSIS_CRS,
+        study_bbox=(8.67, 49.39, 8.69, 49.41),
+    )
+    issues = [issue for issue in result.issues if issue.rule_id == "RG003_COORDINATE_BOUNDS"]
+
+    assert [issue.feature_source_ids for issue in issues] == [("way/disjoint",)]
+    assert issues[0].actual == {"intersects_study_area_buffer": False}
+
+
+def test_duplicate_overlap_is_bounded_and_requires_symmetric_coverage() -> None:
+    long = _feature("way/long", _coordinates((450000, 5460000), (450100, 5460000)))
+    short = _feature("way/short", _coordinates((450049.7, 5460000), (450050.4, 5460000)))
+    duplicate = _feature("way/duplicate", _coordinates((450000, 5460000), (450100, 5460000)))
+
+    short_result = validate_features([], [long, short], analysis_crs=ANALYSIS_CRS)
+    duplicate_result = validate_features([], [long, duplicate], analysis_crs=ANALYSIS_CRS)
+    short_issues = [
+        issue for issue in short_result.issues if issue.rule_id == "RG201_DUPLICATE_SEGMENT"
+    ]
+    duplicate_issues = [
+        issue for issue in duplicate_result.issues if issue.rule_id == "RG201_DUPLICATE_SEGMENT"
+    ]
+
+    assert short_issues == []
+    assert len(duplicate_issues) == 1
+    assert duplicate_issues[0].actual == {
+        "overlap_ratio": 1.0,
+        "first_coverage_ratio": 1.0,
+        "second_coverage_ratio": 1.0,
+    }
+
+
+def test_duplicate_rule_exempts_explicitly_different_vertical_layers() -> None:
+    ground = _feature(
+        "way/ground",
+        _coordinates((450000, 5460000), (450100, 5460000)),
+        tags={"layer": "0"},
+    )
+    bridge = _feature(
+        "way/bridge",
+        _coordinates((450000, 5460000), (450100, 5460000)),
+        tags={"layer": "1", "bridge": "yes"},
+    )
+
+    result = validate_features([], [ground, bridge], analysis_crs=ANALYSIS_CRS)
+
+    assert [issue for issue in result.issues if issue.rule_id == "RG201_DUPLICATE_SEGMENT"] == []

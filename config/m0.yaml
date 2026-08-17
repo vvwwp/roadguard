@@ -55,6 +55,7 @@ graph:
   route_stretch_ratio: 0.25
   small_edit_max_ratio: 0.15
   large_impact_pair_ratio: 0.02
+  mapping_loss_warn_ratio: 0.05
 
 gate:
   fail_on_validation_error: true

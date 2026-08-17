@@ -550,7 +550,7 @@ roadguard benchmark
 
 状态：已完成。README、架构/数据/API/复现/限制文档、GitHub Actions、冻结 OpenAPI、固定 demo manifest、黄金故障基准、性能快照、发布制品哈希、三分钟中文演示成片、更新记录和 `v0.1.0` 发布说明均已交付。`make m7-ci`、M7 发布证据复算、独立 Compose 新卷冒烟、真实浏览器演示路径和媒体流校验全部通过；逐项证据见 `docs/m7-mvp-release.md`。
 
-### M8：真实世界验证加固与开源就绪（进行中，2026-08-17）
+### M8：真实世界验证加固与开源就绪（已完成，2026-08-17）
 
 M8 的目标不是扩大功能清单，而是把“确定性 demo 可工作”推进到“真实判断边界经过复核、外部使用路径可重复、公开声明有证据”。M8 期间不进入增量计算、矢量瓦片、轨迹地图匹配、机器学习排序、大规模批处理或 C++ 优化。
 
@@ -588,6 +588,8 @@ M8 完成条件：
 - 运行清单能够追溯输入内容、配置、engine contract 和代码/构建身份；干净检出重复运行的确定性测试通过。
 - 离线/PostGIS/Compose/浏览器 CI、M8 证据验证器和干净环境复现全部通过。
 - `docs/m8-real-world-validation.md` 逐项列出以上证据、失败记录、残余限制和公开声明边界。
+
+验收结论与逐项证据见 [`docs/m8-real-world-validation.md`](docs/m8-real-world-validation.md)。M8 的首跑 FAIL、处置后 WARN、holdout 参数历史、构建身份、报告/API 对齐、离线/PostGIS/Compose/浏览器 CI 均已保留可重建证据；原始 OSM 文件仍不进入 Git。
 
 执行纪律：
 

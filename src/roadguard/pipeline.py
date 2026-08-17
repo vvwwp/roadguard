@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from roadguard.build import build_identity
 from roadguard.canonical import canonical_features, canonical_sha256, file_sha256
 from roadguard.config import M0Config
 from roadguard.errors import ContractError, ReproducibilityError
@@ -140,6 +141,7 @@ def acquire(config: M0Config, area_id: str, out_dir: Path) -> dict[str, Any]:
         canonical_sha = canonical_sha256(features)
         manifest: dict[str, Any] = {
             "schema_version": "m0-acquisition/v1",
+            "build": build_identity(),
             "run_id": out_dir.name,
             "generated_at": utc_now(),
             "area": {

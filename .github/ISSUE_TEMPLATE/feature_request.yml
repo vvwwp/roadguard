@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a scoped RoadGuard capability
+title: "proposal: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the road-data quality workflow that is currently blocked.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and acceptance
+      description: Explain the dataset, expected proof, and measurable completion condition.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and tradeoffs
+      description: Note alternatives, compatibility, performance, and license constraints.
+    validations:
+      required: true

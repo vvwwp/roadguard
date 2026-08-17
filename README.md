@@ -2,7 +2,9 @@
 
 RoadGuard 是一个面向道路网络版本更新的可审计质量门禁。它比较同一区域的基准与候选道路版本，生成要素差异、质量问题、网络影响、`PASS/WARN/FAIL` 发布结论和可定位的地图证据。
 
-`v0.1.0` MVP 已完成 M0 至 M7。发布包含冻结的 Heidelberg 真实案例证据、无网络黄金样例、PostGIS/FastAPI/MapLibre 一键演示、自动化 CI、固定故障基准和三分钟演示成片。范围与完成证据见 [M7 验收记录](docs/m7-mvp-release.md)。
+`v0.1.0` MVP 已完成 M0 至 M7，M8 进一步修正真实数据暴露的规则边界，并用 Heidelberg 时间 holdout 与 Berlin 空间 holdout 验证。当前定位是可用于小型城市道路更新批处理复核的开源预发布项目，不是可直接公网部署的生产服务。
+
+![RoadGuard evidence review interface](docs/assets/roadguard-m8-evidence.png)
 
 ## 三分钟启动
 
@@ -18,9 +20,9 @@ make mvp-smoke
 
 | 场景 | 公开 run ID | 结论 | 证据 |
 |---|---|---|---:|
-| 正常候选 | `187c78bf-4f4f-58af-8781-d0124c42f2e4` | `PASS` | 2 条变化、0 个问题 |
-| 静态规则故障 | `db08dc68-9bd7-5823-9638-591af7a6ea9e` | `FAIL` | 3 条变化、8 个问题 |
-| 网络故障 | `d948d88c-d7ed-5b8f-9ba2-1c930d272f47` | `FAIL` | 1 条变化、6 个问题 |
+| 正常候选 | `6f18f5d0-a3c3-59fe-bfa0-08caf9bae459` | `PASS` | 2 条变化、0 个问题 |
+| 静态规则故障 | `85d70fc4-c2ac-51ab-86dc-8fa48d446856` | `FAIL` | 3 条变化、8 个问题 |
+| 网络故障 | `008ab52a-d9a8-558b-ad83-b61982fcce80` | `FAIL` | 1 条变化、6 个问题 |
 
 结束演示：
 
@@ -36,8 +38,10 @@ make mvp-down
 - 将道路版本规范化为 GeoParquet，并事务化、幂等地导入 PostGIS。
 - 识别新增、删除、几何/属性变化以及基于覆盖证据的拆分与合并。
 - 执行 `RG001` 至 `RG203` 静态与拓扑规则，保存结构化问题和 WGS84 证据。
-- 使用固定种子 OD 样本执行 `RG301` 至 `RG303` 网络影响分析。
+- 使用固定种子 OD 样本执行 `RG301` 至 `RG304` 网络影响与映射损失分析。
 - 聚合阈值、实际值、触发规则和配置哈希，生成 `PASS/WARN/FAIL` 门禁。
+- 用 issue ID、source ID、版本对、理由和身份哈希记录逐问题处置，不删除原始问题。
+- 通过 `roadguard run` 编排全管线，并用 `roadguard report` 导出 JSON、CSV、Markdown。
 - 注入七类确定性故障并生成按类型、规则、性能和误报复核组织的报告。
 - 通过只读 FastAPI 和 MapLibre 页面复核运行、变化、问题与网络影响。
 
@@ -69,19 +73,19 @@ PostGIS 是 M1 至 M6 运行结果的权威存储；CLI 负责长时间计算，
 uv sync --frozen --all-extras
 docker compose up -d db
 uv run alembic upgrade head
-make m7-ci
+make m8-ci
 ```
 
-`make m7-ci` 执行 Ruff、格式检查、mypy、全部离线/数据库测试、固定 M7 基准复算、冻结 OpenAPI 校验、前端构建和 Compose 配置检查。GitHub Actions 使用同一入口，并另起完整 Compose 栈做冒烟测试。
+`make m8-ci` 执行 Ruff、格式检查、mypy、全部离线/数据库测试、M8 基准与真实证据校验、冻结 OpenAPI 校验、前端构建和 Compose 配置检查。GitHub Actions 另起完整 Compose 栈，用真实 Chromium 覆盖桌面与移动端的运行选择、筛选、详情和 URL 状态恢复。
 
 只重新生成或验证发布证据：
 
 ```bash
-make m7-artifacts
-make m7-verify
+make m8-artifacts
+make m8-verify
 ```
 
-固定输入哈希、运行 ID 和基准结果位于 [reports/m7](reports/m7)。机器相关的耗时和内存单独记录，不作为逐毫秒的确定性断言。
+固定输入哈希、运行 ID、逐项复核和基准结果位于 [reports/m8](reports/m8)。M7 报告作为 `v0.1.0` 历史发布证据保留；当前 CI 使用 M8 engine contract 重算。
 
 ## 真实数据流程
 
@@ -100,7 +104,29 @@ uv run roadguard load \
   --normalized-dir .roadguard/runs/heidelberg-2024-2025/normalized
 ```
 
-之后使用 `roadguard diff`、`validate`、`analyze-graph` 和 `gate` 显式执行各阶段。完整命令、输出目录约束和干净环境复现步骤见 [复现指南](docs/reproduction.md)。
+之后既可使用 `roadguard diff`、`validate`、`analyze-graph` 和 `gate` 显式执行各阶段，也可运行：
+
+```bash
+uv run roadguard run \
+  --normalized-dir .roadguard/runs/heidelberg-2024-2025/normalized \
+  --out-dir .roadguard/pipeline/heidelberg-2024-2025
+
+uv run roadguard report \
+  --run-id <gate-result-uuid> \
+  --out-dir .roadguard/reports/heidelberg-2024-2025
+```
+
+完整命令、输出目录约束和干净环境复现步骤见 [复现指南](docs/reproduction.md)。
+
+## 真实验证结论
+
+| 数据集 | 规模 | 变化 | 原始问题 | 首跑 | 最终 |
+|---|---:|---:|---:|---|---|
+| Heidelberg 2024→2025 calibration | 4,806→4,979 | 1,898 | 99 | `FAIL` | `WARN`，31 个非阻断证据 |
+| Heidelberg 2023→2024 holdout | 4,753→4,806 | 1,414 | 20 | `WARN` | `WARN` |
+| Berlin 2024→2025 holdout | 15,233→15,732 | 5,411 | 87 | `FAIL` | `WARN`，4 个基线既存重复段被逐项降级 |
+
+原 Heidelberg 99 条问题已逐条复核：69 条为旧算法伪影、15 条合法编辑、15 条信息不足。Berlin 的 4 条 `RG201` 被确认是真实重复道路，但两版均已存在，因此原始问题保留、仅对该候选 gate 逐项降为 warning。详情见 [M8 真实验证](docs/m8-real-world-validation.md)。这些数字不是全体真实道路错误的 precision/recall；合成故障的 9/9 检出只用于回归测试。
 
 ## API 与界面
 
@@ -124,6 +150,6 @@ API 提供区域、版本、运行、变化、问题、指标、门禁和汇总�
 
 项目代码采用 [MIT License](LICENSE)。真实道路数据来自 OpenStreetMap，经 HeiGIT ohsome 提取，遵循 ODbL 1.0，并要求显示 `© OpenStreetMap contributors`。黄金 fixture 是项目自建的合成网络，不是真实 OSM 提取。
 
-数据边界、冻结哈希与署名见 [数据与许可](docs/data-and-licensing.md)，直接依赖许可证见 [第三方声明](THIRD_PARTY_NOTICES.md)。MVP 只面向单个小型城区、批处理复核和距离权重道路图；误报模式与不支持场景见 [已知限制](docs/known-limitations.md)。
+数据边界、冻结哈希与署名见 [数据与许可](docs/data-and-licensing.md)，直接依赖许可证见 [第三方声明](THIRD_PARTY_NOTICES.md)。当前已在两个城市的小型区域验证，仍只面向批处理复核和距离权重道路图；误报模式与不支持场景见 [已知限制](docs/known-limitations.md)。安全问题见 [SECURITY.md](SECURITY.md)，贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 完整范围和后续扩展入口见 [PLAN.md](PLAN.md)。

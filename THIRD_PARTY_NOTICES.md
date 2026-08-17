@@ -31,6 +31,7 @@ RoadGuard source code is distributed under the MIT License. The following table 
 | TypeScript | Apache-2.0 |
 | Vite | MIT |
 | `@types/node` | MIT |
+| Playwright CLI / Playwright | Apache-2.0 |
 | mypy | MIT |
 | pytest | MIT |
 | pytest-cov | MIT |

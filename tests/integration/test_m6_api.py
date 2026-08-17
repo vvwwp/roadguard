@@ -1,3 +1,4 @@
+import json
 import os
 import runpy
 import uuid
@@ -11,6 +12,7 @@ from fastapi.testclient import TestClient
 from psycopg import sql
 
 from roadguard.api import create_app
+from roadguard.reporting import export_run_report
 from roadguard.storage.database import database_url
 
 seed_m6_demo = runpy.run_path(str(Path("scripts/seed_m6_demo.py")), run_name="roadguard_m6_seed")[
@@ -45,14 +47,14 @@ def isolated_database() -> str:
 
 
 def test_m6_api_navigates_runs_and_geojson_evidence(
-    isolated_database: str, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, isolated_database: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("ROADGUARD_DATABASE_URL", isolated_database)
     seed_m6_demo()
     seed_m6_demo()
 
     with TestClient(create_app(isolated_database)) as client:
-        assert client.get("/health").json()["schema_revision"] == "0004_m4"
+        assert client.get("/health").json()["schema_revision"] == "0005_m8"
         areas = client.get("/api/areas").json()
         assert areas["items"][0]["id"] == "m6-golden"
         versions = client.get("/api/versions", params={"area_id": "m6-golden"}).json()
@@ -118,6 +120,26 @@ def test_m6_api_navigates_runs_and_geojson_evidence(
             report["counts"]["issues"]
             == client.get(f"/api/runs/{fault_run['id']}/issues").json()["page"]["total"]
         )
+        exported = export_run_report(
+            uuid.UUID(fault_run["id"]),
+            tmp_path / "report",
+            database_url=isolated_database,
+        )
+        exported_report = json.loads(
+            (Path(exported["out_dir"]) / "report.json").read_text(encoding="utf-8")
+        )
+        assert (
+            (Path(exported["out_dir"]) / "report.csv")
+            .read_text(encoding="utf-8")
+            .startswith("section,name,value,unit")
+        )
+        assert (
+            (Path(exported["out_dir"]) / "report.md")
+            .read_text(encoding="utf-8")
+            .startswith("# RoadGuard Run Report")
+        )
+        assert exported_report["counts"] == report["counts"]
+        assert exported_report["gate"]["status"] == report["gate"]["status"]
 
         assert (
             client.get(f"/api/runs/{fault_run['id']}/changes", params={"bbox": "bad"}).status_code

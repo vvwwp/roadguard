@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "benchmark.md": {
+      "bytes": 337,
+      "sha256": "4a9707ae4d06a80a9c6ca0577fbfffbd84ba0e06ffadc9a0e17f495eb9a25982"
+    },
+    "berlin-2024-2025-dispositions.json": {
+      "bytes": 2444,
+      "sha256": "48bd64381706601c798fbeccd75881bd53c503cb453f1820c039859473aca5df"
+    },
+    "golden-benchmark.json": {
+      "bytes": 9258,
+      "sha256": "8e8d051ccdc19f4b9090516e81c6dc1bfef255bed0af8d255d9dae2554eb4d6f"
+    },
+    "heidelberg-2024-2025-original-review.json": {
+      "bytes": 72127,
+      "sha256": "2c3813a50a8a50cf5bf2a8ca1b14371d9b9b8c48079a706cd0f7e75124e1236c"
+    },
+    "holdout-review.json": {
+      "bytes": 61131,
+      "sha256": "76e65d918dcaf379fc2d141dfde3f38154ec949869bba563736fe350cd20d6f3"
+    },
+    "real-world-validation.json": {
+      "bytes": 68628,
+      "sha256": "77ed7ae464ccc7e1c5bd30deb746bd5e089907f03088f3b93cc2e5e20b27ce22"
+    }
+  },
+  "schema_version": "roadguard-m8-evidence-artifacts/v1"
+}

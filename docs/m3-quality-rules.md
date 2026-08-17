@@ -8,16 +8,18 @@ M3 对两个已经导入的版本执行 `RG001` 至 `RG203`。候选版本是静
 |---|---|---|
 | `RG001_REQUIRED_ID` | error | source ID 为空或在候选版本内重复 |
 | `RG002_GEOMETRY_VALID` | error | 几何为空、无效或非 LineString |
-| `RG003_COORDINATE_BOUNDS` | error | 几何超出研究区及配置缓冲 |
+| `RG003_COORDINATE_BOUNDS` | error | 完整 way 与研究区缓冲完全不相交；合法跨界 way 不报错 |
 | `RG004_LENGTH_OUTLIER` | warning | 零长度、极短或相对基准长度异常突变 |
 | `RG101_ROAD_CLASS_VALID` | error | 道路等级不在配置白名单 |
-| `RG102_ONEWAY_TRANSITION` | error | 非法单行枚举或高风险方向变化 |
+| `RG102_ONEWAY_TRANSITION` | error / warning | 非法单行枚举为 error；合法但高风险的方向变化为 warning |
 | `RG103_ATTRIBUTE_REGRESSION` | warning | 与同 source ID 的基准相比关键属性变得缺失 |
-| `RG201_DUPLICATE_SEGMENT` | error | 两条候选道路高度重合 |
+| `RG201_DUPLICATE_SEGMENT` | error | 两条候选道路双向覆盖率均超过阈值且 layer/bridge/tunnel 兼容 |
 | `RG202_NEAR_MISS_ENDPOINT` | warning | 很近的端点未连接且没有几何交点 |
 | `RG203_COMPONENT_REGRESSION` | error | 连通分量增加或最大分量占比显著下降 |
 
 阈值位于 `config/m0.yaml`：最短长度 1 m、长度异常比例 5、研究区缓冲 25 m、端点容差 1 m、重复覆盖率 95%、关键属性完整度下降 10 个百分点、最大连通分量占比下降 5 个百分点。距离都在研究区的分析投影坐标系中计算。
+
+M8 的 `RG201` 覆盖率为 `min(first covered / first length, second covered / second length)`，每个覆盖率与最终值都限制在 `[0,1]`。buffer 使用 flat 端帽，避免短连接段因圆形端帽面积膨胀而超过 1；显式不同的 `layer`、`bridge` 或 `tunnel` 不作为重复段比较。缺失层级标签仍可能需要人工复核。
 
 ## 结构化证据
 
@@ -61,7 +63,7 @@ make m3-integration
 ## 限制与下一入口
 
 - M0/M1 会在导入前拒绝重复 ID 和非法线几何；`RG001` / `RG002` 仍独立保留，以便后续来源或直接候选输入可得到一致问题记录。
-- `RG201` 和 `RG202` 是确定性候选异常。相邻并行道路、立交和未建模的层级标签仍需要人工复核。
+- `RG201` 和 `RG202` 是确定性候选异常。相邻并行道路、缺失层级标签和基线既存缺陷仍需要人工复核。
 - `RG203` 使用端点吸附后的无向连通性；方向可达性、最短路径绕行和小编辑大影响严格留给 M4。
 
-上述 M4 入口现已完成；道路图、固定起终点抽样、`RG301` 至 `RG303`、门禁聚合和关键连接边黄金验收见 `docs/m4-network-gate.md`。下一可执行任务是 M5 故障注入与评测。
+道路图、固定起终点抽样、`RG301` 至 `RG304`、门禁聚合和关键连接边黄金验收见 `docs/m4-network-gate.md`。

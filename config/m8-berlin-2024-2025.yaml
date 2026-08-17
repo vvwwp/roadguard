@@ -1,0 +1,72 @@
+project_version: "0.1.0"
+coordinate_reference_system: "EPSG:4326"
+output_dir: ".roadguard/runs"
+road_filter: >-
+  type:way and geometry:line and (highway in (motorway, motorway_link, trunk, trunk_link,
+  primary, primary_link, secondary, secondary_link, tertiary, tertiary_link, unclassified,
+  residential, living_street) or (highway=service and service=alley))
+
+source:
+  base_url: "https://api.ohsome.org/v1"
+  history_endpoint: "/elementsFullHistory/geometry"
+  timeout_seconds: 600
+  properties: "tags,metadata"
+  clip_geometry: false
+
+snapshots:
+  baseline: "2024-01-01T00:00:00Z"
+  candidate: "2025-01-01T00:00:00Z"
+  history_query_end: "2025-01-02T00:00:00Z"
+
+license:
+  data_license: "ODbL-1.0"
+  attribution_text: "© OpenStreetMap contributors"
+  attribution_url: "https://ohsome.org/copyrights"
+  provider_text: "Aggregated/extracted through ohsome by HeiGIT"
+
+diff:
+  geometry_tolerance_m: 3.0
+  overlap_buffer_m: 3.0
+  overlap_ratio: 0.8
+  grid_size_m: 500.0
+
+validation:
+  allowed_road_classes: [motorway, motorway_link, trunk, trunk_link, primary, primary_link, secondary, secondary_link, tertiary, tertiary_link, unclassified, residential, living_street, service]
+  min_length_m: 1.0
+  length_outlier_ratio: 5.0
+  coordinate_buffer_m: 25.0
+  near_miss_tolerance_m: 1.0
+  duplicate_overlap_ratio: 0.95
+  attribute_completeness_drop: 0.10
+  component_ratio_drop: 0.05
+
+graph:
+  endpoint_snap_tolerance_m: 0.5
+  min_edge_length_m: 1.0
+  sample_pair_count: 300
+  sample_seed: 20260817
+  sample_snap_tolerance_m: 1.0
+  route_stretch_ratio: 0.25
+  small_edit_max_ratio: 0.15
+  large_impact_pair_ratio: 0.02
+  mapping_loss_warn_ratio: 0.05
+
+gate:
+  fail_on_validation_error: true
+  fail_on_graph_error: true
+  warn_on_validation_warning: true
+  warn_on_graph_warning: true
+
+fault_evaluation:
+  seed: 20260817
+  endpoint_shift_m: 0.75
+  geometry_displacement_m: 50000.0
+  invalid_road_class: roadguard-invalid
+  include_default_combination: true
+  critical_sample_pair_count: 300
+
+areas:
+  - id: berlin
+    name: Berlin
+    bbox: [13.3315, 52.4750, 13.4785, 52.5650]
+    analysis_crs: EPSG:32633
