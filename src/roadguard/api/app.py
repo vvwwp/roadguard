@@ -16,6 +16,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Connection, Engine
 from sqlalchemy.exc import SQLAlchemyError
 
+from roadguard import __version__
 from roadguard.api.errors import ApiNotFoundError, EvidenceUnavailableError
 from roadguard.api.repository import (
     list_areas,
@@ -105,7 +106,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
     application = FastAPI(
         title="RoadGuard API",
-        version="0.1.0",
+        version=__version__,
         description="Read-only quality-gate results and GeoJSON evidence.",
         lifespan=lambda app: _lifespan(app, _database_url(database_url)),
     )
