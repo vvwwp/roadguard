@@ -2,7 +2,7 @@
 
 RoadGuard 是一个面向道路网络版本更新的可审计质量门禁。系统接收同一地区的两个道路数据版本，生成结构化差异、质量退化、网络影响、发布结论和地图证据。
 
-M0 至 M4 已通过验收：可重复数据链路、版本化导入、要素差异、拆分合并识别、十条基础质量规则、固定 OD 网络影响与 `PASS/WARN/FAIL` 门禁均已完成。下一入口是 M5 故障评测；完整范围和里程碑见 [PLAN.md](PLAN.md)，M4 证据见 [`docs/m4-network-gate.md`](docs/m4-network-gate.md)。
+M0 至 M5 已通过验收：可重复数据链路、版本化导入、要素差异、拆分合并识别、十条基础质量规则、固定 OD 网络影响、`PASS/WARN/FAIL` 门禁和七类确定性故障评测均已完成。下一入口是 M6 API 与证据地图；完整范围和里程碑见 [PLAN.md](PLAN.md)，M5 证据见 [`docs/m5-fault-evaluation.md`](docs/m5-fault-evaluation.md)。
 
 ## 核心交付
 
@@ -10,7 +10,7 @@ M0 至 M4 已通过验收：可重复数据链路、版本化导入、要素差�
 - 道路要素级差异与数据集级变化指标
 - 几何、属性、拓扑和网络影响验证规则
 - 可配置的 `PASS / WARN / FAIL` 质量门禁
-- 用于评测检测能力的合成故障注入器
+- 用于评测检测能力的七类合成故障注入器和基准报告
 - FastAPI 查询接口和 MapLibre 证据地图
 - Docker 化运行环境、自动化测试和基准报告
 
@@ -100,6 +100,27 @@ make m4-integration
 ```
 
 只删除 `way/1005` 的黄金故障保持 M3 `PASS`，但在 56 个固定可达 OD 对中产生 5 个显著绕行；`RG303` 回溯到该 source ID 并使最终门禁 `FAIL`。图运行、指标、问题和门禁均持久化，重复运行导出字节一致。阈值、制品和限制见 [`docs/m4-network-gate.md`](docs/m4-network-gate.md)。
+
+## M5 故障评测
+
+`inject-faults` 不修改输入候选版本，在新目录生成七类单故障和一个默认有限组合：删除关键连接边、端点平移断点、复制道路段、翻转单行、非法道路等级、删除关键属性和异常几何位移。每个故障记录唯一 ID、种子、目标 source ID、预期规则和参数。
+
+```bash
+uv run roadguard inject-faults \
+  --candidate tests/fixtures/golden/candidate-normal.geojson \
+  --out-dir .roadguard/m5/faults-golden \
+  --analysis-crs EPSG:32631 \
+  --no-combination
+uv run roadguard benchmark \
+  --baseline tests/fixtures/golden/baseline.geojson \
+  --fault-dir .roadguard/m5/faults-golden \
+  --out-dir .roadguard/m5/evaluation-golden \
+  --analysis-crs EPSG:32631 \
+  --study-bbox=-0.01,-0.01,0.03,0.03 \
+  --manual-review tests/fixtures/golden/m5-normal-review.json
+```
+
+评测报告包含按故障类型和规则的检出率、注入到问题记录的匹配率、正常版本问题数、误报复核摘要、各阶段与全管线耗时、Python 峰值内存、数据量和可选 PostgreSQL 数据库大小。合成故障结果用于验证已知退化，不宣称真实错误的 precision/recall；完整结果和限制见 [`docs/m5-fault-evaluation.md`](docs/m5-fault-evaluation.md)。
 
 ## 范围原则
 

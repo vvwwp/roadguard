@@ -8,6 +8,7 @@ import math
 import os
 import shutil
 from collections import Counter
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -159,6 +160,23 @@ def _normalize_feature(feature: dict[str, Any], transformer: Transformer) -> Nor
         geometry=line.wkb,
         length_m=length_m,
     )
+
+
+def normalize_features(
+    features: Sequence[Mapping[str, Any]],
+    *,
+    source_crs: str,
+    analysis_crs: str,
+) -> list[NormalizedFeature]:
+    """Normalize an in-memory feature collection for offline evaluation."""
+    transformer = Transformer.from_crs(source_crs, analysis_crs, always_xy=True)
+    normalized = sorted(
+        [_normalize_feature(dict(feature), transformer) for feature in features],
+        key=lambda feature: feature.source_id,
+    )
+    if len({feature.source_id for feature in normalized}) != len(normalized):
+        raise ContractError("duplicate source_id in feature collection")
+    return normalized
 
 
 def _timestamp_for_compare(value: str) -> datetime:

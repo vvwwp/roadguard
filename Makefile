@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := test
 
-.PHONY: install lint format-check test compose-config m0-live db-migrate m1-integration m1-real m2-integration m2-real m3-integration m4-integration
+.PHONY: install lint format-check test compose-config m0-live db-migrate m1-integration m1-real m2-integration m2-real m3-integration m4-integration m5-integration
 
 install:
 	uv sync --extra dev
@@ -42,3 +42,6 @@ m3-integration:
 
 m4-integration:
 	TMPDIR=/tmp ROADGUARD_DB_TEST=1 uv run pytest tests/integration/test_m4_postgis.py -q
+
+m5-integration:
+	TMPDIR=/tmp uv run pytest tests/unit/test_fault_injector.py tests/integration/test_m5_evaluation.py -q

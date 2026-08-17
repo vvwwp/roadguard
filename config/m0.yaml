@@ -62,6 +62,16 @@ gate:
   warn_on_validation_warning: true
   warn_on_graph_warning: true
 
+# Frozen M5 synthetic-fault parameters. The endpoint shift is deliberately
+# above the M4 0.5 m graph snap tolerance and within the M3 1 m near-miss range.
+fault_evaluation:
+  seed: 20260817
+  endpoint_shift_m: 0.75
+  geometry_displacement_m: 50000.0
+  invalid_road_class: roadguard-invalid
+  include_default_combination: true
+  critical_sample_pair_count: 300
+
 areas:
   - id: heidelberg
     name: Heidelberg

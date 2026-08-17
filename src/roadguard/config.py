@@ -159,6 +159,19 @@ class GateConfig(BaseModel):
     warn_on_graph_warning: bool = True
 
 
+class FaultEvaluationConfig(BaseModel):
+    """Frozen M5 fault-generation and evaluation parameters."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    seed: int = Field(default=20260817, ge=0)
+    endpoint_shift_m: float = Field(default=0.75, gt=0, le=100)
+    geometry_displacement_m: float = Field(default=50_000.0, gt=0, le=1_000_000)
+    invalid_road_class: str = Field(default="roadguard-invalid", min_length=1)
+    include_default_combination: bool = True
+    critical_sample_pair_count: int = Field(default=300, ge=1, le=100_000)
+
+
 class M0Config(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -173,6 +186,7 @@ class M0Config(BaseModel):
     validation: ValidationConfig = Field(default_factory=ValidationConfig)
     graph: GraphConfig = Field(default_factory=GraphConfig)
     gate: GateConfig = Field(default_factory=GateConfig)
+    fault_evaluation: FaultEvaluationConfig = Field(default_factory=FaultEvaluationConfig)
     areas: list[AreaConfig] = Field(min_length=1)
 
     @field_validator("areas")

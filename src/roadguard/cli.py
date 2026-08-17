@@ -13,10 +13,12 @@ from roadguard import __version__
 from roadguard.config import load_config
 from roadguard.diff import DiffSettings, execute_diff
 from roadguard.errors import ContractError, RoadGuardError
+from roadguard.faults import FaultSettings, inject_faults
 from roadguard.gate import GateSettings, execute_gate
 from roadguard.graph import GraphSettings, execute_graph_analysis
 from roadguard.normalization import normalize_run
 from roadguard.pipeline import acquire, probe_data
+from roadguard.reporting import benchmark_faults
 from roadguard.storage import get_feature, list_versions, load_normalized, query_features
 from roadguard.validation import ValidationSettings, execute_validation
 
@@ -327,3 +329,101 @@ def gate_command(
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
     if result["status"] == "FAIL":
         raise typer.Exit(code=1)
+
+
+@app.command("inject-faults")
+def inject_faults_command(
+    candidate: Annotated[
+        Path, typer.Option("--candidate", help="Frozen normal candidate GeoJSON.")
+    ],
+    out_dir: Annotated[
+        Path, typer.Option("--out-dir", help="New M5 fault-scenario artifact directory.")
+    ],
+    area: Annotated[str, typer.Option("--area", help="Configured study-area id.")] = "heidelberg",
+    config: Annotated[Path, typer.Option("--config", help="Path to YAML configuration.")] = Path(
+        "config/m0.yaml"
+    ),
+    analysis_crs: Annotated[
+        str | None, typer.Option("--analysis-crs", help="Override the area's analysis CRS.")
+    ] = None,
+    seed: Annotated[int | None, typer.Option("--seed", min=0)] = None,
+    include_combination: Annotated[
+        bool, typer.Option("--include-combination/--no-combination")
+    ] = True,
+) -> None:
+    """Generate the seven deterministic M5 synthetic-fault classes."""
+    try:
+        loaded = load_config(config)
+        area_config = loaded.area(area)
+        values = loaded.fault_evaluation.model_dump()
+        values.update(
+            {
+                "seed": values["seed"] if seed is None else seed,
+                "include_default_combination": include_combination,
+                "attribute_completeness_drop": loaded.validation.attribute_completeness_drop,
+            }
+        )
+        result = inject_faults(
+            candidate,
+            out_dir,
+            analysis_crs=analysis_crs or area_config.analysis_crs,
+            settings=FaultSettings.from_mapping(values),
+            graph_settings=GraphSettings.from_mapping(loaded.graph.model_dump()),
+        )
+    except (RoadGuardError, ValueError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=getattr(exc, "exit_code", 2)) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+
+
+@app.command("benchmark")
+def benchmark_command(
+    baseline: Annotated[Path, typer.Option("--baseline", help="Frozen baseline GeoJSON.")],
+    fault_dir: Annotated[
+        Path, typer.Option("--fault-dir", help="Output from roadguard inject-faults.")
+    ],
+    out_dir: Annotated[Path, typer.Option("--out-dir", help="New M5 evaluation report directory.")],
+    area: Annotated[str, typer.Option("--area", help="Configured study-area id.")] = "heidelberg",
+    config: Annotated[Path, typer.Option("--config", help="Path to YAML configuration.")] = Path(
+        "config/m0.yaml"
+    ),
+    analysis_crs: Annotated[
+        str | None, typer.Option("--analysis-crs", help="Override the area's analysis CRS.")
+    ] = None,
+    study_bbox: Annotated[
+        str | None, typer.Option("--study-bbox", help="Override min_lon,min_lat,max_lon,max_lat.")
+    ] = None,
+    manual_review: Annotated[
+        Path | None, typer.Option("--manual-review", help="Optional manual-review summary JSON.")
+    ] = None,
+    database_url: Annotated[
+        str | None,
+        typer.Option(
+            "--database-url",
+            envvar="ROADGUARD_DATABASE_URL",
+            help="Optional PostgreSQL database whose size should be reported.",
+        ),
+    ] = None,
+) -> None:
+    """Benchmark M2-M4 detection against generated M5 fault scenarios."""
+    try:
+        loaded = load_config(config)
+        area_config = loaded.area(area)
+        result = benchmark_faults(
+            baseline,
+            fault_dir,
+            out_dir,
+            source_crs=loaded.coordinate_reference_system,
+            analysis_crs=analysis_crs or area_config.analysis_crs,
+            study_bbox=_parse_bbox(study_bbox) or area_config.bbox,
+            diff_settings=DiffSettings(**loaded.diff.model_dump()),
+            validation_settings=ValidationSettings.from_mapping(loaded.validation.model_dump()),
+            graph_settings=GraphSettings.from_mapping(loaded.graph.model_dump()),
+            gate_settings=GateSettings.from_mapping(loaded.gate.model_dump()),
+            manual_review_path=manual_review,
+            database_url=database_url,
+        )
+    except (RoadGuardError, ValueError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=getattr(exc, "exit_code", 2)) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))

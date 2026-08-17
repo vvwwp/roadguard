@@ -1,0 +1,6 @@
+{
+  "status": "not_required_no_findings",
+  "reviewed_issue_count": 0,
+  "confirmed_false_positive_count": 0,
+  "notes": "The frozen normal golden candidate produced no M3 or M4 candidate issues, so there were no findings to review."
+}
