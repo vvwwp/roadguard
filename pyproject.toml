@@ -33,6 +33,10 @@ db = [
 api = [
   "fastapi>=0.115,<1",
   "uvicorn[standard]>=0.30,<1",
+  "alembic>=1.13,<2",
+  "geoalchemy2>=0.15,<1",
+  "psycopg[binary]>=3.2,<4",
+  "sqlalchemy>=2.0,<3",
 ]
 graph = [
   "networkx>=3.3,<4",
@@ -77,6 +81,9 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/roadguard/api/app.py" = ["B008"]
 
 [tool.mypy]
 python_version = "3.11"

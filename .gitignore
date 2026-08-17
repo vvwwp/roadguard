@@ -7,6 +7,10 @@ __pycache__/
 .coverage
 htmlcov/
 dist/
+web/node_modules/
+web/dist/
+.playwright-cli/
+output/
 
 # Local runs and real OSM extracts are intentionally not versioned.
 .roadguard/

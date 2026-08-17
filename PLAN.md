@@ -1,6 +1,6 @@
 # RoadGuard 项目计划
 
-> 当前状态（2026-08-17）：M0 至 M5 已完成验收，下一入口为 M6 API 与证据地图。项目骨架、数据探查与冻结、GeoParquet/PostGIS 版本化导入、拆分合并差异、`RG001` 至 `RG303`、固定 OD 网络分析、可审计门禁和七类确定性故障评测均已落地。真实 Heidelberg 数据中拆分合并占变化组 6.48%；M4 黄金网络故障在静态验证 `PASS` 的前提下，由删除 `way/1005` 稳定产生 5 个绕行样本和 1 条可回溯的 `RG303`，门禁为 `FAIL`。M5 黄金样例七类故障和默认组合均可匹配到预期问题记录，正常候选版本为 0 个 M3/M4 问题。验收证据见 `docs/m0-acceptance.md` 至 `docs/m5-fault-evaluation.md`。
+> 当前状态（2026-08-17）：M0 至 M6 已完成验收，下一入口为 M7 MVP 发布。PostGIS 权威查询、只读 FastAPI、三组确定性 demo、Compose 一键启动和 MapLibre 证据地图已落地；运行、视图和筛选可由 URL 恢复，OSM 底图失败时证据层仍可用。Heidelberg 4,979 个候选要素与 1,898 条变化证据的 API 热响应单页低于 52 ms。验收证据见 `docs/m0-acceptance.md` 至 `docs/m6-api-evidence-map.md`。
 
 ## 1. 项目定义
 
@@ -110,7 +110,7 @@ feature diff engine     validation engine
 - `graph`：道路图构建、连通性和抽样路径影响。
 - `gate`：汇总规则结果并产生发布结论。
 - `reporting`：结构化结果和人类可读报告。
-- `api`：只读查询和运行触发接口。
+- `api`：只读查询接口；长时间计算继续由 CLI 发起。
 - `web`：地图证据查看器，不承担核心计算。
 
 核心计算必须可以通过 CLI 完成，不能依赖 Web 界面。
@@ -533,6 +533,8 @@ roadguard benchmark
 - 本地一键启动
 
 完成条件：评审者无需数据库操作即可从结论导航到地图证据，页面在目标数据规模下交互流畅。
+
+状态：已完成。`make m6-up` 已验证完整 `db -> migrate -> seed -> api -> web` 链路；隔离 PostGIS 端到端测试覆盖三组 demo、GeoJSON、过滤分页、报告计数和无证据 409。桌面/移动 Playwright 验证无横向溢出或控制台错误，Heidelberg 1,898 条变化证据可分两页在 52 ms 内返回。证据见 `docs/m6-api-evidence-map.md`。
 
 ### M7：MVP 发布
 

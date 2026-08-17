@@ -2,7 +2,7 @@
 
 RoadGuard 是一个面向道路网络版本更新的可审计质量门禁。系统接收同一地区的两个道路数据版本，生成结构化差异、质量退化、网络影响、发布结论和地图证据。
 
-M0 至 M5 已通过验收：可重复数据链路、版本化导入、要素差异、拆分合并识别、十条基础质量规则、固定 OD 网络影响、`PASS/WARN/FAIL` 门禁和七类确定性故障评测均已完成。下一入口是 M6 API 与证据地图；完整范围和里程碑见 [PLAN.md](PLAN.md)，M5 证据见 [`docs/m5-fault-evaluation.md`](docs/m5-fault-evaluation.md)。
+M0 至 M6 已通过验收：可重复数据链路、版本化导入、要素差异、拆分合并识别、十条基础质量规则、固定 OD 网络影响、`PASS/WARN/FAIL` 门禁、七类确定性故障评测，以及只读 API 和证据地图均已完成。下一入口是 M7 MVP 发布；完整范围和里程碑见 [PLAN.md](PLAN.md)，M6 证据见 [`docs/m6-api-evidence-map.md`](docs/m6-api-evidence-map.md)。
 
 ## 核心交付
 
@@ -121,6 +121,18 @@ uv run roadguard benchmark \
 ```
 
 评测报告包含按故障类型和规则的检出率、注入到问题记录的匹配率、正常版本问题数、误报复核摘要、各阶段与全管线耗时、Python 峰值内存、数据量和可选 PostgreSQL 数据库大小。合成故障结果用于验证已知退化，不宣称真实错误的 precision/recall；完整结果和限制见 [`docs/m5-fault-evaluation.md`](docs/m5-fault-evaluation.md)。
+
+## M6 API 与证据地图
+
+一条命令会启动 PostGIS、迁移、三组确定性 demo、FastAPI 和 MapLibre Web：
+
+```bash
+make m6-up
+```
+
+打开 <http://localhost:8080>；API 文档位于 <http://localhost:8080/docs>。迁移与 seed 不需要手工执行，重复启动不会增加 demo 运行。可用 `make m6-smoke` 复验健康检查和首个运行查询，结束后运行 `make m6-down`。
+
+证据地图支持运行与门禁状态选择、变化/规则/严重度/阶段过滤、URL 状态恢复、GeoJSON 分页加载和点击详情。OSM 栅格不可用时，中性背景和 PostGIS 证据仍可查看。接口契约、固定运行 ID、Compose 验收与 Heidelberg 目标规模结果见 [`docs/m6-api-evidence-map.md`](docs/m6-api-evidence-map.md)。
 
 ## 范围原则
 

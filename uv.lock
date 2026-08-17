@@ -1164,7 +1164,11 @@ all = [
     { name = "uvicorn", extra = ["standard"] },
 ]
 api = [
+    { name = "alembic" },
     { name = "fastapi" },
+    { name = "geoalchemy2" },
+    { name = "psycopg", extra = ["binary"] },
+    { name = "sqlalchemy" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 db = [
@@ -1194,10 +1198,12 @@ graph = [
 [package.metadata]
 requires-dist = [
     { name = "alembic", marker = "extra == 'all'", specifier = ">=1.13,<2" },
+    { name = "alembic", marker = "extra == 'api'", specifier = ">=1.13,<2" },
     { name = "alembic", marker = "extra == 'db'", specifier = ">=1.13,<2" },
     { name = "fastapi", marker = "extra == 'all'", specifier = ">=0.115,<1" },
     { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.115,<1" },
     { name = "geoalchemy2", marker = "extra == 'all'", specifier = ">=0.15,<1" },
+    { name = "geoalchemy2", marker = "extra == 'api'", specifier = ">=0.15,<1" },
     { name = "geoalchemy2", marker = "extra == 'db'", specifier = ">=0.15,<1" },
     { name = "geopandas", marker = "extra == 'all'", specifier = ">=0.14,<2" },
     { name = "geopandas", marker = "extra == 'geo'", specifier = ">=0.14,<2" },
@@ -1209,6 +1215,7 @@ requires-dist = [
     { name = "osmnx", marker = "extra == 'all'", specifier = ">=2.0,<3" },
     { name = "osmnx", marker = "extra == 'graph'", specifier = ">=2.0,<3" },
     { name = "psycopg", extras = ["binary"], marker = "extra == 'all'", specifier = ">=3.2,<4" },
+    { name = "psycopg", extras = ["binary"], marker = "extra == 'api'", specifier = ">=3.2,<4" },
     { name = "psycopg", extras = ["binary"], marker = "extra == 'db'", specifier = ">=3.2,<4" },
     { name = "pyarrow", marker = "extra == 'all'", specifier = ">=15,<22" },
     { name = "pyarrow", marker = "extra == 'geo'", specifier = ">=15,<22" },
@@ -1225,6 +1232,7 @@ requires-dist = [
     { name = "shapely", marker = "extra == 'all'", specifier = ">=2.0,<3" },
     { name = "shapely", marker = "extra == 'geo'", specifier = ">=2.0,<3" },
     { name = "sqlalchemy", marker = "extra == 'all'", specifier = ">=2.0,<3" },
+    { name = "sqlalchemy", marker = "extra == 'api'", specifier = ">=2.0,<3" },
     { name = "sqlalchemy", marker = "extra == 'db'", specifier = ">=2.0,<3" },
     { name = "typer", specifier = ">=0.12,<1" },
     { name = "types-pyyaml", marker = "extra == 'dev'", specifier = ">=6.0,<7" },

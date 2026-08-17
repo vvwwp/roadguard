@@ -16,5 +16,59 @@ services:
       timeout: 5s
       retries: 12
 
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ROADGUARD_DATABASE_URL: postgresql+psycopg://${ROADGUARD_DB_USER:-roadguard}:${ROADGUARD_DB_PASSWORD:-roadguard}@db:5432/${ROADGUARD_DB_NAME:-roadguard}
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  seed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ROADGUARD_DATABASE_URL: postgresql+psycopg://${ROADGUARD_DB_USER:-roadguard}:${ROADGUARD_DB_PASSWORD:-roadguard}@db:5432/${ROADGUARD_DB_NAME:-roadguard}
+    command: ["python", "scripts/seed_m6_demo.py"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ROADGUARD_DATABASE_URL: postgresql+psycopg://${ROADGUARD_DB_USER:-roadguard}:${ROADGUARD_DB_PASSWORD:-roadguard}@db:5432/${ROADGUARD_DB_NAME:-roadguard}
+      ROADGUARD_CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    command: ["uvicorn", "roadguard.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "${ROADGUARD_WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
 volumes:
   roadguard-postgres:
