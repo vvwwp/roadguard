@@ -10,8 +10,8 @@
     "final_graph_issue_count": 1,
     "final_pipeline": {
       "build": {
-        "build_identity_sha256": "46546481775a3f64f93f3bdf915e2253ffb888de13d701de3982d4a772250ec5",
-        "git_commit": "a94db34c498817de9e1e82f6f417677ce96d35c9",
+        "build_identity_sha256": "769730e34c403ddb3d5545a599de997f58c0920a854a7f094760fd5bff5f9c8c",
+        "git_commit": "415de45d1ed0691f10572ce489aac5d63f5d3435",
         "git_dirty": false,
         "identity_scope": [
           "src/roadguard",
@@ -19,10 +19,10 @@
           "pyproject.toml",
           "uv.lock"
         ],
-        "project_version": "0.2.0rc1",
+        "project_version": "0.2.0rc2",
         "schema_version": "roadguard-build/v1"
       },
-      "config_sha256": "dd460a46cfef8a9fbe1206ed76a2d48e9b0e6e5f05f0316002dcb273699b695f",
+      "config_sha256": "cd9ffb86d5027895f9af20ce5c6ab6117cabea05d4be8492f1c73216bab47c37",
       "gate_summary": {
         "disposition_count": 0,
         "downgraded_finding_count": 0,
@@ -46,14 +46,14 @@
         "triggered_rule_count": 4,
         "waived_finding_count": 0
       },
-      "manifest_sha256": "11ddb8aa43dae1155349f64da1121e0572069e12b0eee5e4d2dad34ffc5b9ac3",
+      "manifest_sha256": "2572e85ce5ccbb50e29f0304c26d58befbf4d0e84f87a8c5ec319150df48fa27",
       "report_counts": {
         "changes": 1898,
         "graph_issues": 1,
         "issues": 31,
         "validation_issues": 30
       },
-      "report_manifest_sha256": "5e283e726cfb09a97afb6b958a8cdb4ff478b917d79438a4f169ee3d5cca7960",
+      "report_manifest_sha256": "c128f231ba6429ddb134fc6e04f060130bc1a046a1ca7849d5614d0eb45a654a",
       "runs": {
         "diff": "05386ae2-9ea4-54bb-9564-d3f0aed23931",
         "gate": "54ac6da3-b256-59dc-8d2d-0c5b9aa464fb",
@@ -63,19 +63,19 @@
       "stage_manifests": {
         "diff": {
           "path": "diff/manifest.json",
-          "sha256": "bd89db28495c75e6e270644b14c9c0d46d79f992f9cea51a21f7c5099fdae546"
+          "sha256": "47ea222a7606d557dd682d636bf1aa71e62dbb8a925d3bc308eb2b847ab76542"
         },
         "gate": {
           "path": "gate/manifest.json",
-          "sha256": "c15815fba06c552da0df0a7348553cfdc4b51f9600eec43a6c6168bd2015100f"
+          "sha256": "9d2e430e4384d7cd26b0264b13e03990d2caf38b36a7f510d115f73bca8bb997"
         },
         "graph": {
           "path": "graph/manifest.json",
-          "sha256": "bee2c032279e7e55c5f8129c8a10c87d04e98508bc4bc9456125b964882abf10"
+          "sha256": "44cfa70606a84e9849e4d5a4428f2e8d2ea7104cce535e505fe36f281f231676"
         },
         "validation": {
           "path": "validation/manifest.json",
-          "sha256": "eb537815e754baa98bc5901f40388dbeeccfe229b7759189eb48bfde7e5aea0c"
+          "sha256": "212d5753c3f6d938435c40fcd51741520ab6bc078080806db5197197d79b233d"
         }
       },
       "status": "WARN"
@@ -128,8 +128,8 @@
       },
       "final_pipeline": {
         "build": {
-          "build_identity_sha256": "46546481775a3f64f93f3bdf915e2253ffb888de13d701de3982d4a772250ec5",
-          "git_commit": "a94db34c498817de9e1e82f6f417677ce96d35c9",
+          "build_identity_sha256": "769730e34c403ddb3d5545a599de997f58c0920a854a7f094760fd5bff5f9c8c",
+          "git_commit": "415de45d1ed0691f10572ce489aac5d63f5d3435",
           "git_dirty": false,
           "identity_scope": [
             "src/roadguard",
@@ -137,10 +137,10 @@
             "pyproject.toml",
             "uv.lock"
           ],
-          "project_version": "0.2.0rc1",
+          "project_version": "0.2.0rc2",
           "schema_version": "roadguard-build/v1"
         },
-        "config_sha256": "9d273a5f1fd04c18c7ea5a9883736104fe78dbe7f752ce53a870dd54fd741099",
+        "config_sha256": "7a8ec0424e3eb96f63fe2110b93b249c075ae8c27684530574b3814adc6a4309",
         "gate_summary": {
           "disposition_count": 4,
           "downgraded_finding_count": 4,
@@ -165,14 +165,14 @@
           "triggered_rule_count": 5,
           "waived_finding_count": 0
         },
-        "manifest_sha256": "ed735396144a405f90ec110928af1bf54dce3965f0c629da08d76fc01562f1bc",
+        "manifest_sha256": "3428014132f946112657c104c71f2153c0c0b82da5d31ade0d261def85513f97",
         "report_counts": {
           "changes": 5411,
           "graph_issues": 1,
           "issues": 87,
           "validation_issues": 86
         },
-        "report_manifest_sha256": "336b89b7abfc0f907df3fd32fec14ba8b6e9a7cd282faf9c4f51a06ea947927b",
+        "report_manifest_sha256": "72b97e0a76db5f8c3ab77f3f2f1ef27f49c6dcdbc484e9d6d7f3f0286ac1ca2a",
         "runs": {
           "diff": "a0b62f7a-af3b-587f-accb-327be35601f3",
           "gate": "805b9317-e001-5612-9877-f1811677402d",
@@ -182,19 +182,19 @@
         "stage_manifests": {
           "diff": {
             "path": "diff/manifest.json",
-            "sha256": "376543cc387e4016097f85fe44839224152952d5d077e40285f3e9968f7882b8"
+            "sha256": "d401e5022c34e062525255f8f688affec4e4917deaa8ab2f34f1cedc7c29592c"
           },
           "gate": {
             "path": "gate/manifest.json",
-            "sha256": "8485fc39a04c1f0e9df8638d3d41286f2e00043b9c1037a2c5df524698f7e013"
+            "sha256": "59fe5c9d849ef843a38f31ffdc8bc9924312610370ef2264d92d79545f5f2979"
           },
           "graph": {
             "path": "graph/manifest.json",
-            "sha256": "442ba493f358b08667752d57ba0716c0beead069376c3b607e964138d5d18435"
+            "sha256": "2d43adf759b6842ab6cd219a1835d536343742f9d56095d5447b87042de107b8"
           },
           "validation": {
             "path": "validation/manifest.json",
-            "sha256": "297920645147c74b5996b7dc3d0782518982d01f77d015d2289439082811b20c"
+            "sha256": "6f1eae70bfe538664e3413de629ea24d877481a005561e45b951207350dde7cc"
           }
         },
         "status": "WARN"
@@ -1032,8 +1032,8 @@
       },
       "final_pipeline": {
         "build": {
-          "build_identity_sha256": "46546481775a3f64f93f3bdf915e2253ffb888de13d701de3982d4a772250ec5",
-          "git_commit": "a94db34c498817de9e1e82f6f417677ce96d35c9",
+          "build_identity_sha256": "769730e34c403ddb3d5545a599de997f58c0920a854a7f094760fd5bff5f9c8c",
+          "git_commit": "415de45d1ed0691f10572ce489aac5d63f5d3435",
           "git_dirty": false,
           "identity_scope": [
             "src/roadguard",
@@ -1041,10 +1041,10 @@
             "pyproject.toml",
             "uv.lock"
           ],
-          "project_version": "0.2.0rc1",
+          "project_version": "0.2.0rc2",
           "schema_version": "roadguard-build/v1"
         },
-        "config_sha256": "7dd40f1832b93bce6e789cf8ccc20968d34d30d8463e193698cb5a219b3e9a6b",
+        "config_sha256": "c16db9067e57f654f7c415f4ab920730241bd07d06eaab7cbe37932748e7e34e",
         "gate_summary": {
           "disposition_count": 0,
           "downgraded_finding_count": 0,
@@ -1068,14 +1068,14 @@
           "triggered_rule_count": 4,
           "waived_finding_count": 0
         },
-        "manifest_sha256": "34cb0a35175b79b5f08931d32921f3a20931980888fa3b27d7ff863a081f2f52",
+        "manifest_sha256": "761567aa6ffc93eefe5de81ef8dabb163aece1c97691235bcea43404f314843e",
         "report_counts": {
           "changes": 1414,
           "graph_issues": 1,
           "issues": 20,
           "validation_issues": 19
         },
-        "report_manifest_sha256": "cea5081f35aa1817075688afc88da49eeae97d746f3f76299a53eb509b46290a",
+        "report_manifest_sha256": "40d8330e440462a28e5dfddfac160f4911cb1e3842504f46349d1c22db5714a5",
         "runs": {
           "diff": "f3fafa71-9d9a-5dd3-b81b-bfe24de5bfce",
           "gate": "7ec92b1f-2df2-534b-a229-463ef99bd4c7",
@@ -1085,19 +1085,19 @@
         "stage_manifests": {
           "diff": {
             "path": "diff/manifest.json",
-            "sha256": "0c06b8ed025ebe56d059706cbe467639e24bde684b8fe44bbb0f3a6504271a6c"
+            "sha256": "4ab8b7d8b4b048e9ab3e2c48957887c10121b43f969bc187591f4b82787b9a0f"
           },
           "gate": {
             "path": "gate/manifest.json",
-            "sha256": "7fabb5e59bc653568b290cda5e884e8334b33c782336426932ef9050c4ec2e63"
+            "sha256": "a09d9a81ec54b161099ffe5301b27d102c55a4e0ed5341e26e190685631b9b5b"
           },
           "graph": {
             "path": "graph/manifest.json",
-            "sha256": "730be287e0dcb3414bc1f125534b710820cb021e057950425ec1ad0241ae4400"
+            "sha256": "17b303173c7e55a0216d2087315877081a981f55ff7ffba2fa1be0e5d5364371"
           },
           "validation": {
             "path": "validation/manifest.json",
-            "sha256": "c12b3219fbab871c9626e0d15a3c33ba78664d4b119e5c8841de15f55a14ef96"
+            "sha256": "6dd9e56d6ea9468da378ce2c8ac3434ee512a1c2ff4aa92fb089473ec580048c"
           }
         },
         "status": "WARN"
@@ -1768,8 +1768,8 @@
       },
       "final_pipeline": {
         "build": {
-          "build_identity_sha256": "46546481775a3f64f93f3bdf915e2253ffb888de13d701de3982d4a772250ec5",
-          "git_commit": "a94db34c498817de9e1e82f6f417677ce96d35c9",
+          "build_identity_sha256": "769730e34c403ddb3d5545a599de997f58c0920a854a7f094760fd5bff5f9c8c",
+          "git_commit": "415de45d1ed0691f10572ce489aac5d63f5d3435",
           "git_dirty": false,
           "identity_scope": [
             "src/roadguard",
@@ -1777,10 +1777,10 @@
             "pyproject.toml",
             "uv.lock"
           ],
-          "project_version": "0.2.0rc1",
+          "project_version": "0.2.0rc2",
           "schema_version": "roadguard-build/v1"
         },
-        "config_sha256": "e2e1ccfee625593d4aaf0812c81115aebb29708d73b598ac93afa5df9a5d0e5f",
+        "config_sha256": "526935732e0c0a87a165da182f804f168abca00b2c9ec9f1efec4662dae47569",
         "gate_summary": {
           "disposition_count": 0,
           "downgraded_finding_count": 0,
@@ -1804,14 +1804,14 @@
           "triggered_rule_count": 4,
           "waived_finding_count": 0
         },
-        "manifest_sha256": "f3829a2626074b61ac569a00cd7bc08578fc4ae53bafb74afec67df4b10e60a1",
+        "manifest_sha256": "29df0272f68ea6cc23c4ba65c5f448c75b51917dcaa25f0862bb607d62e6c1e5",
         "report_counts": {
           "changes": 7168,
           "graph_issues": 1,
           "issues": 27,
           "validation_issues": 26
         },
-        "report_manifest_sha256": "21d4b5c03efb0ae351211b4badbec1a9742854c517930549b0dd2ce897b83d40",
+        "report_manifest_sha256": "af21e3e554573fee1e96fd9f9395d43b6253422a9b4569757d3b298cf76a4d51",
         "runs": {
           "diff": "5e641fec-c28d-5c16-a15d-b60310eb42e1",
           "gate": "51edacd6-224c-55d1-9735-2f197b3bc413",
@@ -1821,19 +1821,19 @@
         "stage_manifests": {
           "diff": {
             "path": "diff/manifest.json",
-            "sha256": "e50fc502bcbce31c34509f2dcb19722ce8d6104777303764575edec32a24337d"
+            "sha256": "ce495eb2d3b9b95a007321a13cd58788937e16fe328274e5f72393e0f4ed259d"
           },
           "gate": {
             "path": "gate/manifest.json",
-            "sha256": "3706a68ad954abe96338f854aa2307d548595fec99b4b4107f39e2f70e9cb269"
+            "sha256": "100e421cff039d0dbeddaaca9e2224dbb87a3dc7f094201c0751383f59a95f71"
           },
           "graph": {
             "path": "graph/manifest.json",
-            "sha256": "528534b1ad13da4fd1ce5fe15c1f7dd5b858f5a08c34f946194634520c910106"
+            "sha256": "3c50c1b5144df11cab8b9fa4b852f489c2c987cb6d00d10d3d67778039df679f"
           },
           "validation": {
             "path": "validation/manifest.json",
-            "sha256": "41175fc340fe8a05b01a8f8f3a18ba71e107106efa7a7fe0cc4b9bffb4ee064a"
+            "sha256": "2a74633b5a922292cd3b8a314c5362ef77ee45312c937c405bcd6c41238edafe"
           }
         },
         "status": "WARN"

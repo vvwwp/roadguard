@@ -9,8 +9,8 @@
       "sha256": "48bd64381706601c798fbeccd75881bd53c503cb453f1820c039859473aca5df"
     },
     "golden-benchmark.json": {
-      "bytes": 9258,
-      "sha256": "8e8d051ccdc19f4b9090516e81c6dc1bfef255bed0af8d255d9dae2554eb4d6f"
+      "bytes": 9261,
+      "sha256": "5d8a69a0b5bdf97a4b55db67b5664c2b1ce685d901be8178b588308d5803787d"
     },
     "heidelberg-2024-2025-original-review.json": {
       "bytes": 72127,
@@ -22,7 +22,7 @@
     },
     "real-world-validation.json": {
       "bytes": 103253,
-      "sha256": "245ac8f5fd94a1ebdeca80001231358734a376e95b92a37079d2276f1ba6fbaa"
+      "sha256": "ba12e8ce4c522b37e71abbba23e95b9d83d8743de0ff3dbd624594a455497ead"
     }
   },
   "schema_version": "roadguard-m8-evidence-artifacts/v1"
