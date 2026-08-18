@@ -1,38 +1,38 @@
-# 已知限制与不支持场景
+# Known limitations and unsupported scenarios
 
-## 数据范围
+## Data scope
 
-- 当前验收覆盖 Heidelberg 的两个时间段、Berlin 和 Seattle 各一个约 10 km x 10 km 区域，不代表整座城市、全国或全球规模。
-- 只保留配置中的机动车道路等级及 `service=alley`；步行、自行车、铁路、水路和完整交通限制不在范围内。
-- ohsome `/elements/geometry` 在验收环境返回 HTTP 403，因此真实获取固定使用 FullHistory，不会静默切换数据源。
-- 真实 OSM 提取不随仓库分发；无网络复现使用合成黄金网络。
+- Validation covers two Heidelberg periods and one approximately 10 km × 10 km area each in Berlin and Seattle. It does not represent city-wide, national, or global scale.
+- Only configured motor-vehicle road classes and `service=alley` are retained. Walking, cycling, rail, waterway, and complete traffic-restriction semantics are outside the scope.
+- The accepted environment returned HTTP 403 from ohsome `/elements/geometry`; real acquisition therefore uses FullHistory and never silently switches sources.
+- Raw OSM extracts are not distributed. Offline reproduction uses the synthetic golden network.
 
-## 差异与规则
+## Diff and rules
 
-- `split` / `merge` 是几何覆盖候选，不是 OSM 编辑操作的事实标签。邻近平行道路和大幅重画可能需要人工复核。
-- 属性变化包含普通标签维护，不自动等于质量错误。
-- `RG201` 重复道路与 `RG202` 近失配端点在并行道路、立交或缺失层级标签时可能产生需要人工复核的候选。
-- M5 的 100% 匹配只说明七类已知合成退化可被预期规则发现，不是所有真实错误的 precision/recall。
+- `split` and `merge` are geometry-overlap candidates, not factual OSM edit labels. Nearby parallel roads and major redraws require review.
+- An attribute change includes ordinary tag maintenance and is not automatically a quality error.
+- `RG201` duplicate-road and `RG202` near-miss endpoint findings can require review around parallel roads, bridges, or missing layer tags.
+- The M5 100% match rate only means that seven declared synthetic degradations were found by their expected rules; it is not precision/recall for all real errors.
 
-## 网络分析
+## Network analysis
 
-- 当前图权重是几何距离，不是行驶时间；没有转向限制、交通、坡度或车辆画像。
-- OSM node ID 未保留，交点由投影几何推导；缺失 bridge/tunnel/layer 语义可能错误连接立交。
-- `unknown` 单行按双向处理；属性风险由规则提示，不凭缺失值制造不可达。
-- 固定 OD 是可重复抽样，不是全对全分析。候选锚点映射损失超过 5% 会产生 `RG304` warning，但不会被误记为不可达。`RG303` 是透明的路径归因候选，不是逐编辑反事实因果证明。
+- Graph weights are geometric distance, not travel time. Turn restrictions, traffic, slope, and vehicle profiles are not modeled.
+- OSM node IDs are not retained; intersections are inferred from projected geometry. Missing bridge/tunnel/layer semantics can incorrectly connect grade-separated roads.
+- `unknown` oneway values are treated as bidirectional. Missing values produce attribute-risk findings rather than fabricated unreachability.
+- Fixed OD samples are repeatable samples, not all-to-all analysis. Candidate-anchor mapping loss above 5% emits `RG304_SAMPLE_MAPPING_LOSS` but is not misclassified as unreachable. `RG303` is transparent path-attribution evidence, not a per-edit counterfactual proof.
 
-## API 与 Web
+## API and Web UI
 
-- API 和 Web 只读，不支持在线编辑、运行发起、审批、账号、权限或多租户。
-- GeoJSON 客户端会分页拉取匹配证据；当前 Heidelberg 1,898 条变化约 1.56 MB，尚未达到引入矢量瓦片的实测门槛。
-- MapLibre 主 bundle 约 1.07 MB（gzip 约 290 kB），首次加载受网络和设备影响。
-- OSM 栅格需要外部网络；失败时仍有中性背景和 PostGIS 证据，但没有道路底图上下文。
-- MVP 没有高可用、备份编排、身份认证、速率限制或公网生产加固。
+- API and Web are read-only. They do not support online editing, run creation, approval, accounts, permissions, or multi-tenancy.
+- The GeoJSON client paginates matching evidence. Heidelberg's 1,898 changes are about 1.56 MB, below the measured threshold for vector tiles.
+- The MapLibre main bundle is about 1.07 MB (about 290 kB gzip); first load depends on the network and device.
+- OSM raster tiles require external network access. If they fail, a neutral background and PostGIS evidence remain available without map context.
+- The MVP has no high availability, backup orchestration, authentication, rate limiting, or public-production hardening.
 
-## 运行与平台
+## Runtime and platform
 
-- 官方复现路径面向 Python 3.11-3.13、Node.js 22、PostgreSQL/PostGIS 16 和 Docker Compose v2。
-- Compose 默认凭据只用于本地演示，不能直接用于共享或公网环境。
-- 性能报告是接受机器上的观测，不是跨机器 SLA；CI 比较确定性结果而非精确耗时。
+- The supported reproduction path targets Python 3.11–3.13, Node.js 22, PostgreSQL/PostGIS 16, and Docker Compose v2.
+- Compose default credentials are for local demonstration only and must not be used for shared or public deployments.
+- Performance reports are observations on the acceptance machine, not cross-machine SLAs; CI compares deterministic results rather than exact timing.
 
-上述限制是当前开源预发布版的明确边界。增量计算、矢量瓦片、通用数据适配和生产化部署只有满足 `PLAN.md` 中的进入条件后才进入扩展路线。
+These limitations define the public pre-release boundary. Incremental computation, vector tiles, general data adapters, and production deployment require new evidence and explicit scope decisions.

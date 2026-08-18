@@ -1,0 +1,408 @@
+{
+  "by_sample_pair_count": {
+    "10": {
+      "network_impact_detection_count": 4,
+      "network_impact_detection_rate": 0.8,
+      "normal_clean_rate": 1.0,
+      "normal_clean_run_count": 5,
+      "rg303_detection_count": 4,
+      "rg303_detection_rate": 0.8,
+      "run_count": 5,
+      "selected_pair_count_max": 10,
+      "selected_pair_count_min": 10
+    },
+    "100": {
+      "network_impact_detection_count": 5,
+      "network_impact_detection_rate": 1.0,
+      "normal_clean_rate": 1.0,
+      "normal_clean_run_count": 5,
+      "rg303_detection_count": 5,
+      "rg303_detection_rate": 1.0,
+      "run_count": 5,
+      "selected_pair_count_max": 56,
+      "selected_pair_count_min": 56
+    },
+    "25": {
+      "network_impact_detection_count": 5,
+      "network_impact_detection_rate": 1.0,
+      "normal_clean_rate": 1.0,
+      "normal_clean_run_count": 5,
+      "rg303_detection_count": 5,
+      "rg303_detection_rate": 1.0,
+      "run_count": 5,
+      "selected_pair_count_max": 25,
+      "selected_pair_count_min": 25
+    },
+    "300": {
+      "network_impact_detection_count": 5,
+      "network_impact_detection_rate": 1.0,
+      "normal_clean_rate": 1.0,
+      "normal_clean_run_count": 5,
+      "rg303_detection_count": 5,
+      "rg303_detection_rate": 1.0,
+      "run_count": 5,
+      "selected_pair_count_max": 56,
+      "selected_pair_count_min": 56
+    },
+    "50": {
+      "network_impact_detection_count": 5,
+      "network_impact_detection_rate": 1.0,
+      "normal_clean_rate": 1.0,
+      "normal_clean_run_count": 5,
+      "rg303_detection_count": 5,
+      "rg303_detection_rate": 1.0,
+      "run_count": 5,
+      "selected_pair_count_max": 50,
+      "selected_pair_count_min": 50
+    }
+  },
+  "claim_scope": "This deterministic matrix measures sampling sensitivity on one synthetic micro-network. It demonstrates a small-budget miss and protects the current fixture contract; it is not evidence that 25 or 300 OD pairs are sufficient for real city networks.",
+  "fixture": {
+    "analysis_crs": "EPSG:32631",
+    "baseline": {
+      "path": "tests/fixtures/golden/baseline.geojson",
+      "sha256": "e87cae8592dac169065237c7f08f0d38eb395d32c1f51b5994fabdcc6cdaa05a"
+    },
+    "network_fault_candidate": {
+      "path": "tests/fixtures/golden/candidate-network-fault.geojson",
+      "sha256": "963db947b520bbd658467da6be2bb1a3a5aaba6c3efe3606a4ec4ffbce085e26"
+    },
+    "normal_candidate": {
+      "path": "tests/fixtures/golden/candidate-normal.geojson",
+      "sha256": "8408dbb467cc97751a1a04e44cf5b7dc57fbbd4558845726f01febdf3acb48d4"
+    }
+  },
+  "matrix": [
+    {
+      "mapped_pair_count": 10,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 1,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 10,
+      "sample_seed": 11,
+      "selected_pair_count": 10
+    },
+    {
+      "mapped_pair_count": 10,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 3,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 10,
+      "sample_seed": 29,
+      "selected_pair_count": 10
+    },
+    {
+      "mapped_pair_count": 10,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 1,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 10,
+      "sample_seed": 47,
+      "selected_pair_count": 10
+    },
+    {
+      "mapped_pair_count": 10,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 2,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 10,
+      "sample_seed": 83,
+      "selected_pair_count": 10
+    },
+    {
+      "mapped_pair_count": 10,
+      "network_fault_rule_counts": {},
+      "network_impact_detected": false,
+      "normal_rule_counts": {},
+      "rg303_detected": false,
+      "sample_pair_count": 10,
+      "sample_seed": 20260817,
+      "selected_pair_count": 10
+    },
+    {
+      "mapped_pair_count": 25,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 2,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 25,
+      "sample_seed": 11,
+      "selected_pair_count": 25
+    },
+    {
+      "mapped_pair_count": 25,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 3,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 25,
+      "sample_seed": 29,
+      "selected_pair_count": 25
+    },
+    {
+      "mapped_pair_count": 25,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 3,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 25,
+      "sample_seed": 47,
+      "selected_pair_count": 25
+    },
+    {
+      "mapped_pair_count": 25,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 4,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 25,
+      "sample_seed": 83,
+      "selected_pair_count": 25
+    },
+    {
+      "mapped_pair_count": 25,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 1,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 25,
+      "sample_seed": 20260817,
+      "selected_pair_count": 25
+    },
+    {
+      "mapped_pair_count": 50,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 50,
+      "sample_seed": 11,
+      "selected_pair_count": 50
+    },
+    {
+      "mapped_pair_count": 50,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 50,
+      "sample_seed": 29,
+      "selected_pair_count": 50
+    },
+    {
+      "mapped_pair_count": 50,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 50,
+      "sample_seed": 47,
+      "selected_pair_count": 50
+    },
+    {
+      "mapped_pair_count": 50,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 50,
+      "sample_seed": 83,
+      "selected_pair_count": 50
+    },
+    {
+      "mapped_pair_count": 50,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 4,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 50,
+      "sample_seed": 20260817,
+      "selected_pair_count": 50
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 100,
+      "sample_seed": 11,
+      "selected_pair_count": 56
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 100,
+      "sample_seed": 29,
+      "selected_pair_count": 56
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 100,
+      "sample_seed": 47,
+      "selected_pair_count": 56
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 100,
+      "sample_seed": 83,
+      "selected_pair_count": 56
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 100,
+      "sample_seed": 20260817,
+      "selected_pair_count": 56
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 300,
+      "sample_seed": 11,
+      "selected_pair_count": 56
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 300,
+      "sample_seed": 29,
+      "selected_pair_count": 56
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 300,
+      "sample_seed": 47,
+      "selected_pair_count": 56
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 300,
+      "sample_seed": 83,
+      "selected_pair_count": 56
+    },
+    {
+      "mapped_pair_count": 56,
+      "network_fault_rule_counts": {
+        "RG302_ROUTE_STRETCH": 5,
+        "RG303_SMALL_EDIT_LARGE_IMPACT": 1
+      },
+      "network_impact_detected": true,
+      "normal_rule_counts": {},
+      "rg303_detected": true,
+      "sample_pair_count": 300,
+      "sample_seed": 20260817,
+      "selected_pair_count": 56
+    }
+  ],
+  "schema_version": "roadguard-m9-graph-sensitivity/v1",
+  "summary": {
+    "default_300_selected_pair_count": 56,
+    "golden_fixture_all_seed_rg303_floor": 25,
+    "matrix_run_count": 50,
+    "sample_pair_count_count": 5,
+    "seed_count": 5,
+    "ten_pair_missed_seed_count": 1
+  }
+}

@@ -75,8 +75,8 @@ function escapeHtml(value: unknown): string {
 }
 
 function formatDate(value: string | undefined): string {
-  if (!value) return "未记录";
-  return new Intl.DateTimeFormat("zh-CN", {
+  if (!value) return "Not recorded";
+  return new Intl.DateTimeFormat("en-US", {
     dateStyle: "medium",
     timeStyle: "short"
   }).format(new Date(value));
@@ -85,12 +85,12 @@ function formatDate(value: string | undefined): string {
 function formatNumber(value: unknown, digits = 0): string {
   const number = Number(value);
   return Number.isFinite(number)
-    ? new Intl.NumberFormat("zh-CN", { maximumFractionDigits: digits }).format(number)
+    ? new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(number)
     : "-";
 }
 
 function statusLabel(status: GateStatus): string {
-  return status === "PASS" ? "通过" : status === "WARN" ? "警告" : "阻断";
+  return status === "PASS" ? "Pass" : status === "WARN" ? "Warning" : "Blocked";
 }
 
 function renderShell(): void {
@@ -101,38 +101,38 @@ function renderShell(): void {
           <div class="brand-mark">RG</div>
           <div>
             <div class="brand-name">RoadGuard</div>
-            <div class="brand-subtitle">道路版本质量证据</div>
+            <div class="brand-subtitle">Road version quality evidence</div>
           </div>
         </div>
-        <div class="topbar-meta"><span class="status-dot"></span><span id="api-status">正在连接 API</span><a href="/docs" target="_blank" rel="noreferrer">API 文档</a></div>
+        <div class="topbar-meta"><span class="status-dot"></span><span id="api-status">Connecting to API</span><a href="/docs" target="_blank" rel="noreferrer">API docs</a></div>
       </header>
       <div class="workspace">
         <aside class="sidebar">
-          <div class="sidebar-heading"><div><span class="eyebrow">REVIEW RUNS</span><h1>运行</h1></div><span class="run-count" id="run-count">0</span></div>
-          <label class="field-label" for="status-filter">门禁状态</label>
-          <select class="select-control" id="status-filter"><option value="">全部状态</option><option value="PASS">通过</option><option value="WARN">警告</option><option value="FAIL">阻断</option></select>
+          <div class="sidebar-heading"><div><span class="eyebrow">REVIEW RUNS</span><h1>Runs</h1></div><span class="run-count" id="run-count">0</span></div>
+          <label class="field-label" for="status-filter">Gate status</label>
+          <select class="select-control" id="status-filter"><option value="">All statuses</option><option value="PASS">Pass</option><option value="WARN">Warning</option><option value="FAIL">Blocked</option></select>
           <div id="run-list" class="run-list" aria-live="polite"></div>
-          <div class="sidebar-note"><strong>只读证据空间</strong><span>数据、门禁结论和地图证据来自 PostGIS，当前界面不会修改运行结果。</span></div>
+          <div class="sidebar-note"><strong>Read-only evidence space</strong><span>Data, gate decisions, and map evidence come from PostGIS. This interface never changes run results.</span></div>
         </aside>
         <main class="main-content">
           <div id="page-status" class="page-status" hidden></div>
           <section id="run-header" class="run-header"></section>
-          <nav class="view-tabs" aria-label="证据视图">
-            <button class="tab-button active" data-view="overview">总览</button>
-            <button class="tab-button" data-view="changes">变化 <span id="changes-count" class="tab-count">0</span></button>
-            <button class="tab-button" data-view="issues">问题 <span id="issues-count" class="tab-count">0</span></button>
-            <button class="tab-button" data-view="impact">网络影响</button>
+          <nav class="view-tabs" aria-label="Evidence views">
+            <button class="tab-button active" data-view="overview">Overview</button>
+            <button class="tab-button" data-view="changes">Changes <span id="changes-count" class="tab-count">0</span></button>
+            <button class="tab-button" data-view="issues">Issues <span id="issues-count" class="tab-count">0</span></button>
+            <button class="tab-button" data-view="impact">Network impact</button>
           </nav>
           <section class="map-workspace">
             <div class="map-panel">
               <div id="map" class="map-canvas"></div>
               <div class="map-toolbar">
-                <button class="tool-button active" id="toggle-changes" type="button">变化图层</button>
-                <button class="tool-button active" id="toggle-issues" type="button">问题图层</button>
-                <span class="map-hint">点击线条查看证据</span>
+                <button class="tool-button active" id="toggle-changes" type="button">Change layer</button>
+                <button class="tool-button active" id="toggle-issues" type="button">Issue layer</button>
+                <span class="map-hint">Click a line to inspect evidence</span>
               </div>
             </div>
-            <aside id="inspector" class="inspector"><div class="inspector-empty">选择地图上的证据线条<br /><span>详情会显示在这里</span></div></aside>
+            <aside id="inspector" class="inspector"><div class="inspector-empty">Select an evidence line on the map<br /><span>Details will appear here</span></div></aside>
           </section>
           <section id="detail-panel" class="detail-panel"></section>
         </main>
@@ -170,7 +170,7 @@ function clearInspector(): void {
   state.selectedFeature = null;
   const inspector = document.querySelector<HTMLDivElement>("#inspector");
   if (inspector) {
-    inspector.innerHTML = `<div class="inspector-empty">选择地图上的证据线条<br /><span>详情会显示在这里</span></div>`;
+    inspector.innerHTML = `<div class="inspector-empty">Select an evidence line on the map<br /><span>Details will appear here</span></div>`;
   }
 }
 
@@ -180,14 +180,14 @@ function renderRunList(): void {
   if (!list || !count) return;
   count.textContent = String(state.runs.length);
   if (state.runs.length === 0) {
-    list.innerHTML = `<div class="empty-state">没有匹配的运行</div>`;
+    list.innerHTML = `<div class="empty-state">No matching runs</div>`;
     return;
   }
   list.innerHTML = state.runs
     .map((run) => `<button class="run-item ${run.id === state.selectedRun?.id ? "selected" : ""}" data-run-id="${run.id}">
       <span class="status-chip ${run.status.toLowerCase()}">${run.status}</span>
       <span class="run-item-copy"><strong>${escapeHtml(run.area_name)}</strong><small>${escapeHtml(formatDate(run.created_at))}</small></span>
-      <span class="run-item-count">${formatNumber(run.finding_count)}<small> 条证据</small></span>
+      <span class="run-item-count">${formatNumber(run.finding_count)}<small> evidence items</small></span>
     </button>`)
     .join("");
   list.querySelectorAll<HTMLButtonElement>("[data-run-id]").forEach((button) => {
@@ -200,11 +200,11 @@ function renderRunHeader(): void {
   if (!header) return;
   const run = state.selectedRun;
   if (!run) {
-    header.innerHTML = `<div class="empty-header"><span class="eyebrow">ROADGUARD</span><h2>选择一个运行开始复核</h2></div>`;
+    header.innerHTML = `<div class="empty-header"><span class="eyebrow">ROADGUARD</span><h2>Select a run to begin review</h2></div>`;
     return;
   }
-  header.innerHTML = `<div class="header-main"><div><span class="eyebrow">${escapeHtml(run.area_name)} · 运行 ${escapeHtml(run.id.slice(0, 8))}</span><h2>${escapeHtml(formatDate(run.candidate.snapshot_at))} 候选版本</h2><p>基准 ${escapeHtml(formatDate(run.baseline.snapshot_at))} → 候选 ${escapeHtml(formatDate(run.candidate.snapshot_at))}</p></div><div class="gate-status ${run.gate.status.toLowerCase()}"><span>${run.gate.status}</span><small>${statusLabel(run.gate.status)}</small></div></div>
-    <div class="summary-grid"><div class="summary-stat"><span>候选道路</span><strong>${formatNumber(run.candidate.feature_count)}</strong><small>条要素</small></div><div class="summary-stat"><span>变化记录</span><strong id="summary-changes">-</strong><small>条变化</small></div><div class="summary-stat"><span>问题记录</span><strong id="summary-issues">${formatNumber(run.gate.summary.finding_count)}</strong><small>条证据</small></div><div class="summary-stat"><span>触发规则</span><strong>${formatNumber(run.gate.summary.triggered_rule_count)}</strong><small>条门禁规则</small></div></div>`;
+  header.innerHTML = `<div class="header-main"><div><span class="eyebrow">${escapeHtml(run.area_name)} · Run ${escapeHtml(run.id.slice(0, 8))}</span><h2>${escapeHtml(formatDate(run.candidate.snapshot_at))} candidate version</h2><p>Baseline ${escapeHtml(formatDate(run.baseline.snapshot_at))} → candidate ${escapeHtml(formatDate(run.candidate.snapshot_at))}</p></div><div class="gate-status ${run.gate.status.toLowerCase()}"><span>${run.gate.status}</span><small>${statusLabel(run.gate.status)}</small></div></div>
+    <div class="summary-grid"><div class="summary-stat"><span>Candidate roads</span><strong>${formatNumber(run.candidate.feature_count)}</strong><small>features</small></div><div class="summary-stat"><span>Change records</span><strong id="summary-changes">-</strong><small>changes</small></div><div class="summary-stat"><span>Issue records</span><strong id="summary-issues">${formatNumber(run.gate.summary.finding_count)}</strong><small>evidence items</small></div><div class="summary-stat"><span>Triggered rules</span><strong>${formatNumber(run.gate.summary.triggered_rule_count)}</strong><small>gate rules</small></div></div>`;
 }
 
 function renderDetailPanel(): void {
@@ -224,38 +224,38 @@ function renderDetailPanel(): void {
   if (state.view === "overview") {
     const triggers = run.gate.triggered_rules.length > 0
       ? run.gate.triggered_rules.map((item) => `<li><span class="rule-code">${escapeHtml(item.rule_id)}</span><span>${escapeHtml(item.action)} · ${escapeHtml(item.stage)}</span><strong>${formatNumber(item.count)}</strong></li>`).join("")
-      : `<li class="no-findings"><span>没有触发门禁规则</span><strong>PASS</strong></li>`;
-    panel.innerHTML = `<div class="detail-columns"><section class="detail-section"><div class="section-title"><span class="eyebrow">GATE DECISION</span><h3>门禁结论</h3></div><ul class="rule-list">${triggers}</ul></section><section class="detail-section"><div class="section-title"><span class="eyebrow">NETWORK SIGNALS</span><h3>网络影响指标</h3></div><div class="metric-list">${state.metrics.slice(0, 6).map((metric) => `<div class="metric-row"><span>${escapeHtml(metric.name)}</span><strong>${formatNumber(metric.value, 2)} <small>${escapeHtml(metric.unit)}</small></strong></div>`).join("") || `<div class="empty-state">该运行没有网络指标</div>`}</div></section></div>`;
+      : `<li class="no-findings"><span>No gate rules triggered</span><strong>PASS</strong></li>`;
+    panel.innerHTML = `<div class="detail-columns"><section class="detail-section"><div class="section-title"><span class="eyebrow">GATE DECISION</span><h3>Gate decision</h3></div><ul class="rule-list">${triggers}</ul></section><section class="detail-section"><div class="section-title"><span class="eyebrow">NETWORK SIGNALS</span><h3>Network impact metrics</h3></div><div class="metric-list">${state.metrics.slice(0, 6).map((metric) => `<div class="metric-row"><span>${escapeHtml(metric.name)}</span><strong>${formatNumber(metric.value, 2)} <small>${escapeHtml(metric.unit)}</small></strong></div>`).join("") || `<div class="empty-state">This run has no network metrics</div>`}</div></section></div>`;
     return;
   }
   const evidence = state.view === "issues" || state.view === "impact" ? state.issues : state.changes;
   const features = evidence?.features ?? [];
   const empty = state.changesUnavailable && state.view === "changes"
-    ? "该运行没有一致关联的差异证据"
+    ? "This run has no consistently linked change evidence"
     : state.view === "impact"
-      ? "当前运行没有可展示的网络影响证据"
-      : "当前筛选没有证据";
+      ? "This run has no network impact evidence to display"
+      : "No evidence matches the current filters";
   const results = features.length === 0
     ? `<div class="empty-state">${empty}</div>`
-    : `<div class="evidence-table">${features.slice(0, 80).map((feature, index) => renderEvidenceRow(feature, index)).join("")}</div>${features.length > 80 ? `<div class="table-footnote">地图已加载 ${formatNumber(features.length)} 条证据，列表显示前 80 条。</div>` : ""}`;
-  panel.innerHTML = `<div class="detail-section full-width"><div class="section-title"><span class="eyebrow">${state.view === "changes" ? "CHANGE EVIDENCE" : "ISSUE EVIDENCE"}</span><h3>${state.view === "impact" ? "受影响路径与高影响编辑" : state.view === "changes" ? "版本变化" : "规则问题"}</h3></div><div class="filter-row">${renderFilters()}</div>${results}</div>`;
+    : `<div class="evidence-table">${features.slice(0, 80).map((feature, index) => renderEvidenceRow(feature, index)).join("")}</div>${features.length > 80 ? `<div class="table-footnote">The map loaded ${formatNumber(features.length)} evidence items; the list shows the first 80.</div>` : ""}`;
+  panel.innerHTML = `<div class="detail-section full-width"><div class="section-title"><span class="eyebrow">${state.view === "changes" ? "CHANGE EVIDENCE" : "ISSUE EVIDENCE"}</span><h3>${state.view === "impact" ? "Affected paths and high-impact edits" : state.view === "changes" ? "Version changes" : "Rule issues"}</h3></div><div class="filter-row">${renderFilters()}</div>${results}</div>`;
   bindFilters();
   panel.querySelectorAll<HTMLButtonElement>("[data-feature-index]").forEach((button) => button.addEventListener("click", () => focusFeature(features[Number(button.dataset.featureIndex)])));
 }
 
 function renderFilters(): string {
   if (state.view === "changes") {
-    return `<label>变化类型<select id="change-type-filter" class="select-control compact"><option value="">全部变化</option><option value="added">新增</option><option value="removed">删除</option><option value="geometry_changed">几何变化</option><option value="attribute_changed">属性变化</option><option value="geometry_and_attribute_changed">几何与属性</option><option value="split">拆分</option><option value="merge">合并</option></select></label>`;
+    return `<label>Change type<select id="change-type-filter" class="select-control compact"><option value="">All changes</option><option value="added">Added</option><option value="removed">Removed</option><option value="geometry_changed">Geometry changed</option><option value="attribute_changed">Attribute changed</option><option value="geometry_and_attribute_changed">Geometry and attributes</option><option value="split">Split</option><option value="merge">Merge</option></select></label>`;
   }
   if (state.view === "impact") {
-    return `<label>严重度<select id="issue-severity-filter" class="select-control compact"><option value="">全部严重度</option><option value="error">错误</option><option value="warning">警告</option></select></label>`;
+    return `<label>Severity<select id="issue-severity-filter" class="select-control compact"><option value="">All severities</option><option value="error">Error</option><option value="warning">Warning</option></select></label>`;
   }
-  return `<label>阶段<select id="issue-stage-filter" class="select-control compact"><option value="">全部阶段</option><option value="validation">静态规则</option><option value="graph">网络影响</option></select></label><label>严重度<select id="issue-severity-filter" class="select-control compact"><option value="">全部严重度</option><option value="error">错误</option><option value="warning">警告</option></select></label>`;
+  return `<label>Stage<select id="issue-stage-filter" class="select-control compact"><option value="">All stages</option><option value="validation">Validation</option><option value="graph">Graph impact</option></select></label><label>Severity<select id="issue-severity-filter" class="select-control compact"><option value="">All severities</option><option value="error">Error</option><option value="warning">Warning</option></select></label>`;
 }
 
 function renderEvidenceRow(feature: EvidenceFeature, index: number): string {
   const props = feature.properties;
-  const primary = state.view === "changes" ? String(props.change_type ?? "变化") : String(props.rule_id ?? "问题");
+  const primary = state.view === "changes" ? String(props.change_type ?? "Change") : String(props.rule_id ?? "Issue");
   const secondary = state.view === "changes" ? String((props.candidate_source_ids as string[] | undefined)?.join(", ") ?? "") : String(props.message ?? "");
   const severity = String(props.severity ?? props.match_level ?? "");
   return `<button class="evidence-row" data-feature-index="${index}"><span class="row-index">${String(index + 1).padStart(2, "0")}</span><span class="row-main"><strong>${escapeHtml(primary)}</strong><small>${escapeHtml(secondary)}</small></span><span class="row-tag">${escapeHtml(severity)}</span><span class="row-arrow">›</span></button>`;
@@ -313,7 +313,7 @@ function updateView(): void {
 
 async function loadRuns(): Promise<void> {
   state.loading = true;
-  showPageStatus("正在读取运行目录…", "loading");
+  showPageStatus("Loading runs…", "loading");
   try {
     state.runs = await listRuns(state.statusFilter || undefined);
     renderRunList();
@@ -326,12 +326,12 @@ async function loadRuns(): Promise<void> {
       renderDetailPanel();
       updateUrlState();
     }
-    document.querySelector("#api-status")!.textContent = "API 已连接";
+    document.querySelector("#api-status")!.textContent = "API connected";
     showPageStatus("", "info");
   } catch (error) {
-    state.error = error instanceof Error ? error.message : "无法连接 API";
+    state.error = error instanceof Error ? error.message : "Unable to connect to API";
     showPageStatus(state.error, "error");
-    document.querySelector("#api-status")!.textContent = "API 不可用";
+    document.querySelector("#api-status")!.textContent = "API unavailable";
   } finally {
     state.loading = false;
   }
@@ -340,7 +340,7 @@ async function loadRuns(): Promise<void> {
 async function selectRun(id: string): Promise<void> {
   if (!id) return;
   state.loading = true;
-  showPageStatus("正在载入运行证据…", "loading");
+  showPageStatus("Loading run evidence…", "loading");
   try {
     state.selectedRun = await getRun(id);
     state.changesUnavailable = false;
@@ -354,7 +354,7 @@ async function selectRun(id: string): Promise<void> {
     updateView();
     showPageStatus("", "info");
   } catch (error) {
-    showPageStatus(error instanceof Error ? error.message : "无法载入运行", "error");
+    showPageStatus(error instanceof Error ? error.message : "Unable to load run", "error");
   } finally {
     state.loading = false;
   }
@@ -385,12 +385,12 @@ async function loadEvidence(): Promise<void> {
 }
 
 async function reloadEvidence(): Promise<void> {
-  showPageStatus("正在更新证据…", "loading");
+  showPageStatus("Refreshing evidence…", "loading");
   try {
     await loadEvidence();
     showPageStatus("", "info");
   } catch (error) {
-    showPageStatus(error instanceof Error ? error.message : "无法更新证据", "error");
+    showPageStatus(error instanceof Error ? error.message : "Unable to refresh evidence", "error");
   }
 }
 
@@ -480,7 +480,7 @@ function focusFeature(feature: EvidenceFeature): void {
   if (!inspector) return;
   const props = feature.properties;
   const entries = Object.entries(props).filter(([key]) => !["actual", "expected", "evidence", "changed_fields"].includes(key));
-  inspector.innerHTML = `<div class="inspector-heading"><span class="eyebrow">SELECTED EVIDENCE</span><button id="close-inspector" class="close-button" type="button">×</button><h3>${escapeHtml(props.rule_id ?? props.change_type ?? "证据")}</h3><span class="inspector-id">${escapeHtml(props.issue_id ?? props.change_id ?? feature.id)}</span></div><div class="inspector-properties">${entries.map(([key, value]) => `<div><span>${escapeHtml(key)}</span><strong>${escapeHtml(Array.isArray(value) ? value.join(", ") : value)}</strong></div>`).join("")}</div><div class="inspector-block"><span class="eyebrow">DETAIL</span><pre>${escapeHtml(JSON.stringify({ actual: props.actual, expected: props.expected, evidence: props.evidence, changed_fields: props.changed_fields }, null, 2))}</pre></div>`;
+  inspector.innerHTML = `<div class="inspector-heading"><span class="eyebrow">SELECTED EVIDENCE</span><button id="close-inspector" class="close-button" type="button">×</button><h3>${escapeHtml(props.rule_id ?? props.change_type ?? "Evidence")}</h3><span class="inspector-id">${escapeHtml(props.issue_id ?? props.change_id ?? feature.id)}</span></div><div class="inspector-properties">${entries.map(([key, value]) => `<div><span>${escapeHtml(key)}</span><strong>${escapeHtml(Array.isArray(value) ? value.join(", ") : value)}</strong></div>`).join("")}</div><div class="inspector-block"><span class="eyebrow">DETAIL</span><pre>${escapeHtml(JSON.stringify({ actual: props.actual, expected: props.expected, evidence: props.evidence, changed_fields: props.changed_fields }, null, 2))}</pre></div>`;
   document.querySelector<HTMLButtonElement>("#close-inspector")?.addEventListener("click", () => {
     clearInspector();
   });

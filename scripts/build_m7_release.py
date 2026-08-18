@@ -1,4 +1,4 @@
-"""Build and verify the checked-in M7 demo and benchmark evidence."""
+"""Build and verify the checked-in M7 fixture and benchmark evidence."""
 
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from roadguard import __version__
 from roadguard.canonical import canonical_sha256
 from roadguard.config import load_config
 from roadguard.diff import DiffSettings
@@ -25,9 +24,8 @@ from roadguard.validation import ValidationSettings
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT_DIR = ROOT / "reports" / "m7"
+M7_PROJECT_VERSION = "0.1.0"
 FIXTURE_DIR = ROOT / "tests" / "fixtures" / "golden"
-VIDEO_PATH = ROOT / "docs" / "assets" / "roadguard-mvp-demo.mp4"
-SUBTITLE_PATH = ROOT / "docs" / "assets" / "roadguard-mvp-demo.srt"
 FIXTURES = (
     "baseline.geojson",
     "candidate-normal.geojson",
@@ -39,7 +37,7 @@ DEMO_RUNS = (
     {
         "name": "pass",
         "candidate": "tests/fixtures/golden/candidate-normal.geojson",
-        "run_id": "187c78bf-4f4f-58af-8781-d0124c42f2e4",
+        "run_id": "6f18f5d0-a3c3-59fe-bfa0-08caf9bae459",
         "status": "PASS",
         "candidate_feature_count": 9,
         "change_count": 2,
@@ -48,7 +46,7 @@ DEMO_RUNS = (
     {
         "name": "validation-fault",
         "candidate": "tests/fixtures/golden/candidate-fault.geojson",
-        "run_id": "db08dc68-9bd7-5823-9638-591af7a6ea9e",
+        "run_id": "85d70fc4-c2ac-51ab-86dc-8fa48d446856",
         "status": "FAIL",
         "candidate_feature_count": 8,
         "change_count": 3,
@@ -57,7 +55,7 @@ DEMO_RUNS = (
     {
         "name": "network-fault",
         "candidate": "tests/fixtures/golden/candidate-network-fault.geojson",
-        "run_id": "d948d88c-d7ed-5b8f-9ba2-1c930d272f47",
+        "run_id": "008ab52a-d9a8-558b-ad83-b61982fcce80",
         "status": "FAIL",
         "candidate_feature_count": 7,
         "change_count": 1,
@@ -97,32 +95,13 @@ def _fixture_record(name: str) -> dict[str, Any]:
 
 def _demo_manifest() -> dict[str, Any]:
     return {
-        "schema_version": "roadguard-m7-demo-manifest/v1",
-        "project_version": __version__,
+        "schema_version": "roadguard-m7-demo-manifest/v2",
+        "project_version": M7_PROJECT_VERSION,
         "source_crs": "EPSG:4326",
         "analysis_crs": "EPSG:32631",
         "study_bbox": [-0.01, -0.01, 0.03, 0.03],
         "fixtures": [_fixture_record(name) for name in FIXTURES],
         "runs": list(DEMO_RUNS),
-        "video": {
-            "path": VIDEO_PATH.relative_to(ROOT).as_posix(),
-            "bytes": VIDEO_PATH.stat().st_size,
-            "sha256": _sha256(VIDEO_PATH),
-            "duration_seconds": 181.652,
-            "video_codec": "h264",
-            "width": 1920,
-            "height": 1080,
-            "frames_per_second": 30,
-            "audio_codec": "aac",
-            "audio_sample_rate_hz": 24000,
-            "audio_channels": 1,
-        },
-        "subtitles": {
-            "path": SUBTITLE_PATH.relative_to(ROOT).as_posix(),
-            "bytes": SUBTITLE_PATH.stat().st_size,
-            "sha256": _sha256(SUBTITLE_PATH),
-            "format": "SubRip",
-        },
     }
 
 
@@ -184,7 +163,7 @@ def _stable_benchmark(report: dict[str, Any]) -> dict[str, Any]:
         )
     return {
         "schema_version": "roadguard-m7-golden-benchmark/v1",
-        "project_version": __version__,
+        "project_version": M7_PROJECT_VERSION,
         "evaluation_schema_version": report["schema_version"],
         "engine_version": report["engine_version"],
         "analysis_crs": report["analysis_crs"],
@@ -204,7 +183,7 @@ def _stable_benchmark(report: dict[str, Any]) -> dict[str, Any]:
 def _performance_snapshot(report: dict[str, Any]) -> dict[str, Any]:
     return {
         "schema_version": "roadguard-m7-performance-snapshot/v1",
-        "project_version": __version__,
+        "project_version": M7_PROJECT_VERSION,
         "recorded_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
         "environment": {
             "python": platform.python_version(),
@@ -283,7 +262,7 @@ def _artifact_manifest(out_dir: Path) -> dict[str, Any]:
     )
     return {
         "schema_version": "roadguard-m7-release-artifacts/v1",
-        "project_version": __version__,
+        "project_version": M7_PROJECT_VERSION,
         "artifacts": {
             name: {"bytes": (out_dir / name).stat().st_size, "sha256": _sha256(out_dir / name)}
             for name in names

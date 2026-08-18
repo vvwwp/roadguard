@@ -1,4 +1,4 @@
-project_version: "0.2.0rc1"
+project_version: "0.2.0rc2"
 coordinate_reference_system: "EPSG:4326"
 output_dir: ".roadguard/runs"
 road_filter: >-

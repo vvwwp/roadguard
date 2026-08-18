@@ -1,34 +1,32 @@
-# MVP 复现指南
+# Reproduction guide
 
-## 完整应用
+## Complete application
 
-需要 Docker Engine 24+ 与 Docker Compose v2：
+Requirements: Docker Engine 24+ and Docker Compose v2.
 
 ```bash
 make mvp-smoke
 ```
 
-该命令构建并启动 `db -> migrate -> seed -> api -> web`，等待入口就绪，然后验证 `/health` 与 `/api/runs`。打开 <http://localhost:8080>。
+The command builds and starts `db -> migrate -> seed -> api -> web`, waits for the entry point, and checks `/health` and `/api/runs`. Open <http://localhost:8080>.
 
-如需证明是全新的卷和端口，可使用独立 Compose 项目：
+For a clean stack with isolated ports and volumes:
 
 ```bash
-COMPOSE_PROJECT_NAME=roadguard_m8_clean \
+COMPOSE_PROJECT_NAME=roadguard_rc2_clean \
 ROADGUARD_WEB_PORT=18080 \
 ROADGUARD_DB_PORT=15432 \
 make mvp-smoke
 
-COMPOSE_PROJECT_NAME=roadguard_m8_clean \
+COMPOSE_PROJECT_NAME=roadguard_rc2_clean \
 ROADGUARD_WEB_PORT=18080 \
 ROADGUARD_DB_PORT=15432 \
 docker compose down --volumes
 ```
 
-第二条命令只删除名为 `roadguard_m8_clean` 的隔离栈和卷。默认栈可用 `make mvp-down` 停止，数据库卷会保留。
+The second command removes only the named isolated Compose project and its volumes. The default stack can be stopped with `make mvp-down`; its database volume is retained.
 
-## 开发与 CI 路径
-
-需要 Python 3.11-3.13、uv、Node.js 22、npm 和可用的 PostGIS 16：
+## Development and CI path
 
 ```bash
 uv sync --frozen --all-extras
@@ -36,104 +34,88 @@ npm ci --prefix web
 uv run roadguard --version
 docker compose up -d db
 uv run alembic upgrade head
-make m8-ci
+make m9-ci
 ```
 
-`make m8-ci` 覆盖：
+`make m9-ci` covers Ruff, formatting, strict mypy, all unit/offline/PostGIS tests, M8/M9 golden and evidence verification, frozen OpenAPI, the TypeScript/Vite build, and Compose parsing. GitHub Actions runs the same offline/PostGIS path plus an isolated Chromium desktop/mobile smoke test. Tests do not request ohsome; package, browser, and container installation are the only network-dependent setup steps.
 
-- Ruff lint 与格式检查；
-- mypy 严格类型检查；
-- 全部单元测试、离线集成测试和 PostGIS 集成测试；
-- M8 黄金 fixture、99 条 calibration 复核和三个 holdout 证据校验；
-- 冻结 OpenAPI 漂移检查；
-- TypeScript 检查和 Vite 生产构建；
-- Compose 配置解析。
-
-GitHub Actions 的 `offline-mvp` job 使用 PostGIS service 执行同一目标；`compose-smoke` job 另起完整隔离栈并运行 Chromium 桌面/移动冒烟。测试不会请求 ohsome，只有包、浏览器与容器安装需要网络。
-
-## 固定发布证据
+## Frozen release evidence
 
 ```bash
 make m8-verify
+make m9-verify
 ```
 
-该命令检查：
+The verifiers check calibration and holdout issue identities, first/final gate history, disposition counts, bounded ratios, synthetic benchmark results, graph-sampling sensitivity, all report hashes, and the generated OpenAPI contract. They work from committed fixtures and reports and do not require raw OSM extracts.
 
-1. 原 Heidelberg 99 条问题身份唯一且全部有复核结论；
-2. 三个 holdout 的 134 条问题与首跑/最终 gate 历史完整；
-3. Berlin 四条处置与原始错误计数一致；
-4. 声明有界的 overlap/ratio 字段都位于 `[0,1]`；
-5. 七类合成故障和组合在临时目录中重建并等于 M8 冻结基准；
-6. 所有 M8 报告哈希与 `reports/m8/manifest.json` 一致；
-7. 当前 FastAPI OpenAPI 等于 `docs/openapi.json`。
+`make m8-artifacts` is a maintainer rebuild command that requires private `.roadguard/` acquisition and pipeline outputs. It must not be used to fabricate partial evidence when those inputs are missing. `make m9-artifacts` rebuilds the offline graph-sensitivity matrix.
 
-`make m7-verify` 仍可校验 `v0.1.0` 历史制品哈希；当 M8 engine/settings contract 已生效时，它会明确报告历史基准已 superseded，不把合法的规则升级误报为回归。当前开发和 CI 验收使用 `make m8-verify`。M8 final pipeline 必须记录 `project_version=0.2.0rc1` 且 `git_dirty=false`，否则验证器失败。
+## Local GeoJSON adapter
 
-重新记录接受时的性能快照：
+`prepare-geojson` converts two local `LineString` FeatureCollections into immutable M0 snapshots without changing M1–M9 semantics:
 
 ```bash
-make m8-artifacts
-git diff -- reports/m8 docs/openapi.json
+uv run roadguard prepare-geojson \
+  --baseline data/baseline.geojson \
+  --candidate data/candidate.geojson \
+  --out-dir .roadguard/runs/local-pair \
+  --area heidelberg \
+  --id-property road_id \
+  --road-class-property road_class \
+  --input-crs EPSG:4326
+
+uv run roadguard normalize --run-dir .roadguard/runs/local-pair
+uv run roadguard load --normalized-dir .roadguard/runs/local-pair/normalized
+uv run roadguard run \
+  --normalized-dir .roadguard/runs/local-pair/normalized \
+  --out-dir .roadguard/pipeline/local-pair
 ```
 
-性能受机器影响，不应仅因毫秒级变化更新确定性声明。
+The adapter requires a non-empty LineString FeatureCollection, unique stable IDs, and an explicit CRS. Default mappings are `id`, `version`, `highway`, `name`, `oneway`, and `maxspeed`; each can be overridden. The configured exchange CRS must be `EPSG:4326`, while `--input-crs` controls reprojection. The manifest records input SHA-256 hashes, field mappings, and snapshot hashes. It does not copy raw input files or infer OSM attribution.
 
-## 真实 Heidelberg 全流程
+## Real Heidelberg workflow
 
-真实获取需要访问 ohsome：
+Real acquisition requires ohsome access:
 
 ```bash
 uv run roadguard acquire \
   --config config/m0.yaml \
   --area heidelberg \
   --out-dir .roadguard/runs/heidelberg-2024-2025
-
 uv run roadguard normalize \
   --run-dir .roadguard/runs/heidelberg-2024-2025
-
 uv run roadguard load \
   --normalized-dir .roadguard/runs/heidelberg-2024-2025/normalized
-
-uv run roadguard versions --area heidelberg
-```
-
-从 `versions` 输出取得两个 UUID 后，可以一次执行：
-
-```bash
 uv run roadguard run \
-  --baseline-version-id <baseline-uuid> \
-  --candidate-version-id <candidate-uuid> \
+  --normalized-dir .roadguard/runs/heidelberg-2024-2025/normalized \
   --out-dir .roadguard/pipeline/heidelberg-release
-
 uv run roadguard report \
   --run-id <gate-result-uuid> \
   --out-dir .roadguard/reports/heidelberg-release
 ```
 
-`run` 与以下逐阶段命令产生相同的阶段 UUID 和核心结果；`FAIL` 返回 1，`PASS/WARN` 返回 0。需要单独重跑时依次执行：
+The output directory must be new. Accepted real-run hashes, UUIDs, counts, and performance observations are recorded in the M0–M8 validation records and `reports/m8`; raw inputs remain local.
+
+## M9 reviewer evaluation
+
+Generate an independent-review template from validation and graph issue exports:
 
 ```bash
-uv run roadguard diff \
-  --baseline-version-id <baseline-uuid> \
-  --candidate-version-id <candidate-uuid> \
-  --out-dir .roadguard/m2/heidelberg-release
-
-uv run roadguard validate \
-  --baseline-version-id <baseline-uuid> \
-  --candidate-version-id <candidate-uuid> \
-  --diff-run-id <diff-run-uuid> \
-  --out-dir .roadguard/m3/heidelberg-release
-
-uv run roadguard analyze-graph \
-  --baseline-version-id <baseline-uuid> \
-  --candidate-version-id <candidate-uuid> \
-  --diff-run-id <diff-run-uuid> \
-  --out-dir .roadguard/m4/heidelberg-release
-
-uv run roadguard gate \
-  --validation-run-id <validation-run-uuid> \
-  --graph-run-id <graph-run-uuid> \
-  --out-dir .roadguard/m4/heidelberg-gate-release
+uv run roadguard review-template \
+  --study berlin-2024-2025 \
+  --reviewer-id reviewer-a \
+  --validation-issues .roadguard/m8/holdout-berlin-2024-2025-validation-first/issues.json \
+  --graph-issues .roadguard/m8/holdout-berlin-2024-2025-graph-first/issues.json \
+  --out .roadguard/m9/berlin-review-a.json
 ```
 
-输出目录必须是新目录。已验收真实运行的哈希、UUID、计数和性能分别记录在 `docs/m0-acceptance.md` 至 `docs/m6-api-evidence-map.md`。
+Give the same input to a second reviewer with a different reviewer ID. Fill in `label`, `rationale`, and optional `review_seconds`, then evaluate:
+
+```bash
+uv run roadguard evaluate-reviews \
+  --review .roadguard/m9/berlin-review-a.json \
+  --review .roadguard/m9/berlin-review-b.json \
+  --out-dir .roadguard/m9/berlin-evaluation
+```
+
+The five labels are `confirmed_regression`, `baseline_existing_issue`, `legitimate_edit`, `algorithm_artifact`, and `insufficient_information`. A confirmed-finding share is not full-dataset precision, and recall is not reported without an independent negative sample.

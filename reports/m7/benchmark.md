@@ -35,11 +35,11 @@ The deterministic fields in this report are rebuilt and compared in CI. Timings 
 
 ## Acceptance performance snapshot
 
-Recorded at `2026-08-17T10:35:46+00:00` with Python `3.12.13`.
+Recorded at `2026-08-18T12:42:10+00:00` with Python `3.12.13`.
 
-- Wall clock: 0.886 s
-- Full-pipeline stage total: 0.802 s
-- Python allocation peak: 1615474 bytes
+- Wall clock: 0.944 s
+- Full-pipeline stage total: 0.858 s
+- Python allocation peak: 1507095 bytes
 
 ## Scope
 

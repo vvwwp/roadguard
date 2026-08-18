@@ -17,18 +17,18 @@
       "reason": "offline evaluation did not receive a database URL",
       "status": "not_measured"
     },
-    "python_tracemalloc_peak_bytes": 1615474,
+    "python_tracemalloc_peak_bytes": 1507095,
     "stage_totals_seconds": {
-      "diff": 0.09033951101082494,
-      "full_pipeline": 0.8022008530024323,
-      "gate": 0.0007575019953947049,
-      "graph": 0.5720354549994227,
-      "normalization": 0.0204656019959657,
-      "validation": 0.12051764100033324
+      "diff": 0.09762620400215383,
+      "full_pipeline": 0.8583280079838005,
+      "gate": 0.0008706819971848745,
+      "graph": 0.598688782993122,
+      "normalization": 0.022731553995981812,
+      "validation": 0.14011864699568832
     },
-    "wall_clock_seconds": 0.8860013679986878
+    "wall_clock_seconds": 0.9441867009991256
   },
   "project_version": "0.1.0",
-  "recorded_at": "2026-08-17T10:35:46+00:00",
+  "recorded_at": "2026-08-18T12:42:10+00:00",
   "schema_version": "roadguard-m7-performance-snapshot/v1"
 }

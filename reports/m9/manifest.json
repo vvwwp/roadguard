@@ -1,0 +1,13 @@
+{
+  "artifacts": {
+    "graph-sensitivity.json": {
+      "bytes": 11744,
+      "sha256": "b51321af31929bff81b66c83836efa14240942458055230d9188ef036c49f834"
+    },
+    "graph-sensitivity.md": {
+      "bytes": 698,
+      "sha256": "87f26fc3a5ddd3b1efded282bd524e1047d066f54160e8507d7b810c5d6507e7"
+    }
+  },
+  "schema_version": "roadguard-m9-evidence-artifacts/v1"
+}

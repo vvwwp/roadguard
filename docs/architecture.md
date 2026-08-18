@@ -1,17 +1,18 @@
-# RoadGuard 架构
+# RoadGuard architecture
 
-## 目标与边界
+## Goal and boundary
 
-RoadGuard 把道路版本发布判断拆为可重复的批处理阶段。核心计算不依赖 Web；数据库中的每个结果都保留输入版本、规则配置、哈希和证据关系，评审者可以从最终门禁回到问题、变化和源要素。
+RoadGuard separates a road-version release decision into repeatable batch stages. Core computation does not depend on the Web UI; every database result retains input versions, rule configuration, hashes, and evidence relationships so a reviewer can trace a gate decision back to issues, changes, and source features.
 
 ```mermaid
 flowchart TB
     subgraph Inputs["Inputs"]
         O["ohsome FullHistory"]
+        X["Local GeoJSON pair"]
         F["Frozen offline fixtures"]
     end
     subgraph Batch["Deterministic CLI pipeline"]
-        A["Acquire + materialize"]
+        A["Acquire / adapt + materialize"]
         N["Normalize"]
         L["Load"]
         D["Diff M2"]
@@ -26,35 +27,35 @@ flowchart TB
     WEB["Nginx + MapLibre evidence viewer"]
 
     O --> A
+    X --> A
     F --> A
     A --> N --> L --> P
     P --> D --> P
-    P --> V --> P
-    P --> G --> P
-    V --> Q
-    G --> Q
+    P --> V --> Q
+    P --> G --> Q
     Q --> P
     P --> R
     F --> B
     P --> API --> WEB
 ```
 
-## 组件职责
+## Component responsibilities
 
-| 组件 | 职责 | 不负责 |
+| Component | Responsible for | Not responsible for |
 |---|---|---|
-| `acquisition` / `pipeline` | ohsome 请求、重试、原始响应与快照哈希 | 数据质量判断 |
-| `normalization` | 道路过滤、字段规范化、投影长度、GeoParquet | 静默修复非法输入 |
-| `storage` | SQLAlchemy 模型、Alembic、事务导入与查询 | 业务规则聚合 |
-| `diff` | 稳定 ID、几何覆盖匹配、拆分/合并与变化证据 | 把所有变化当作质量问题 |
-| `validation` | `RG001-RG203` 静态、属性和拓扑规则 | 路径影响 |
-| `graph` | 有向图、固定 OD、可达性、绕行和 `RG301-RG304` | 完整导航产品 |
-| `gate` | 聚合结构化 finding 与逐问题 disposition 为 `PASS/WARN/FAIL` | 重新执行规则或删除原始问题 |
-| `reporting` | 故障评测、CSV/JSON/Markdown 和性能快照 | 声称真实总体 precision/recall |
-| `api` | 只读分页查询和 GeoJSON | 发起长时间计算或修改结果 |
-| `web` | 运行选择、筛选、地图定位和证据详情 | 承担权威计算 |
+| `acquisition` / `pipeline` | ohsome requests, retries, raw-response and snapshot hashes; receiving `prepare-geojson` snapshots | quality decisions |
+| `adapters` | mapping stable-ID local LineString GeoJSON pairs into immutable M0 snapshots, including CRS, fields, and input hashes | complex traffic inference or licensing decisions |
+| `normalization` | road filtering, field normalization, projected lengths, and GeoParquet | silently repairing invalid input |
+| `storage` | SQLAlchemy models, Alembic, transactional import, and queries | business-rule aggregation |
+| `diff` | stable IDs, geometry-overlap matching, split/merge candidates, and change evidence | treating every change as a defect |
+| `validation` | `RG001`–`RG203` static, attribute, and topology rules | path impact |
+| `graph` | directed graph, fixed OD samples, reachability, detours, and `RG301`–`RG304` | a complete navigation product |
+| `gate` | aggregating findings and dispositions into `PASS`/`WARN`/`FAIL` | rerunning rules or deleting raw issues |
+| `reporting` | fault evaluation, CSV/JSON/Markdown reports, and performance snapshots | claiming overall real-world precision/recall |
+| `api` | read-only pagination and GeoJSON | starting long-running computation or mutating results |
+| `web` | run selection, filtering, map focus, and evidence details | authoritative computation |
 
-## 数据与证据关系
+## Data and evidence relationships
 
 ```mermaid
 erDiagram
@@ -71,22 +72,22 @@ erDiagram
     GRAPH_RUN ||--o{ GATE_RESULT : aggregates
 ```
 
-公开 `run_id` 使用 `gate_result.id`。API 只有在 validation 与 graph 关联到同一 `diff_run` 且版本对一致时才提供变化证据；否则返回 409，避免把无关差异错误地拼到门禁上。
+Public `run_id` values use `gate_result.id`. The API exposes change evidence only when validation and graph runs point to the same `diff_run` and version pair; otherwise it returns `409` rather than joining unrelated evidence.
 
-## 运行拓扑
+## Runtime topology
 
-Compose 依赖链为 `db -> migrate -> seed -> api -> web`：
+Compose dependencies are `db -> migrate -> seed -> api -> web`:
 
-- `migrate` 与 `seed` 是成功后退出的一次性容器；seed 可重复执行且不会增加运行。
-- `api` 在数据库迁移、seed 完成后启动，并通过 `/health` 验证数据库与 Alembic revision。
-- `web` 用 Nginx 托管静态前端，并反向代理 `/api`、`/health`、`/docs` 和 `/openapi.json`。
-- OSM 栅格是可选外部资源；核心证据来自 PostGIS，不依赖底图成功加载。
+- `migrate` and `seed` are one-shot containers; seed is idempotent.
+- `api` starts after migration and seed and checks both database connectivity and the Alembic revision through `/health`.
+- `web` serves the static frontend and reverse-proxies `/api`, `/health`, `/docs`, and `/openapi.json`.
+- OSM raster tiles are optional; core evidence comes from PostGIS.
 
-## 关键不变量
+## Key invariants
 
-- 原始输入和阶段输出不原地覆盖；已有输出目录通常被视为可重复性错误。
-- 版本、运行、问题和样本 ID 由输入身份与配置确定性生成。
-- 每个阶段 manifest 记录项目版本、Git commit、dirty 状态和源码内容派生的 build identity；build identity 不改变阶段 UUID。
-- 距离、覆盖和图计算使用研究区分析 CRS，交换与地图证据使用 WGS84。
-- PostGIS 是已加载版本与 M2-M6 结果的唯一权威来源。
-- API 与 Web 只读，计算由 CLI 显式触发。
+- Raw inputs and stage outputs are not overwritten in place; an existing output directory is normally a reproducibility error.
+- Version, run, issue, and sample IDs are deterministic functions of input identity and configuration.
+- Stage manifests record project version, Git commit, dirty state, and source-derived build identity.
+- Distance, coverage, and graph calculations use the study-area analysis CRS; exchange and map evidence use WGS84.
+- PostGIS is the authoritative store for loaded versions and M2–M6 results.
+- API and Web are read-only; computation is explicitly triggered by the CLI.

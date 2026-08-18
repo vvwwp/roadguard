@@ -176,7 +176,7 @@ class FaultEvaluationConfig(BaseModel):
 class M0Config(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    project_version: str = "0.2.0rc1"
+    project_version: str = "0.2.0rc2"
     coordinate_reference_system: str = "EPSG:4326"
     output_dir: str = ".roadguard/runs"
     road_filter: str = Field(min_length=1)

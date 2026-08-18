@@ -2,19 +2,19 @@
   "artifacts": {
     "benchmark.md": {
       "bytes": 1744,
-      "sha256": "6c2d8ba91c164c22765b967d650f3b639fa7326dc51af949eab7056be044f6e3"
+      "sha256": "fcb6d72d602c8ac9f634b3d3efdf9e3ed7c72738c58e457f5f436c3babdc7e34"
     },
     "demo-manifest.json": {
-      "bytes": 3038,
-      "sha256": "c6cb2aba93ad4438026cb30cef5af8a7bb84881a5fb07ff832535bec1ae89748"
+      "bytes": 2457,
+      "sha256": "1d35c5c0a28b274eb3c83aa175c82f0c8879bfd886cdcb205cf168082ec9b4eb"
     },
     "golden-benchmark.json": {
       "bytes": 9258,
-      "sha256": "6d79b3ad36626b48f120851e1e8cad8b70e73eb2a320665b7d23927c2c0ab756"
+      "sha256": "011883b397873aded2ed916f067fe04126033a5c71efd187d3cad25b7aa05c56"
     },
     "performance.json": {
-      "bytes": 1033,
-      "sha256": "5b05c667f5017a61bbc0b39c578a5637ca979bd617fd00fea30ca5b32c5056bc"
+      "bytes": 1034,
+      "sha256": "94a70d91358c6b4eb605521d27b76da9deb7bd2f1ba65c5da41d4e03e8313493"
     }
   },
   "project_version": "0.1.0",

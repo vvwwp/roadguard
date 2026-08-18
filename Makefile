@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := test
 
-.PHONY: install lint format-check test compose-config m0-live db-migrate m1-integration m1-real m2-integration m2-real m3-integration m4-integration m5-integration m6-integration mvp-up mvp-smoke mvp-down mvp-logs m6-up m6-smoke m6-down m6-logs m7-artifacts m7-verify m7-ci m8-artifacts m8-verify m8-ci browser-install browser-smoke
+.PHONY: install lint format-check test compose-config m0-live db-migrate m1-integration m1-real m2-integration m2-real m3-integration m4-integration m5-integration m6-integration mvp-up mvp-smoke mvp-down mvp-logs m6-up m6-smoke m6-down m6-logs m7-artifacts m7-verify m7-ci m8-artifacts m8-verify m8-ci m9-artifacts m9-verify m9-ci browser-install browser-smoke
 
 install:
 	uv sync --all-extras
@@ -119,6 +119,16 @@ m8-ci:
 	npm ci --prefix web
 	npm run build --prefix web
 	docker compose config -q
+
+m9-artifacts:
+	uv run python scripts/build_m9_evidence.py build
+
+m9-verify:
+	uv run python scripts/build_m8_evidence.py verify
+	uv run python scripts/build_m9_evidence.py verify
+	uv run python scripts/export_openapi.py --check
+
+m9-ci: m8-ci m9-verify
 
 browser-install:
 	npm exec --prefix web -- playwright install --with-deps chromium

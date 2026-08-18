@@ -35,7 +35,7 @@ STUDIES = {
         "acquisition": LOCAL_ROOT / "runs" / "m8-seattle-2024-2025-first",
         "prefix": "holdout-seattle-2024-2025",
         "first_pipeline": True,
-        "final_suffix": "",
+        "final_suffix": "-rc2",
         "first_gate": "51edacd6-224c-55d1-9735-2f197b3bc413",
         "final_gate": "51edacd6-224c-55d1-9735-2f197b3bc413",
         "expected_statuses": ("WARN", "WARN"),
@@ -185,7 +185,7 @@ def _stage_evidence(prefix: str, stage: str, *, first_pipeline: bool = False) ->
     }
 
 
-def _final_pipeline_evidence(prefix: str, *, suffix: str = "-rc1") -> dict[str, Any]:
+def _final_pipeline_evidence(prefix: str, *, suffix: str = "-rc2") -> dict[str, Any]:
     directory = LOCAL_ROOT / "m8" / f"{prefix}-pipeline-final{suffix}"
     report_dir = LOCAL_ROOT / "m8" / f"{prefix}-report-final{suffix}"
     manifest = _load(directory / "manifest.json")
@@ -223,7 +223,7 @@ def _study_evidence(study: str, values: dict[str, Any]) -> dict[str, Any]:
         / "report.json"
     )
     final_pipeline = _final_pipeline_evidence(
-        prefix, suffix=str(values.get("final_suffix", "-rc1"))
+        prefix, suffix=str(values.get("final_suffix", "-rc2"))
     )
     first_pipeline_evidence: dict[str, Any] = {}
     if values.get("first_pipeline"):
@@ -320,6 +320,7 @@ def _real_world_evidence() -> dict[str, Any]:
 def _benchmark() -> dict[str, Any]:
     result = _stable_benchmark(_run_benchmark())
     result["schema_version"] = "roadguard-m8-golden-benchmark/v1"
+    result["project_version"] = "0.2.0rc2"
     return result
 
 
@@ -362,6 +363,21 @@ def _artifact_manifest() -> dict[str, Any]:
 
 
 def build() -> None:
+    required_paths = [
+        LOCAL_ROOT / "m8" / "holdout-heidelberg-2023-2024-validation-first" / "issues.json",
+        LOCAL_ROOT / "m8" / "holdout-berlin-2024-2025-validation-first" / "issues.json",
+        LOCAL_ROOT
+        / "m8"
+        / "holdout-seattle-2024-2025-pipeline-first"
+        / "validation"
+        / "issues.json",
+    ]
+    missing = [str(path) for path in required_paths if not path.exists()]
+    if missing:
+        raise SystemExit(
+            "M8 artifact build requires maintainer-local .roadguard stage outputs; "
+            "missing: " + ", ".join(missing)
+        )
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     _write_json(OUT_DIR / "holdout-review.json", _holdout_review())
     _write_json(OUT_DIR / "real-world-validation.json", _real_world_evidence())
@@ -418,7 +434,7 @@ def verify() -> None:
         raise SystemExit("calibration final pipeline has no build identity")
     if calibration["final_pipeline"]["build"].get("git_dirty") is not False:
         raise SystemExit("calibration final pipeline must be built from a clean tree")
-    if calibration["final_pipeline"]["build"].get("project_version") != "0.2.0rc1":
+    if calibration["final_pipeline"]["build"].get("project_version") != "0.2.0rc2":
         raise SystemExit("calibration final pipeline has the wrong release version")
     for study, values in STUDIES.items():
         item = evidence["holdouts"][study]
@@ -439,7 +455,7 @@ def verify() -> None:
             raise SystemExit(f"final pipeline has no build identity for {study}")
         if pipeline["build"].get("git_dirty") is not False:
             raise SystemExit(f"final pipeline must be clean for {study}")
-        if pipeline["build"].get("project_version") != "0.2.0rc1":
+        if pipeline["build"].get("project_version") != "0.2.0rc2":
             raise SystemExit(f"final pipeline has the wrong release version for {study}")
         if set(pipeline["stage_manifests"]) != {"diff", "validation", "graph", "gate"}:
             raise SystemExit(f"final pipeline is missing a stage manifest for {study}")

@@ -90,7 +90,7 @@
     "berlin-2024-2025": {
       "config": {
         "path": "config/m8-berlin-2024-2025.yaml",
-        "sha256": "8f3a997f8352f9e77ab542c585af82619cfb691bec57d433c025841d297981e1"
+        "sha256": "6402229f87d915f76f5932401c282b4b633c11bc284ef89343acf6a872dab499"
       },
       "final_gate": {
         "id": "805b9317-e001-5612-9877-f1811677402d",
@@ -995,7 +995,7 @@
     "heidelberg-2023-2024": {
       "config": {
         "path": "config/m8-heidelberg-2023-2024.yaml",
-        "sha256": "a38b6d9bbf164f17e951826d705b509038f8cf343e618a4d52c1ea48356a50ff"
+        "sha256": "193962179290e9f5b436d3332517979b753aed7bcdc5419c40538127bd6485f3"
       },
       "final_gate": {
         "id": "7ec92b1f-2df2-534b-a229-463ef99bd4c7",
@@ -1731,7 +1731,7 @@
     "seattle-2024-2025": {
       "config": {
         "path": "config/m8-seattle-2024-2025.yaml",
-        "sha256": "d11edbaa919d18907c13401e21c77c88a5a5365f31d1e1c618f9759626b0c323"
+        "sha256": "55a024bee0186f799dcc1d7cb86624a17eef44f8e5e2bb86cadc7a2f5a5ae74d"
       },
       "final_gate": {
         "id": "51edacd6-224c-55d1-9735-2f197b3bc413",

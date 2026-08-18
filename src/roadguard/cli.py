@@ -10,6 +10,7 @@ from uuid import UUID
 import typer
 
 from roadguard import __version__
+from roadguard.adapters import prepare_geojson_pair
 from roadguard.config import load_config
 from roadguard.diff import DiffSettings, execute_diff
 from roadguard.errors import ContractError, RoadGuardError
@@ -19,7 +20,12 @@ from roadguard.graph import GraphSettings, execute_graph_analysis
 from roadguard.normalization import normalize_run
 from roadguard.orchestration import run_pipeline
 from roadguard.pipeline import acquire, probe_data
-from roadguard.reporting import benchmark_faults, export_run_report
+from roadguard.reporting import (
+    benchmark_faults,
+    build_review_template,
+    evaluate_review_documents,
+    export_run_report,
+)
 from roadguard.storage import get_feature, list_versions, load_normalized, query_features
 from roadguard.validation import ValidationSettings, execute_validation
 
@@ -102,6 +108,105 @@ def normalize_command(
         f"wrote {out_dir or run_dir / 'normalized'} "
         f"({versions['baseline']['feature_count']} baseline, "
         f"{versions['candidate']['feature_count']} candidate features)"
+    )
+
+
+@app.command("prepare-geojson")
+def prepare_geojson_command(
+    baseline: Annotated[
+        Path, typer.Option("--baseline", help="Baseline GeoJSON FeatureCollection.")
+    ],
+    candidate: Annotated[
+        Path, typer.Option("--candidate", help="Candidate GeoJSON FeatureCollection.")
+    ],
+    out_dir: Annotated[
+        Path, typer.Option("--out-dir", help="New immutable local input run directory.")
+    ],
+    area: Annotated[str, typer.Option("--area", help="Configured study-area id.")],
+    config: Annotated[Path, typer.Option("--config", help="Path to YAML configuration.")] = Path(
+        "config/m0.yaml"
+    ),
+    baseline_at: Annotated[
+        str | None,
+        typer.Option("--baseline-at", help="ISO-8601 baseline timestamp; defaults to config."),
+    ] = None,
+    candidate_at: Annotated[
+        str | None,
+        typer.Option("--candidate-at", help="ISO-8601 candidate timestamp; defaults to config."),
+    ] = None,
+    input_crs: Annotated[
+        str, typer.Option("--input-crs", help="CRS of both input files; defaults to EPSG:4326.")
+    ] = "EPSG:4326",
+    id_property: Annotated[
+        str, typer.Option("--id-property", help="Stable ID property; falls back to Feature.id.")
+    ] = "id",
+    version_property: Annotated[
+        str, typer.Option("--version-property", help="Optional integer source-version property.")
+    ] = "version",
+    road_class_property: Annotated[
+        str, typer.Option("--road-class-property", help="Road-class property mapped to highway.")
+    ] = "highway",
+    name_property: Annotated[
+        str, typer.Option("--name-property", help="Name property mapped to name.")
+    ] = "name",
+    oneway_property: Annotated[
+        str, typer.Option("--oneway-property", help="Oneway property mapped to oneway.")
+    ] = "oneway",
+    maxspeed_property: Annotated[
+        str, typer.Option("--maxspeed-property", help="Speed property mapped to maxspeed.")
+    ] = "maxspeed",
+    input_license: Annotated[
+        str,
+        typer.Option(
+            "--input-license",
+            help="License recorded for local inputs; defaults to user-provided.",
+        ),
+    ] = "user-provided",
+    input_attribution: Annotated[
+        str,
+        typer.Option(
+            "--input-attribution",
+            help="Attribution recorded for local inputs.",
+        ),
+    ] = "See the source data license before redistribution.",
+    input_attribution_url: Annotated[
+        str,
+        typer.Option("--input-attribution-url", help="Attribution URL for local inputs."),
+    ] = "",
+    input_provider: Annotated[
+        str,
+        typer.Option("--input-provider", help="Provider recorded for local inputs."),
+    ] = "User-provided local GeoJSON",
+) -> None:
+    """Adapt a local GeoJSON pair into an immutable M0 input run."""
+    try:
+        manifest = prepare_geojson_pair(
+            baseline,
+            candidate,
+            out_dir,
+            config=load_config(config),
+            area_id=area,
+            baseline_at=baseline_at,
+            candidate_at=candidate_at,
+            input_crs=input_crs,
+            id_property=id_property,
+            version_property=version_property,
+            road_class_property=road_class_property,
+            name_property=name_property,
+            oneway_property=oneway_property,
+            maxspeed_property=maxspeed_property,
+            input_license=input_license,
+            input_attribution=input_attribution,
+            input_attribution_url=input_attribution_url,
+            input_provider=input_provider,
+        )
+    except RoadGuardError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=exc.exit_code) from exc
+    typer.echo(
+        f"wrote {out_dir} ("
+        f"{manifest['snapshots']['baseline']['feature_count']} baseline, "
+        f"{manifest['snapshots']['candidate']['feature_count']} candidate features)"
     )
 
 
@@ -400,6 +505,68 @@ def report_command(
             out_dir,
             database_url=database_url,
         )
+    except RoadGuardError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=exc.exit_code) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+
+
+@app.command("review-template")
+def review_template_command(
+    study: Annotated[str, typer.Option("--study", help="Stable study identifier.")],
+    reviewer_id: Annotated[
+        str,
+        typer.Option(
+            "--reviewer-id",
+            help="Pseudonymous reviewer identifier; use a different id per independent review.",
+        ),
+    ],
+    out: Annotated[Path, typer.Option("--out", help="New review-label JSON file.")],
+    validation_issues: Annotated[
+        Path | None,
+        typer.Option("--validation-issues", help="Exported validation issues.json."),
+    ] = None,
+    graph_issues: Annotated[
+        Path | None,
+        typer.Option("--graph-issues", help="Exported graph issues.json."),
+    ] = None,
+) -> None:
+    """Create a strict M9 independent-review template from stage issue exports."""
+    issue_files = {}
+    if validation_issues is not None:
+        issue_files["validation"] = validation_issues
+    if graph_issues is not None:
+        issue_files["graph"] = graph_issues
+    try:
+        result = build_review_template(
+            out,
+            study=study,
+            reviewer_id=reviewer_id,
+            issue_files=issue_files,  # type: ignore[arg-type]
+        )
+    except RoadGuardError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=exc.exit_code) from exc
+    typer.echo(f"wrote {out} ({len(result['labels'])} labels to complete)")
+
+
+@app.command("evaluate-reviews")
+def evaluate_reviews_command(
+    reviews: Annotated[
+        list[Path],
+        typer.Option(
+            "--review",
+            help="Completed independent-review JSON; repeat for each reviewer.",
+        ),
+    ],
+    out_dir: Annotated[
+        Path,
+        typer.Option("--out-dir", help="New M9 review-evaluation directory."),
+    ],
+) -> None:
+    """Evaluate independent issue labels without claiming unavailable recall."""
+    try:
+        result = evaluate_review_documents(reviews, out_dir)
     except RoadGuardError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(code=exc.exit_code) from exc

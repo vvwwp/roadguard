@@ -31,7 +31,7 @@ run_checked run-code "async (page) => {
 await page.waitForSelector('.run-item');
 const runCount = await page.locator('.run-item').count();
 if (runCount < 3) throw new Error('expected at least three seeded runs');
-const validationFault = page.locator('.run-item').filter({ hasText: '8 条证据' }).first();
+const validationFault = page.locator('.run-item').filter({ hasText: '8 evidence items' }).first();
 const failRun = (await validationFault.count() === 1)
   ? validationFault
   : page.locator('.run-item').filter({ hasText: 'FAIL' }).first();
@@ -53,7 +53,7 @@ for (let attempt = 0; attempt < 5; attempt += 1) {
   }
 }
 if (!evidenceOpened) throw new Error('evidence row could not be clicked');
-if ((await page.locator('#inspector').innerText()).includes('选择地图上的证据线条')) {
+if ((await page.locator('#inspector').innerText()).includes('Select an evidence line on the map')) {
   throw new Error('evidence detail did not open');
 }
 const currentUrl = page.url();

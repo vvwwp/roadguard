@@ -48,7 +48,30 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: uv sync --frozen --all-extras
       - run: uv run alembic upgrade head
-      - run: make m8-ci
+      - run: make m9-ci
+      - name: Verify the local GeoJSON adapter path
+        run: |
+          uv run roadguard prepare-geojson \
+            --baseline tests/fixtures/golden/baseline.geojson \
+            --candidate tests/fixtures/golden/candidate-normal.geojson \
+            --out-dir /tmp/roadguard-ci-pair \
+            --config config/ci-golden.yaml \
+            --area m6-golden \
+            --id-property @osmId \
+            --road-class-property highway \
+            --input-license MIT \
+            --input-attribution "RoadGuard synthetic fixture" \
+            --input-attribution-url https://opensource.org/license/mit/ \
+            --input-provider "RoadGuard contributors"
+          uv run roadguard normalize \
+            --run-dir /tmp/roadguard-ci-pair \
+            --config config/ci-golden.yaml
+          uv run roadguard load \
+            --normalized-dir /tmp/roadguard-ci-pair/normalized
+          uv run roadguard run \
+            --normalized-dir /tmp/roadguard-ci-pair/normalized \
+            --config config/ci-golden.yaml \
+            --out-dir /tmp/roadguard-ci-pipeline
 
   compose-smoke:
     runs-on: ubuntu-24.04

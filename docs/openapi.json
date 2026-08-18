@@ -149,7 +149,7 @@
   "info": {
     "description": "Read-only quality-gate results and GeoJSON evidence.",
     "title": "RoadGuard API",
-    "version": "0.2.0rc1"
+    "version": "0.2.0rc2"
   },
   "openapi": "3.1.0",
   "paths": {

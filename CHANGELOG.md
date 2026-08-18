@@ -4,7 +4,28 @@ All notable changes to RoadGuard are documented here.
 
 ## [Unreleased]
 
-后续变更尚未归入版本。
+- Continue the reproducibility, adapter, review, and evidence work introduced by M9.
+- Keep the public scope limited to an auditable reference implementation rather than a production service.
+
+## [0.2.0rc2] - 2026-08-18
+
+### Added
+
+- English public documentation and an English evidence-review interface.
+- A narrow local GeoJSON adapter with field mapping, CRS handling, input hashes, and licensing metadata.
+- A reusable GitHub Actions gate example and M9 review/sensitivity evidence.
+
+### Changed
+
+- M7 demo manifests now contain only repository fixtures and deterministic run metadata; media files are no longer distributed.
+- Demo documentation now uses the run IDs emitted by the seeded fixture manifest.
+- Release metadata and M8/M9 evidence use project version `0.2.0rc2`.
+
+### Validation scope
+
+- The M8 synthetic benchmark detects 9/9 declared fault occurrences; this is regression evidence, not real-world precision/recall.
+- The original Heidelberg findings and three independent holdouts retain stable issue identities and review decisions.
+- Raw OSM extracts, local runs, and database volumes remain excluded from the repository.
 
 ## [0.2.0rc1] - 2026-08-17
 
@@ -34,7 +55,7 @@ All notable changes to RoadGuard are documented here.
 
 - Reproducible acquisition, normalization, PostGIS storage, diff, validation, graph impact, quality gate, and fault-evaluation pipeline.
 - Read-only FastAPI and MapLibre evidence viewer with deterministic demo runs.
-- Offline/PostGIS CI, frozen OpenAPI, release artifact verifier, benchmark report, documentation, and demo video.
+- Offline/PostGIS CI, frozen OpenAPI, release artifact verifier, benchmark report, and documentation.
 
 ### Fixed
 

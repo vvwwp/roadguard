@@ -1,0 +1,70 @@
+name: RoadGuard quality gate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: roadguard
+          POSTGRES_USER: roadguard
+          POSTGRES_PASSWORD: roadguard
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U roadguard -d roadguard"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      ROADGUARD_DATABASE_URL: postgresql+psycopg://roadguard:roadguard@localhost:5432/roadguard
+      TMPDIR: /tmp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --all-extras
+      - run: uv run alembic upgrade head
+      - name: Prepare and load the input pair
+        run: |
+          uv run roadguard prepare-geojson \
+            --baseline tests/fixtures/golden/baseline.geojson \
+            --candidate tests/fixtures/golden/candidate-normal.geojson \
+            --out-dir .roadguard/runs/ci-pair \
+            --config config/ci-golden.yaml \
+            --area m6-golden \
+            --id-property @osmId \
+            --road-class-property highway \
+            --input-license MIT \
+            --input-attribution "RoadGuard synthetic fixture" \
+            --input-attribution-url https://opensource.org/license/mit/ \
+            --input-provider "RoadGuard contributors"
+          uv run roadguard normalize \
+            --run-dir .roadguard/runs/ci-pair \
+            --config config/ci-golden.yaml
+          uv run roadguard load \
+            --normalized-dir .roadguard/runs/ci-pair/normalized
+      - name: Run RoadGuard gate
+        run: |
+          uv run roadguard run \
+            --normalized-dir .roadguard/runs/ci-pair/normalized \
+            --config config/ci-golden.yaml \
+            --out-dir .roadguard/pipeline/ci-pair
+      - name: Upload gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roadguard-gate-evidence
+          path: .roadguard/pipeline/ci-pair
+          if-no-files-found: error

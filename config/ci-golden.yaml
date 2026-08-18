@@ -1,0 +1,26 @@
+project_version: "0.2.0rc2"
+coordinate_reference_system: "EPSG:4326"
+output_dir: ".roadguard/runs"
+road_filter: "fixture:LineString"
+
+# The local CI example never calls ohsome; these values keep the M0 contract explicit.
+source:
+  base_url: "https://example.invalid/roadguard-local"
+  history_endpoint: "/not-used"
+
+snapshots:
+  baseline: "2024-01-01T00:00:00Z"
+  candidate: "2025-01-01T00:00:00Z"
+  history_query_end: "2025-01-02T00:00:00Z"
+
+license:
+  data_license: "MIT"
+  attribution_text: "RoadGuard synthetic fixture"
+  attribution_url: "https://opensource.org/license/mit/"
+  provider_text: "RoadGuard contributors"
+
+areas:
+  - id: m6-golden
+    name: "RoadGuard Golden Demo"
+    bbox: [-0.01, -0.01, 0.03, 0.03]
+    analysis_crs: "EPSG:32631"

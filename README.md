@@ -1,51 +1,52 @@
 # RoadGuard
 
-RoadGuard 是一个面向道路网络版本更新的可审计质量门禁。它比较同一区域的基准与候选道路版本，生成要素差异、质量问题、网络影响、`PASS/WARN/FAIL` 发布结论和可定位的地图证据。
+RoadGuard is an auditable quality gate for road-network version updates. It compares a baseline and candidate road version for the same area, then produces feature changes, quality findings, network-impact evidence, a `PASS`/`WARN`/`FAIL` release decision, and map-locatable evidence.
 
-`v0.2.0rc1` 是在 `v0.1.0` MVP 基础上的 M8 严格验证预发布版：修正真实数据暴露的规则边界，并用 Heidelberg 时间、Berlin 空间和 Seattle 空间 holdout 验证。当前定位是可用于小型城市道路更新批处理复核的开源预发布项目，不是可直接公网部署的生产服务。
+`v0.2.0rc2` is the M8/M9 pre-release line after the `v0.1.0` MVP. It incorporates real-data boundary fixes and validation across Heidelberg, Berlin, and Seattle holdouts. The project is an open-source reference implementation for small urban batch review, not a production-ready public service.
 
 ![RoadGuard evidence review interface](docs/assets/roadguard-m8-evidence.png)
 
-## 三分钟启动
+## Quick start
 
-需要 Docker Engine 24+ 与 Docker Compose v2。首次构建需要联网拉取镜像和依赖；应用运行和三组黄金 demo 不访问 ohsome。
+Requirements: Docker Engine 24+ and Docker Compose v2. The first build downloads images and dependencies; the application and the three golden demo runs do not call ohsome.
 
 ```bash
 make mvp-smoke
 ```
 
-打开 <http://localhost:8080>。API 文档位于 <http://localhost:8080/docs>，健康检查位于 <http://localhost:8080/health>。
+Open <http://localhost:8080>. API documentation is available at <http://localhost:8080/docs>; the health endpoint is <http://localhost:8080/health>.
 
-页面默认提供三组确定性运行：
+The seeded page contains three deterministic runs:
 
-| 场景 | 公开 run ID | 结论 | 证据 |
+| Scenario | Public run ID | Gate | Evidence |
 |---|---|---|---:|
-| 正常候选 | `6f18f5d0-a3c3-59fe-bfa0-08caf9bae459` | `PASS` | 2 条变化、0 个问题 |
-| 静态规则故障 | `85d70fc4-c2ac-51ab-86dc-8fa48d446856` | `FAIL` | 3 条变化、8 个问题 |
-| 网络故障 | `008ab52a-d9a8-558b-ad83-b61982fcce80` | `FAIL` | 1 条变化、6 个问题 |
+| Normal candidate | `6f18f5d0-a3c3-59fe-bfa0-08caf9bae459` | `PASS` | 2 changes, 0 issues |
+| Static-rule fault | `85d70fc4-c2ac-51ab-86dc-8fa48d446856` | `FAIL` | 3 changes, 8 issues |
+| Network fault | `008ab52a-d9a8-558b-ad83-b61982fcce80` | `FAIL` | 1 change, 6 issues |
 
-结束演示：
+Stop the demo stack with:
 
 ```bash
 make mvp-down
 ```
 
-端口、数据库账号和 Compose 项目名可通过环境变量覆盖，示例见 [.env.example](.env.example) 和 [复现指南](docs/reproduction.md)。
+Ports, database credentials, and the Compose project name can be overridden through environment variables. See [.env.example](.env.example) and [the reproduction guide](docs/reproduction.md).
 
-## 系统能力
+## Capabilities
 
-- 获取并冻结 ohsome FullHistory，保存请求、许可、文件哈希和规范内容哈希。
-- 将道路版本规范化为 GeoParquet，并事务化、幂等地导入 PostGIS。
-- 识别新增、删除、几何/属性变化以及基于覆盖证据的拆分与合并。
-- 执行 `RG001` 至 `RG203` 静态与拓扑规则，保存结构化问题和 WGS84 证据。
-- 使用固定种子 OD 样本执行 `RG301` 至 `RG304` 网络影响与映射损失分析。
-- 聚合阈值、实际值、触发规则和配置哈希，生成 `PASS/WARN/FAIL` 门禁。
-- 用 issue ID、source ID、版本对、理由和身份哈希记录逐问题处置，不删除原始问题。
-- 通过 `roadguard run` 编排全管线，并用 `roadguard report` 导出 JSON、CSV、Markdown。
-- 注入七类确定性故障并生成按类型、规则、性能和误报复核组织的报告。
-- 通过只读 FastAPI 和 MapLibre 页面复核运行、变化、问题与网络影响。
+- Acquire and freeze ohsome FullHistory data with request metadata, licensing, file hashes, and canonical content hashes.
+- Adapt a local pair of stable-ID GeoJSON files with `roadguard prepare-geojson` while recording field mappings and input hashes.
+- Normalize road versions to GeoParquet and import them into PostGIS transactionally and idempotently.
+- Detect added, removed, geometry, attribute, split, and merge changes with coverage evidence.
+- Run deterministic `RG001`–`RG203` static/topology rules and retain structured WGS84 evidence.
+- Run fixed-seed OD samples for `RG301`–`RG304` network-impact and mapping-loss analysis.
+- Aggregate thresholds, observed values, triggered rules, and configuration hashes into a `PASS`/`WARN`/`FAIL` gate.
+- Record issue-level dispositions with stable issue IDs, source IDs, version pairs, reasons, and identity hashes without deleting raw findings.
+- Orchestrate the full pipeline with `roadguard run` and export JSON, CSV, and Markdown reports with `roadguard report`.
+- Inject seven deterministic fault classes and produce reports by fault type, rule, performance, and manual review.
+- Review runs, changes, issues, and network impact through a read-only FastAPI service and MapLibre evidence viewer.
 
-## 架构
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -63,33 +64,35 @@ flowchart LR
     I --> J["MapLibre evidence viewer"]
 ```
 
-PostGIS 是 M1 至 M6 运行结果的权威存储；CLI 负责长时间计算，API 与 Web 只读。详细边界、数据模型和部署拓扑见 [架构说明](docs/architecture.md)。
+PostGIS is the authoritative store for M1–M6 results. The CLI performs long-running computation; the API and Web UI are read-only. See [the architecture](docs/architecture.md) for data boundaries, schemas, and deployment topology.
 
-## 本地开发与验收
+## Development and verification
 
-需要 Python 3.11-3.13、[uv](https://docs.astral.sh/uv/)、Node.js 22 和 PostGIS 16。
+Requirements: Python 3.11–3.13, [uv](https://docs.astral.sh/uv/), Node.js 22, and PostGIS 16.
 
 ```bash
 uv sync --frozen --all-extras
 docker compose up -d db
 uv run alembic upgrade head
-make m8-ci
+make m9-ci
 ```
 
-`make m8-ci` 执行 Ruff、格式检查、mypy、全部离线/数据库测试、M8 基准与真实证据校验、冻结 OpenAPI 校验、前端构建和 Compose 配置检查。GitHub Actions 另起完整 Compose 栈，用真实 Chromium 覆盖桌面与移动端的运行选择、筛选、详情和 URL 状态恢复。
+`make m9-ci` runs Ruff, formatting checks, mypy, offline and database tests, M8/M9 evidence checks, frozen OpenAPI verification, the frontend build, and Compose validation. GitHub Actions also starts an isolated Compose stack and uses Chromium to cover desktop and mobile run selection, filtering, detail views, and URL state restoration.
 
-只重新生成或验证发布证据：
+The M9 evaluation tools can be run offline. `make m9-verify` recomputes graph-sampling sensitivity across multiple seeds and OD budgets in addition to checking the M8 evidence. `roadguard review-template` and `roadguard evaluate-reviews` support independent finding labels, reviewer agreement, rule-level categories, and review-time measurements. The project does not claim real-world recall without an independent negative sample.
+
+To verify only committed release evidence:
 
 ```bash
-make m8-artifacts
 make m8-verify
+make m9-verify
 ```
 
-固定输入哈希、运行 ID、逐项复核和基准结果位于 [reports/m8](reports/m8)。M7 报告作为 `v0.1.0` 历史发布证据保留；当前 CI 使用 M8 engine contract 重算。
+`make m8-artifacts` and `make m9-artifacts` are maintainer rebuild commands. The M8 rebuild requires local, uncommitted `.roadguard/` real-data artifacts; raw extracts are never committed. Frozen hashes, run IDs, review decisions, and benchmark results live under [reports/m8](reports/m8) and [reports/m9](reports/m9). The M7 report remains as historical `v0.1.0` evidence.
 
-## 真实数据流程
+## Real-data workflow
 
-首个案例为 Heidelberg `8.6034,49.3538,8.7414,49.4438`，冻结时间为 2024-01-01 与 2025-01-01。真实提取不进入 Git；已验收的两版分别含 4,806 与 4,979 条道路要素。
+The primary calibration area is Heidelberg, `8.6034,49.3538,8.7414,49.4438`, with snapshots at 2024-01-01 and 2025-01-01. Raw extracts stay outside Git; the accepted versions contain 4,806 and 4,979 road features.
 
 ```bash
 uv run roadguard acquire \
@@ -104,7 +107,7 @@ uv run roadguard load \
   --normalized-dir .roadguard/runs/heidelberg-2024-2025/normalized
 ```
 
-之后既可使用 `roadguard diff`、`validate`、`analyze-graph` 和 `gate` 显式执行各阶段，也可运行：
+After loading, run the individual `diff`, `validate`, `analyze-graph`, and `gate` stages, or use the orchestration command:
 
 ```bash
 uv run roadguard run \
@@ -116,42 +119,64 @@ uv run roadguard report \
   --out-dir .roadguard/reports/heidelberg-2024-2025
 ```
 
-完整命令、输出目录约束和干净环境复现步骤见 [复现指南](docs/reproduction.md)。
+See [the reproduction guide](docs/reproduction.md) for complete commands, output-directory rules, and clean-environment instructions.
 
-## 真实验证结论
+## Local GeoJSON input
 
-| 数据集 | 规模 | 变化 | 原始问题 | 首跑 | 最终 |
+If you already have baseline and candidate GeoJSON files, `prepare-geojson` converts two `LineString` FeatureCollections into immutable M0 snapshots and reuses the same normalization, load, and quality-gate pipeline:
+
+```bash
+uv run roadguard prepare-geojson \
+  --baseline data/baseline.geojson \
+  --candidate data/candidate.geojson \
+  --out-dir .roadguard/runs/local-pair \
+  --area heidelberg \
+  --id-property road_id \
+  --road-class-property road_class \
+  --input-crs EPSG:4326
+
+uv run roadguard normalize \
+  --run-dir .roadguard/runs/local-pair \
+  --config config/m0.yaml
+uv run roadguard load \
+  --normalized-dir .roadguard/runs/local-pair/normalized
+uv run roadguard run \
+  --normalized-dir .roadguard/runs/local-pair/normalized \
+  --out-dir .roadguard/pipeline/local-pair
+```
+
+The adapter deliberately has a narrow contract: a non-empty `LineString` FeatureCollection, unique stable IDs per version, an explicit input CRS, and explicit field mappings for `road_class`, `name`, `oneway`, and `maxspeed`. It records input hashes and mappings but never copies raw files into the repository. Its default license is `user-provided`; users publishing derived results must provide the correct license, attribution, and provider information. `MultiLineString`, complex traffic restrictions, and automatic field inference are not supported. See [data and licensing](docs/data-and-licensing.md) and [the reproduction guide](docs/reproduction.md).
+
+## Real-world validation
+
+| Dataset | Features | Changes | Raw findings | First gate | Final gate |
 |---|---:|---:|---:|---|---|
-| Heidelberg 2024→2025 calibration | 4,806→4,979 | 1,898 | 99 | `FAIL` | `WARN`，31 个非阻断证据 |
+| Heidelberg 2024→2025 calibration | 4,806→4,979 | 1,898 | 99 | `FAIL` | `WARN`, 31 non-blocking findings |
 | Heidelberg 2023→2024 holdout | 4,753→4,806 | 1,414 | 20 | `WARN` | `WARN` |
-| Berlin 2024→2025 holdout | 15,233→15,732 | 5,411 | 87 | `FAIL` | `WARN`，4 个基线既存重复段被逐项降级 |
+| Berlin 2024→2025 holdout | 15,233→15,732 | 5,411 | 87 | `FAIL` | `WARN`, four baseline-existing duplicates dispositioned |
 | Seattle 2024→2025 holdout | 8,956→9,114 | 7,168 | 27 | `WARN` | `WARN` |
 
-原 Heidelberg 99 条问题已逐条复核：69 条为旧算法伪影、15 条合法编辑、15 条信息不足。三个 holdout 共 134 条候选问题，全部保留稳定身份和复核结论；Berlin 的 4 条 `RG201` 被确认是真实重复道路，但两版均已存在，因此原始问题保留、仅对该候选 gate 逐项降为 warning。详情见 [M8 真实验证](docs/m8-real-world-validation.md)。这些数字不是全体真实道路错误的 precision/recall；合成故障的 9/9 检出只用于回归测试。
+The original Heidelberg findings were reviewed individually: 69 were algorithm artifacts, 15 were legitimate edits, and 15 lacked enough information for a stronger classification. Across the three holdouts, every candidate finding retains a stable identity and review decision. These values are not full-dataset precision/recall estimates; the synthetic 9/9 detection result is regression evidence only. See [M8 validation](docs/m8-real-world-validation.md) and [M9 evaluation](docs/m9-real-world-evaluation.md).
 
-## API 与界面
+## API and Web UI
 
-API 提供区域、版本、运行、变化、问题、指标、门禁和汇总报告查询。GeoJSON 接口支持稳定分页、bbox 与枚举筛选；无一致差异关联时返回明确的 `409 evidence_unavailable`，不会猜测其它运行。
+The API exposes area, version, run, change, issue, metric, gate, and report queries. GeoJSON endpoints support stable pagination, bounding-box filtering, and enum filters. If no consistent diff relationship exists, the API returns `409 evidence_unavailable` instead of guessing another run.
 
-- 人类可读契约：[docs/api.md](docs/api.md)
-- 冻结 OpenAPI：[docs/openapi.json](docs/openapi.json)
-- 在线 Swagger UI：<http://localhost:8080/docs>
+- Human-readable contract: [docs/api.md](docs/api.md)
+- Frozen OpenAPI: [docs/openapi.json](docs/openapi.json)
+- Online Swagger UI: <http://localhost:8080/docs>
 
-界面支持运行、门禁状态、变化类型、问题阶段与严重度筛选，并把当前状态写入 URL。OSM 栅格失败时，中性背景和 PostGIS GeoJSON 证据仍可用。
+The UI supports run, gate status, change type, issue stage, and severity filters and writes the current state into the URL. If OSM raster tiles fail, a neutral background and PostGIS GeoJSON evidence remain available.
 
-## 发布材料
+## Release and evidence material
 
-- [三分钟演示脚本](docs/demo-script.md)
-- [三分钟演示成片](docs/assets/roadguard-mvp-demo.mp4)
-- [v0.1.0 发布说明](docs/releases/v0.1.0.md)
-- [M8 `v0.2.0rc1` 发布说明](docs/releases/m8-validation-hardening.md)
-- [固定黄金基准](reports/m7/benchmark.md)
-- [更新记录](CHANGELOG.md)
+- [M8 validation release note](docs/releases/m8-validation-hardening.md)
+- [Frozen M7 benchmark](reports/m7/benchmark.md)
+- [CI integration example](docs/ci-integration.md)
+- [Changelog](CHANGELOG.md)
 
-## 数据、许可与限制
+## Data, licensing, and limits
 
-项目代码采用 [MIT License](LICENSE)。真实道路数据来自 OpenStreetMap，经 HeiGIT ohsome 提取，遵循 ODbL 1.0，并要求显示 `© OpenStreetMap contributors`。黄金 fixture 是项目自建的合成网络，不是真实 OSM 提取。
+Project code is distributed under the [MIT License](LICENSE). Real road data is sourced from OpenStreetMap through HeiGIT ohsome and is subject to ODbL 1.0 and `© OpenStreetMap contributors` attribution. The golden fixtures are synthetic networks created for this project and are not real OSM extracts.
 
-数据边界、冻结哈希与署名见 [数据与许可](docs/data-and-licensing.md)，直接依赖许可证见 [第三方声明](THIRD_PARTY_NOTICES.md)。当前已在两个城市的小型区域验证，仍只面向批处理复核和距离权重道路图；误报模式与不支持场景见 [已知限制](docs/known-limitations.md)。安全问题见 [SECURITY.md](SECURITY.md)，贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-完整范围和后续扩展入口见 [PLAN.md](PLAN.md)。
+See [data and licensing](docs/data-and-licensing.md) for frozen hashes and attribution, and [third-party notices](THIRD_PARTY_NOTICES.md) for direct dependencies. The accepted scope covers small urban areas, batch review, and distance-weighted road graphs. Known false-positive patterns and unsupported scenarios are documented in [known limitations](docs/known-limitations.md). Security reports belong in [SECURITY.md](SECURITY.md); contribution guidance is in [CONTRIBUTING.md](CONTRIBUTING.md).

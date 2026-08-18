@@ -1,6 +1,6 @@
-# RoadGuard `v0.2.0rc1` M8 validation hardening
+# RoadGuard `v0.2.0rc2` M8 validation hardening
 
-M8 is the validation and open-source readiness increment after `v0.1.0`. This release candidate does not add large-scale processing, machine learning, vector tiles, or production deployment claims.
+M8 is the validation hardening increment after `v0.1.0`. This release candidate does not add large-scale processing, machine learning, vector tiles, or production deployment claims.
 
 ## Delivered
 
@@ -8,8 +8,8 @@ M8 is the validation and open-source readiness increment after `v0.1.0`. This re
 - `roadguard run`, `roadguard report`, build provenance, and issue-level audited dispositions.
 - A complete review of the original Heidelberg 99 findings.
 - Heidelberg 2023→2024 temporal holdout, Berlin 2024→2025 spatial holdout, and Seattle 2024→2025 spatial holdout.
-- Clean `0.2.0rc1` build provenance for all calibration and final holdout pipelines.
-- M8 evidence verifier, desktop/mobile Chromium CI, screenshot, contribution guide, security policy, and repository templates.
+- Clean `0.2.0rc2` build provenance for all calibration and final holdout pipelines.
+- M8 evidence verifier, desktop/mobile Chromium CI, English evidence screenshot, contribution guide, security policy, and repository templates.
 
 ## Evidence
 
